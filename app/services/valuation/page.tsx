@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
+import { buildMetadata, breadcrumbSchema, jsonLd, serviceSchema } from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
 import VCMVNavbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ValuationClient from "./ValuationClient";
 
-export const metadata: Metadata = {
-  title: "Business & Equity Valuation Services | V C M V",
+const seo = {
+  path: "/services/valuation",
+  title: "Business Valuation Services in Chennai | VCMV",
   description:
-    "Independent business valuation for transactions, regulatory compliance, financial reporting and strategic decisions. FEMA, Companies Act and income tax valuation services.",
+    "Independent business and share valuations under FEMA, the Companies Act and income tax rules, for deals, reporting and decisions. VCMV, Chennai.",
   keywords: [
     "Business Valuation Services India",
     "Equity Valuation",
@@ -17,9 +20,20 @@ export const metadata: Metadata = {
   ],
 };
 
+export const metadata: Metadata = buildMetadata(seo);
+
+const structuredData = jsonLd(
+  serviceSchema({ name: "Business & Equity Valuation Services", description: seo.description, path: seo.path }),
+  breadcrumbSchema([
+    { name: "Services", path: "/services" },
+    { name: "Business & Equity Valuation Services", path: seo.path },
+  ])
+);
+
 export default function ValuationPage() {
   return (
-    <main>
+    <main id="main-content">
+      <JsonLd data={structuredData} />
       <VCMVNavbar />
       <ValuationClient />
       <Footer />

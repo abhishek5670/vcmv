@@ -405,7 +405,10 @@ export default function AboutPageClient() {
                   </h3>
                   <div
                     className="h-px w-8 mb-5"
-                    style={{ backgroundColor: "var(--vcmv-gold)", opacity: 0.4 }}
+                    style={{
+                      backgroundColor: "var(--vcmv-gold)", opacity: 0.
+
+                    }}
                   />
                   <p
                     style={{

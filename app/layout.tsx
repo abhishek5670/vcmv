@@ -1,7 +1,32 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { Cormorant_Garamond, Inter } from "next/font/google";
+import JsonLd from "@/components/JsonLd";
+import ScrollProgress from "@/components/ScrollProgress";
+import MobileActionBar from "@/components/MobileActionBar";
 import "./globals.css";
 
 const BASE_URL = "https://vcmv.in";
+
+// Self-hosted at build time: no render-blocking request to Google Fonts,
+// no layout shift (size-adjusted fallbacks).
+const cormorant = Cormorant_Garamond({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700"],
+  style: ["normal", "italic"],
+  display: "swap",
+  variable: "--font-cormorant-next",
+});
+
+const inter = Inter({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-inter-next",
+});
+
+export const viewport: Viewport = {
+  themeColor: "#0E3B2E",
+  colorScheme: "light",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
@@ -32,42 +57,22 @@ export const metadata: Metadata = {
   authors: [{ name: "V C M V & Associates LLP", url: BASE_URL }],
   creator: "V C M V & Associates LLP",
   publisher: "V C M V & Associates LLP",
-  icons: {
-    icon: [
-      { url: "/favicon.ico" },
-      { url: "/favicon.ico", sizes: "any" },
-    ],
-    shortcut: "/favicon.ico",
-    apple: "/favicon.ico",
-  },
+  // Favicon comes from app/favicon.ico (file convention).
+  // Share image comes from app/opengraph-image.tsx (1200×630, applies site-wide).
+  // Canonical URL, og:url and titles are set per page via lib/seo.ts —
+  // a canonical here would be inherited by every page as the homepage URL.
   openGraph: {
     title: "V C M V & Associates LLP — CA, Tax, Assurance & Business Advisory",
     description:
       "Professional expertise. Practical thinking. Lasting value. Multidisciplinary CA firm founded by Big4 alumni in Chennai, India.",
     type: "website",
-    url: BASE_URL,
     siteName: "V C M V & Associates LLP",
     locale: "en_IN",
-    images: [
-      {
-        url: "/VCMV-white.png",
-        width: 2028,
-        height: 384,
-        alt: "V C M V & Associates LLP — Chartered Accountants & Advisors",
-        type: "image/png",
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "V C M V & Associates LLP — CA, Tax, Assurance & Business Advisory",
-    description:
-      "Professional expertise. Practical thinking. Lasting value. CA, Tax, Assurance & Business Advisory in Chennai, India.",
-    images: ["/VCMV-white.png"],
   },
-  alternates: {
-    canonical: BASE_URL,
-  },
+  formatDetection: { telephone: false },
   robots: {
     index: true,
     follow: true,
@@ -118,6 +123,16 @@ const organizationSchema = {
       },
       telephone: "+919962869428",
       email: "monish@vcmv.in",
+      contactPoint: {
+        "@type": "ContactPoint",
+        telephone: "+919962869428",
+        email: "monish@vcmv.in",
+        contactType: "customer service",
+        areaServed: "IN",
+        availableLanguage: ["English"],
+      },
+      // TODO: add LinkedIn / Google Business Profile URLs here once available
+      // sameAs: ["https://www.linkedin.com/company/…"],
       openingHoursSpecification: [
         {
           "@type": "OpeningHoursSpecification",
@@ -289,31 +304,25 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="h-full antialiased" suppressHydrationWarning>
+    <html
+      lang="en-IN"
+      className={`${cormorant.variable} ${inter.variable} h-full antialiased`}
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
+    >
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap"
-          rel="stylesheet"
-        />
+        {/* Hero and section photos are served from Unsplash */}
+        <link rel="preconnect" href="https://images.unsplash.com" />
         {/* GEO — AI answer engine discovery */}
         <link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs manifest" />
         <link rel="alternate" type="text/plain" href="/llms-full.txt" title="LLMs full content" />
-        {/* Universal link preview thumbnail fallback */}
-        <link rel="image_src" href={`${BASE_URL}/VCMV-white.png`} />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(organizationSchema),
-          }}
-        />
+        <JsonLd data={JSON.stringify(organizationSchema)} />
       </head>
       <body className="min-h-full flex flex-col">
+        <a href="#main-content" className="skip-link">
+          Skip to content
+        </a>
+        <ScrollProgress />
         {/* Theming option (commented out) */}
         {/* <ThemeProvider
           attribute="data-theme"
@@ -322,6 +331,7 @@ export default function RootLayout({
           disableTransitionOnChange
         > */}
           {children}
+          <MobileActionBar />
           {/* <ThemeSwitcher />
         </ThemeProvider> */}
       </body>

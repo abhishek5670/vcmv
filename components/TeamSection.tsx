@@ -18,7 +18,7 @@ export default function TeamSection() {
   const { hero, members } = teamPageContent;
 
   return (
-    <section id="team" className="py-12 md:py-10 md:py-12 lg:py-16 lg:py-24 lg:py-10 md:py-12 lg:py-16 md:py-12 md:py-10 md:py-12 lg:py-16 lg:py-20 lg:py-32 bg-background relative overflow-hidden">
+    <section id="team" className="py-16 md:py-20 lg:py-28 bg-background relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-16">
         <div className="mb-16 md:mb-24 text-center">
           <h2

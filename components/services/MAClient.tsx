@@ -63,7 +63,7 @@ export default function MAClient() {
               "color-mix(in srgb, var(--vcmv-gold) 20%, transparent)",
           }}
         />
-        <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-16 py-12 md:py-10 md:py-12 lg:py-16 lg:py-24 lg:py-10 md:py-12 lg:py-16 md:py-12 md:py-10 md:py-12 lg:py-16 lg:py-24 lg:py-36">
+        <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-16 py-16 md:py-20 lg:py-28">
           <motion.div
             initial={{ opacity: 0, y: 28 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
@@ -188,7 +188,7 @@ export default function MAClient() {
               "color-mix(in srgb, var(--vcmv-gold) 20%, transparent)",
           }}
         />
-        <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-16 py-12 md:py-10 md:py-12 lg:py-16 lg:py-20 text-center">
+        <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-16 py-12 md:py-12 lg:py-20 text-center">
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}

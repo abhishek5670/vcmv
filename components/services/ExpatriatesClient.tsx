@@ -68,7 +68,7 @@ export default function ExpatriatesClient() {
               "color-mix(in srgb, var(--vcmv-gold) 20%, transparent)",
           }}
         />
-        <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-16 py-12 md:py-10 md:py-12 lg:py-16 lg:py-24 lg:py-10 md:py-12 lg:py-16 md:py-12 md:py-10 md:py-12 lg:py-16 lg:py-20 lg:py-32">
+        <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-16 py-16 md:py-20 lg:py-28">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
             {services.map((service, i) => (
               <motion.div
@@ -158,7 +158,7 @@ export default function ExpatriatesClient() {
               "color-mix(in srgb, var(--vcmv-gold) 20%, transparent)",
           }}
         />
-        <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-16 py-12 md:py-10 md:py-12 lg:py-16 lg:py-20 text-center">
+        <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-16 py-12 md:py-12 lg:py-20 text-center">
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}

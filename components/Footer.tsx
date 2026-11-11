@@ -47,7 +47,7 @@ export default function Footer() {
             </Link>
             <p
               className="mt-1 text-xs tracking-[0.18em] uppercase"
-              style={{ color: "var(--vcmv-taupe)", fontFamily: "var(--font-inter)" }}
+              style={{ color: "var(--vcmv-gold)", fontFamily: "var(--font-inter)" }}
             >
               Chartered Accountants &amp; Advisors
             </p>
@@ -62,7 +62,7 @@ export default function Footer() {
                     href={link.href}
                     className="group flex items-center gap-2 text-xs tracking-[0.18em] uppercase transition-colors duration-200"
                     style={{
-                      color: "color-mix(in srgb, var(--vcmv-cream) 55%, transparent)",
+                      color: "color-mix(in srgb, var(--vcmv-cream) 75%, transparent)",
                       fontFamily: "var(--font-inter)",
                       fontWeight: 400,
                       textDecoration: "none",
@@ -73,7 +73,7 @@ export default function Footer() {
                     }}
                     onMouseLeave={(e) => {
                       (e.currentTarget as HTMLElement).style.color =
-                        "color-mix(in srgb, var(--vcmv-cream) 55%, transparent)";
+                        "color-mix(in srgb, var(--vcmv-cream) 75%, transparent)";
                     }}
                   >
                     {link.name}
@@ -117,7 +117,7 @@ export default function Footer() {
               style={{
                 fontFamily: "var(--font-inter)",
                 fontSize: "0.68rem",
-                color: "color-mix(in srgb, var(--vcmv-cream) 40%, transparent)",
+                color: "color-mix(in srgb, var(--vcmv-cream) 70%, transparent)",
               }}
             >
               Have a tax, advisory or regulatory challenge?
@@ -166,7 +166,7 @@ export default function Footer() {
               className="text-xs tracking-wider"
               style={{
                 fontFamily: "var(--font-inter)",
-                color: "color-mix(in srgb, var(--vcmv-cream) 60%, transparent)",
+                color: "color-mix(in srgb, var(--vcmv-cream) 80%, transparent)",
                 fontWeight: 300,
               }}
             >
@@ -185,7 +185,7 @@ export default function Footer() {
                 style={{
                   fontFamily: "var(--font-inter)",
                   fontSize: "0.8rem",
-                  color: "color-mix(in srgb, var(--vcmv-cream) 60%, transparent)",
+                  color: "color-mix(in srgb, var(--vcmv-cream) 80%, transparent)",
                   textDecoration: "none",
                   letterSpacing: "0.04em",
                 }}
@@ -194,7 +194,7 @@ export default function Footer() {
                 }}
                 onMouseLeave={(e) => {
                   (e.currentTarget as HTMLElement).style.color =
-                    "color-mix(in srgb, var(--vcmv-cream) 60%, transparent)";
+                    "color-mix(in srgb, var(--vcmv-cream) 80%, transparent)";
                 }}
               >
                 <Phone className="h-3.5 w-3.5 flex-shrink-0" style={{ color: "var(--vcmv-gold)" }} />
@@ -208,7 +208,7 @@ export default function Footer() {
                 style={{
                   fontFamily: "var(--font-inter)",
                   fontSize: "0.8rem",
-                  color: "color-mix(in srgb, var(--vcmv-cream) 60%, transparent)",
+                  color: "color-mix(in srgb, var(--vcmv-cream) 80%, transparent)",
                   textDecoration: "none",
                   letterSpacing: "0.04em",
                 }}
@@ -217,7 +217,7 @@ export default function Footer() {
                 }}
                 onMouseLeave={(e) => {
                   (e.currentTarget as HTMLElement).style.color =
-                    "color-mix(in srgb, var(--vcmv-cream) 60%, transparent)";
+                    "color-mix(in srgb, var(--vcmv-cream) 80%, transparent)";
                 }}
               >
                 <Mail className="h-3.5 w-3.5 flex-shrink-0" style={{ color: "var(--vcmv-gold)" }} />
@@ -231,7 +231,7 @@ export default function Footer() {
             <p
               style={{
                 fontFamily: "var(--font-inter)",
-                color: "color-mix(in srgb, var(--vcmv-cream) 25%, transparent)",
+                color: "color-mix(in srgb, var(--vcmv-cream) 60%, transparent)",
                 fontWeight: 300,
               }}
             >
@@ -246,7 +246,7 @@ export default function Footer() {
             <p
               style={{
                 fontFamily: "var(--font-inter)",
-                color: "color-mix(in srgb, var(--vcmv-cream) 35%, transparent)",
+                color: "color-mix(in srgb, var(--vcmv-cream) 70%, transparent)",
                 fontWeight: 300,
               }}
             >
@@ -291,7 +291,7 @@ export default function Footer() {
             className="text-center text-xs uppercase tracking-[0.28em]"
             style={{
               fontFamily: "var(--font-inter)",
-              color: "color-mix(in srgb, var(--vcmv-gold) 45%, transparent)",
+              color: "color-mix(in srgb, var(--vcmv-gold) 70%, transparent)",
               fontWeight: 400,
             }}
           >
@@ -308,7 +308,7 @@ export default function Footer() {
           className="text-xs uppercase tracking-[0.14em]"
           style={{
             fontFamily: "var(--font-inter)",
-            color: "color-mix(in srgb, var(--vcmv-cream) 20%, transparent)",
+            color: "color-mix(in srgb, var(--vcmv-cream) 55%, transparent)",
             fontWeight: 300,
           }}
         >
@@ -326,17 +326,17 @@ export default function Footer() {
               className="text-xs tracking-wide transition-colors duration-200"
               style={{
                 fontFamily: "var(--font-inter)",
-                color: "color-mix(in srgb, var(--vcmv-cream) 20%, transparent)",
+                color: "color-mix(in srgb, var(--vcmv-cream) 55%, transparent)",
                 textDecoration: "none",
                 fontWeight: 300,
               }}
               onMouseEnter={(e) => {
                 (e.currentTarget as HTMLElement).style.color =
-                  "color-mix(in srgb, var(--vcmv-cream) 50%, transparent)";
+                  "color-mix(in srgb, var(--vcmv-cream) 85%, transparent)";
               }}
               onMouseLeave={(e) => {
                 (e.currentTarget as HTMLElement).style.color =
-                  "color-mix(in srgb, var(--vcmv-cream) 20%, transparent)";
+                  "color-mix(in srgb, var(--vcmv-cream) 55%, transparent)";
               }}
             >
               {label}

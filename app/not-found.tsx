@@ -7,7 +7,7 @@ import Footer from "@/components/Footer";
 
 export default function NotFound() {
   return (
-    <main>
+    <main id="main-content">
       <VCMVNavbar />
       <section
         className="min-h-[80vh] flex flex-col items-center justify-center relative overflow-hidden"

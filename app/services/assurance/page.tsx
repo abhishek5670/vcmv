@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
+import { buildMetadata, breadcrumbSchema, jsonLd, serviceSchema } from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
 import VCMVNavbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import AssuranceClient from "./AssuranceClient";
 
-export const metadata: Metadata = {
-  title: "Audit & Assurance Services | V C M V & Associates LLP",
+const seo = {
+  path: "/services/assurance",
+  title: "Statutory Audit & Assurance Services in Chennai | VCMV",
   description:
-    "Statutory audit, inventory audit, tax audit, internal audit, forensic audit and IFRS reporting services. Independent assurance that builds confidence in your financial reporting. V C M V, Chennai.",
+    "Statutory, tax, internal and inventory audits plus IFRS reporting from Chartered Accountants in Chennai. Assurance your lenders and board can rely on.",
   keywords: [
     "Audit Services Chennai",
     "Statutory Audit",
@@ -18,9 +21,20 @@ export const metadata: Metadata = {
   ],
 };
 
+export const metadata: Metadata = buildMetadata(seo);
+
+const structuredData = jsonLd(
+  serviceSchema({ name: "Audit & Assurance Services", description: seo.description, path: seo.path }),
+  breadcrumbSchema([
+    { name: "Services", path: "/services" },
+    { name: "Audit & Assurance Services", path: seo.path },
+  ])
+);
+
 export default function AssurancePage() {
   return (
-    <main>
+    <main id="main-content">
+      <JsonLd data={structuredData} />
       <VCMVNavbar />
       <AssuranceClient />
       <Footer />

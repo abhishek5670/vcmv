@@ -115,10 +115,8 @@ const AnimatedFeatureCard = React.forwardRef<
 
   if (href) {
     return (
-      <Link href={href} className="block h-full outline-none" passHref legacyBehavior>
-        <a className="block h-full outline-none no-underline">
-          {cardContent}
-        </a>
+      <Link href={href} className="block h-full outline-none no-underline">
+        {cardContent}
       </Link>
     );
   }

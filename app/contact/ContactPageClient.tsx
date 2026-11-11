@@ -132,7 +132,7 @@ export default function ContactPageClient() {
               "color-mix(in srgb, var(--vcmv-gold) 20%, transparent)",
           }}
         />
-        <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-16 py-12 md:py-10 md:py-12 lg:py-16 lg:py-24 lg:py-10 md:py-12 lg:py-16 md:py-12 md:py-10 md:py-12 lg:py-16 lg:py-24 lg:py-36">
+        <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-16 py-16 md:py-20 lg:py-28">
           <div className="grid grid-cols-1 lg:grid-cols-[1fr_440px] gap-8 md:gap-6 md:gap-8 lg:gap-12 lg:gap-16 lg:gap-10 md:gap-8 md:gap-6 md:gap-8 lg:gap-12 lg:gap-16 lg:gap-24">
 
             {/* Contact Form */}
@@ -752,7 +752,7 @@ export default function ContactPageClient() {
           >
             <iframe
               title="V C M V & Associates LLP Office Location"
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3886.5721580068797!2d80.24541731482295!3d13.063965990791063!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a5266e4d8f7f7f7%3A0x0!2sNungambakkam%2C%20Chennai%2C%20Tamil%20Nadu%20600034!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
+              src="https://maps.google.com/maps?q=V%20C%20M%20V%20%26%20Associates%20LLP%2C%20Willingdon%20Crescent%2C%206/2%20Dr%20S%20S%20Badrinath%20Road%2C%20Nungambakkam%2C%20Chennai%20600006&z=16&output=embed"
               className="absolute inset-0 w-full h-full"
               style={{
                 border: "none",
@@ -767,7 +767,7 @@ export default function ContactPageClient() {
             style={{
               fontFamily: "var(--font-inter)",
               color:
-                "color-mix(in srgb, var(--vcmv-cream) 35%, transparent)",
+                "color-mix(in srgb, var(--vcmv-cream) 75%, transparent)",
               fontWeight: 300,
             }}
           >

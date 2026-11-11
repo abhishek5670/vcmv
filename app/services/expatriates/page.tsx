@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
+import { buildMetadata, breadcrumbSchema, jsonLd, serviceSchema } from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
 import VCMVNavbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ExpatriatesClient from "./ExpatriatesClient";
 
-export const metadata: Metadata = {
-  title: "Expatriate Tax Services India | V C M V & Associates LLP",
+const seo = {
+  path: "/services/expatriates",
+  title: "Expatriate Tax Services in India | VCMV Chennai",
   description:
-    "Tax and regulatory support for expatriates and businesses managing international employee assignments in India. PAN, FRRO, visa, withholding and tax equalization services.",
+    "Tax and regulatory support for expatriates on assignment in India: PAN, FRRO and visa formalities, withholding and tax equalisation. VCMV, Chennai.",
   keywords: [
     "Expatriate Tax India",
     "Expat Tax Services",
@@ -16,9 +19,20 @@ export const metadata: Metadata = {
   ],
 };
 
+export const metadata: Metadata = buildMetadata(seo);
+
+const structuredData = jsonLd(
+  serviceSchema({ name: "Expatriate Tax Services India", description: seo.description, path: seo.path }),
+  breadcrumbSchema([
+    { name: "Services", path: "/services" },
+    { name: "Expatriate Tax Services India", path: seo.path },
+  ])
+);
+
 export default function ExpatriatesPage() {
   return (
-    <main>
+    <main id="main-content">
+      <JsonLd data={structuredData} />
       <VCMVNavbar />
       <ExpatriatesClient />
       <Footer />

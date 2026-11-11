@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
+import { buildMetadata, breadcrumbSchema, jsonLd, serviceSchema } from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
 import VCMVNavbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import GSTClient from "./GSTClient";
 
-export const metadata: Metadata = {
-  title: "GST & Indirect Tax Advisory Services | V C M V",
+const seo = {
+  path: "/services/gst-indirect-tax",
+  title: "GST Consultants & Indirect Tax Advisory in Chennai | VCMV",
   description:
-    "GST advisory, compliance, refund assistance, SVB registration and indirect tax litigation services in India. V C M V & Associates LLP, Chennai.",
+    "GST advisory, monthly compliance, refunds, SVB registration and indirect tax litigation for businesses across India. VCMV & Associates LLP, Chennai.",
   keywords: [
     "GST Advisory Chennai",
     "GST Compliance",
@@ -17,9 +20,20 @@ export const metadata: Metadata = {
   ],
 };
 
+export const metadata: Metadata = buildMetadata(seo);
+
+const structuredData = jsonLd(
+  serviceSchema({ name: "GST & Indirect Tax Advisory Services", description: seo.description, path: seo.path }),
+  breadcrumbSchema([
+    { name: "Services", path: "/services" },
+    { name: "GST & Indirect Tax Advisory Services", path: seo.path },
+  ])
+);
+
 export default function GSTPage() {
   return (
-    <main>
+    <main id="main-content">
+      <JsonLd data={structuredData} />
       <VCMVNavbar />
       <GSTClient />
       <Footer />

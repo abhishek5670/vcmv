@@ -83,11 +83,15 @@ export default function ServicesPageClient() {
             {services.map((service, i) => {
               const IconComponent = iconMap[service.icon];
               return (
-                <Link href={service.href} key={service.id} passHref legacyBehavior>
-                  <motion.a
-                    initial={{ opacity: 0, y: 30 }}
-                    animate={isInView ? { opacity: 1, y: 0 } : {}}
-                    transition={{ duration: 0.6, delay: i * 0.05, ease: "easeOut" }}
+                <motion.div
+                  key={service.id}
+                  initial={{ opacity: 0, y: 30 }}
+                  animate={isInView ? { opacity: 1, y: 0 } : {}}
+                  transition={{ duration: 0.6, delay: i * 0.05, ease: "easeOut" }}
+                  className="h-full"
+                >
+                  <Link
+                    href={service.href}
                     onMouseEnter={() => setHovered(service.id)}
                     onMouseLeave={() => setHovered(null)}
                     className="relative flex flex-col group bg-[var(--vcmv-charcoal)] h-full"
@@ -195,8 +199,8 @@ export default function ServicesPageClient() {
                         →
                       </span>
                     </div>
-                  </motion.a>
-                </Link>
+                  </Link>
+                </motion.div>
               );
             })}
           </div>

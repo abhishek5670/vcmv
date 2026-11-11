@@ -80,11 +80,15 @@ export default function ServicesPageClient() {
             {services.map((service, i) => {
               const IconComponent = iconMap[service.icon] || Briefcase;
               return (
-                <Link href={service.href} key={service.id} passHref legacyBehavior>
-                  <motion.a
-                    initial={{ opacity: 0, y: 30 }}
-                    animate={isInView ? { opacity: 1, y: 0 } : {}}
-                    transition={{ duration: 0.6, delay: i * 0.05, ease: "easeOut" }}
+                <motion.div
+                  key={service.id}
+                  initial={{ opacity: 0, y: 30 }}
+                  animate={isInView ? { opacity: 1, y: 0 } : {}}
+                  transition={{ duration: 0.6, delay: i * 0.05, ease: "easeOut" }}
+                  className="h-full"
+                >
+                  <Link
+                    href={service.href}
                     onMouseEnter={() => setHovered(service.id)}
                     onMouseLeave={() => setHovered(null)}
                     className="relative flex flex-col group bg-[var(--vcmv-charcoal)] h-full rounded-sm border border-[color-mix(in_srgb,var(--vcmv-gold)_15%,transparent)] lg:border-none lg:rounded-none z-0 hover:z-10"
@@ -92,7 +96,7 @@ export default function ServicesPageClient() {
                       padding: "3.5rem 2.5rem",
                       textDecoration: "none",
                       boxShadow: hovered === service.id ? "0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 10px 10px -5px rgba(0, 0, 0, 0.2)" : "0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)",
-                      transition: "box-shadow 0.5s ease",
+                      transition: "box-shadow 0.5s ease, transform 0.2s ease",
                       transform: hovered === service.id ? "translateY(-4px)" : "translateY(0)",
                     }}
                   >
@@ -197,8 +201,8 @@ export default function ServicesPageClient() {
                         →
                       </span>
                     </div>
-                  </motion.a>
-                </Link>
+                  </Link>
+                </motion.div>
               );
             })}
           </div>

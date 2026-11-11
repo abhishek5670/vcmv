@@ -34,7 +34,7 @@ export default function ServicesPreview() {
       <div className="relative max-w-[90rem] mx-auto px-6 md:px-12 lg:px-20 py-16 md:py-24 lg:py-32 xl:py-40 z-10">
 
         {/* Header */}
-        <div className="mb-16 md:mb-20 lg:mb-28">
+        <div className="mb-10 md:mb-20 lg:mb-28">
           <motion.div
             initial={{ opacity: 0, width: 0 }}
             animate={isInView ? { opacity: 1, width: "100%" } : {}}
@@ -133,14 +133,77 @@ export default function ServicesPreview() {
           </div>
         </div>
 
-        {/* Service Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 lg:gap-px lg:bg-[color-mix(in_srgb,var(--vcmv-gold)_15%,transparent)] lg:border-t lg:border-b lg:border-[color-mix(in_srgb,var(--vcmv-gold)_15%,transparent)]">
+        {/* Mobile: compact list — 13 full cards ran ~6,000px on a phone */}
+        <ul
+          className="md:hidden border-t"
+          style={{ borderColor: "color-mix(in srgb, var(--vcmv-ivory) 12%, transparent)" }}
+        >
+          {services.map((service) => (
+            <li
+              key={service.id}
+              className="border-b"
+              style={{ borderColor: "color-mix(in srgb, var(--vcmv-ivory) 12%, transparent)" }}
+            >
+              <Link
+                href={`/services/${service.id}`}
+                className="group flex items-start justify-between gap-4 py-5 active:bg-white/5"
+                style={{ textDecoration: "none" }}
+              >
+                <span className="min-w-0">
+                  <span
+                    className="block"
+                    style={{
+                      fontFamily: "var(--font-cormorant)",
+                      fontSize: "1.5rem",
+                      fontWeight: 600,
+                      lineHeight: 1.15,
+                      color: "var(--vcmv-ivory)",
+                    }}
+                  >
+                    {service.title}
+                  </span>
+                  <span
+                    className="mt-1.5 line-clamp-2"
+                    style={{
+                      fontFamily: "var(--font-inter)",
+                      fontSize: "0.9rem",
+                      lineHeight: 1.5,
+                      fontWeight: 300,
+                      color: "color-mix(in srgb, var(--vcmv-cream) 72%, transparent)",
+                    }}
+                  >
+                    {service.description}
+                  </span>
+                </span>
+                <svg
+                  aria-hidden="true"
+                  className="mt-2 h-5 w-5 shrink-0 transition-transform group-active:translate-x-1"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="var(--vcmv-gold)"
+                  strokeWidth="1.75"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="M9 6l6 6-6 6" />
+                </svg>
+              </Link>
+            </li>
+          ))}
+        </ul>
+
+        {/* Tablet / desktop grid */}
+        <div className="hidden md:grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 lg:gap-px lg:bg-[color-mix(in_srgb,var(--vcmv-gold)_15%,transparent)] lg:border-t lg:border-b lg:border-[color-mix(in_srgb,var(--vcmv-gold)_15%,transparent)]">
           {services.map((service, i) => (
-            <Link href={`/services/${service.id}`} key={service.id} passHref legacyBehavior>
-              <motion.a
-                initial={{ opacity: 0, y: 30 }}
-                animate={isInView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.6, delay: 0.4 + i * 0.1, ease: "easeOut" }}
+            <motion.div
+              key={service.id}
+              initial={{ opacity: 0, y: 30 }}
+              animate={isInView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.6, delay: 0.4 + i * 0.1, ease: "easeOut" }}
+              className="h-full"
+            >
+              <Link
+                href={`/services/${service.id}`}
                 onMouseEnter={() => setHovered(service.id)}
                 onMouseLeave={() => setHovered(null)}
                 className="relative flex flex-col group bg-[var(--vcmv-charcoal)] h-full rounded-sm border border-[color-mix(in_srgb,var(--vcmv-gold)_15%,transparent)] lg:border-none lg:rounded-none z-0 hover:z-10"
@@ -148,7 +211,7 @@ export default function ServicesPreview() {
                   padding: "3.5rem 2.5rem",
                   textDecoration: "none",
                   boxShadow: hovered === service.id ? "0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 10px 10px -5px rgba(0, 0, 0, 0.2)" : "0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)",
-                  transition: "box-shadow 0.5s ease",
+                  transition: "box-shadow 0.5s ease, transform 0.2s ease",
                   transform: hovered === service.id ? "translateY(-4px)" : "translateY(0)",
                 }}
               >
@@ -223,7 +286,7 @@ export default function ServicesPreview() {
                   <span
                     className="text-xs font-semibold uppercase tracking-[0.15em] transition-colors duration-300"
                     style={{
-                      color: hovered === service.id ? "var(--vcmv-gold)" : "color-mix(in srgb, var(--vcmv-cream) 50%, transparent)",
+                      color: hovered === service.id ? "var(--vcmv-gold)" : "color-mix(in srgb, var(--vcmv-cream) 75%, transparent)",
                       fontFamily: "var(--font-inter)",
                     }}
                   >
@@ -240,8 +303,8 @@ export default function ServicesPreview() {
                     →
                   </span>
                 </div>
-              </motion.a>
-            </Link>
+              </Link>
+            </motion.div>
           ))}
         </div>
       </div>

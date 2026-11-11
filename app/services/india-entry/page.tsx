@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
+import { buildMetadata, breadcrumbSchema, jsonLd, serviceSchema } from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
 import VCMVNavbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import IndiaEntryClient from "./IndiaEntryClient";
 
-export const metadata: Metadata = {
-  title:
-    "Foreign Company Incorporation & India Entry Advisory | V C M V & Associates LLP",
+const seo = {
+  path: "/services/india-entry",
+  title: "India Entry & Foreign Company Incorporation | VCMV",
   description:
-    "End-to-end foreign company incorporation, FDI regulations, RBI & FEMA compliance, wholly owned subsidiary (WOS) setup, branch office and joint venture advisory in India. V C M V & Associates LLP, Chennai.",
+    "Set up in India: subsidiary, branch office and joint venture incorporation, FDI, RBI and FEMA compliance, handled end to end by VCMV, Chennai.",
   keywords: [
     "Foreign Company Incorporation India",
     "India Entry Advisory",
@@ -20,9 +22,20 @@ export const metadata: Metadata = {
   ],
 };
 
+export const metadata: Metadata = buildMetadata(seo);
+
+const structuredData = jsonLd(
+  serviceSchema({ name: "Foreign Company Incorporation & India Entry Advisory", description: seo.description, path: seo.path }),
+  breadcrumbSchema([
+    { name: "Services", path: "/services" },
+    { name: "Foreign Company Incorporation & India Entry Advisory", path: seo.path },
+  ])
+);
+
 export default function IndiaEntryPage() {
   return (
-    <main>
+    <main id="main-content">
+      <JsonLd data={structuredData} />
       <VCMVNavbar />
       <IndiaEntryClient />
       <Footer />

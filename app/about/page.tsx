@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
+import { buildMetadata, breadcrumbSchema, jsonLd } from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
 import VCMVNavbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import AboutPageClient from "./AboutPageClient";
 
-export const metadata: Metadata = {
-  title: "About V C M V & Associates LLP | Chartered Accountants",
+const seo = {
+  path: "/about",
+  title: "About VCMV & Associates LLP | CA Firm in Chennai",
   description:
-    "V C M V & Associates LLP is a modern CA firm founded by Big4 alumni and experienced professionals specializing in tax, assurance, litigation and business advisory in Chennai.",
+    "VCMV & Associates LLP is a Chennai firm of Chartered Accountants founded by Big4 alumni, advising on tax, assurance, litigation and business strategy.",
   keywords: [
     "About V C M V",
     "Chartered Accountants Chennai",
@@ -16,9 +19,14 @@ export const metadata: Metadata = {
   ],
 };
 
+export const metadata: Metadata = buildMetadata(seo);
+
+const structuredData = jsonLd(breadcrumbSchema([{ name: "About", path: seo.path }]));
+
 export default function AboutPage() {
   return (
-    <main>
+    <main id="main-content">
+      <JsonLd data={structuredData} />
       <VCMVNavbar />
       <AboutPageClient />
       <Footer />

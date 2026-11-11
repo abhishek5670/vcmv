@@ -4,7 +4,8 @@ import React, { useState, useEffect, useRef } from "react";
 import { heroSlides } from "@/content/site-content";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
+import Link from "next/link";
 import gsap from "gsap";
 
 export default function HeroSlider() {
@@ -12,6 +13,8 @@ export default function HeroSlider() {
   const [nextIndex, setNextIndex] = useState(1);
   const [isAnimating, setIsAnimating] = useState(false);
   const [isAutoPlaying, setIsAutoPlaying] = useState(true);
+  // No auto-rotation for people who ask their OS for reduced motion
+  const reduceMotion = useReducedMotion();
 
   const stripsRef = useRef<(HTMLDivElement | null)[]>([]);
   const textRef = useRef<HTMLDivElement>(null);
@@ -39,12 +42,12 @@ export default function HeroSlider() {
 
   // Auto-play
   useEffect(() => {
-    if (!isAutoPlaying) return;
+    if (!isAutoPlaying || reduceMotion) return;
     const timer = setInterval(() => {
       triggerTransition("next");
     }, 6000);
     return () => clearInterval(timer);
-  }, [isAutoPlaying, currentIndex, isAnimating]);
+  }, [isAutoPlaying, reduceMotion, currentIndex, isAnimating]);
 
   const triggerTransition = (direction: "next" | "prev" | "jump", targetIdx?: number) => {
     setIsAnimating(true);
@@ -105,9 +108,12 @@ export default function HeroSlider() {
 
       {/* BACKGROUND (The "Next" Image waiting to be revealed) */}
       <div className="absolute inset-0 z-0">
+        {/* Decorative backdrop — the slide's meaning is carried by the heading */}
         <img
           src={heroSlides[nextIndex].image}
-          alt="Next slide"
+          alt=""
+          aria-hidden="true"
+          decoding="async"
           className="w-full h-full object-cover"
         />
       </div>
@@ -122,7 +128,10 @@ export default function HeroSlider() {
           >
             <img
               src={currentSlide.image}
-              alt={`Strip ${i}`}
+              alt=""
+              aria-hidden="true"
+              // Largest element on first paint — fetch it ahead of everything else
+              fetchPriority="high"
               className="absolute top-0 h-full max-w-none object-cover"
               style={{
                 width: "500vw",
@@ -172,14 +181,23 @@ export default function HeroSlider() {
             {currentSlide.body}
           </p>
 
-          <Button
-            size="lg"
-            onClick={() => document.getElementById(currentSlide.ctaHref.replace('#', ''))?.scrollIntoView({ behavior: "smooth" })}
-            className="group bg-primary text-primary-foreground hover:bg-primary/90 rounded-none px-8 py-6 text-xs tracking-widest uppercase font-medium shadow-none"
-          >
-            {currentSlide.cta.replace('→', '').trim()}
-            <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
-          </Button>
+          <div className="flex w-full flex-col items-stretch gap-3 sm:w-auto sm:flex-row sm:items-center">
+            <Button
+              size="lg"
+              onClick={() => document.getElementById(currentSlide.ctaHref.replace('#', ''))?.scrollIntoView({ behavior: "smooth" })}
+              className="group bg-primary text-primary-foreground hover:bg-primary/90 rounded-none px-8 py-6 text-xs tracking-widest uppercase font-medium shadow-none"
+            >
+              {currentSlide.cta.replace('→', '').trim()}
+              <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
+            </Button>
+            <Link
+              href="/contact"
+              className="inline-flex items-center justify-center border border-white/40 px-8 py-[1.05rem] text-xs font-medium uppercase tracking-widest text-white transition-colors hover:border-white hover:bg-white/10"
+              style={{ fontFamily: "var(--font-inter)", textDecoration: "none", color: "#ffffff" }}
+            >
+              Talk to a partner
+            </Link>
+          </div>
         </div>
       </div>
 

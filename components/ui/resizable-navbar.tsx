@@ -10,6 +10,13 @@ import {
 
 import React, { useRef, useState } from "react";
 import { usePathname } from "next/navigation";
+import Link from "next/link";
+
+/** "/services/gst" counts as inside "/services". */
+export function isActivePath(pathname: string | null, link: string) {
+  if (!pathname) return false;
+  return pathname === link || pathname.startsWith(`${link}/`);
+}
 
 interface NavbarProps {
   children: React.ReactNode;
@@ -82,14 +89,7 @@ export const Navbar = ({ children, className }: NavbarProps) => {
         ref={ref}
         className={cn("fixed inset-x-0 top-0 z-40 w-full group", visible ? "is-scrolled" : "is-top", className)}
       >
-        {React.Children.map(children, (child) =>
-          React.isValidElement(child)
-            ? React.cloneElement(
-              child as React.ReactElement<{ visible?: boolean }>,
-              { visible },
-            )
-            : child,
-        )}
+        {children}
       </motion.div>
     </NavbarContext.Provider>
   );
@@ -97,7 +97,9 @@ export const Navbar = ({ children, className }: NavbarProps) => {
 
 import { GlassEffect } from "./liquid-glass";
 
-export const NavBody = ({ children, className, visible }: NavBodyProps) => {
+export const NavBody = ({ children, className, visible: propVisible }: NavBodyProps) => {
+  const { visible: contextVisible } = useNavbar();
+  const visible = propVisible ?? contextVisible;
   const pathname = usePathname();
   const isHome = pathname === "/";
 
@@ -122,30 +124,32 @@ export const NavBody = ({ children, className, visible }: NavBodyProps) => {
     >
       <GlassEffect
         disabled={isHome && !visible}
+        tint={visible}
         className="w-full transition-all duration-500 rounded-full"
         style={{
           backgroundColor: visible
             ? "color-mix(in srgb, var(--vcmv-ivory) 80%, transparent)"
             : isHome
               ? "transparent"
-              : "color-mix(in srgb, var(--vcmv-charcoal) 40%, transparent)",
-          transition: "background-color 0.3s ease",
+              : "color-mix(in srgb, var(--vcmv-charcoal) 90%, transparent)",
+          transitionProperty: "background-color",
+          transitionDuration: "300ms",
+          transitionTimingFunction: "ease",
         }}
       >
         <div className="w-full flex flex-row items-center justify-between px-6 py-3 relative">
-          {React.Children.map(children, (child) =>
-            React.isValidElement(child)
-              ? React.cloneElement(child as React.ReactElement<{ visible?: boolean }>, { visible })
-              : child
-          )}
+          {children}
         </div>
       </GlassEffect>
     </motion.div>
   );
 };
 
-export const NavItems = ({ items, className, onItemClick, visible }: NavItemsProps & { visible?: boolean }) => {
+export const NavItems = ({ items, className, onItemClick, visible: propVisible }: NavItemsProps & { visible?: boolean }) => {
   const [hovered, setHovered] = useState<number | null>(null);
+  const pathname = usePathname();
+  const { visible: contextVisible } = useNavbar();
+  const visible = propVisible ?? contextVisible;
 
   return (
     <motion.div
@@ -155,25 +159,43 @@ export const NavItems = ({ items, className, onItemClick, visible }: NavItemsPro
         className,
       )}
     >
-      {items.map((item, idx) => (
-        <a
-          onMouseEnter={() => setHovered(idx)}
-          onClick={onItemClick}
-          className="relative px-4 py-2 text-sm tracking-wide transition-colors duration-200"
-          style={{ color: visible ? "var(--vcmv-taupe)" : "#ffffff" }}
-          key={`link-${idx}`}
-          href={item.link}
-        >
-          {hovered === idx && (
-            <motion.div
-              layoutId="hovered"
-              className="absolute inset-0 h-full w-full rounded-full"
-              style={{ backgroundColor: "color-mix(in srgb, var(--vcmv-gold) 12%, transparent)" }}
-            />
-          )}
-          <span className="relative z-20">{item.name}</span>
-        </a>
-      ))}
+      {items.map((item, idx) => {
+        const active = isActivePath(pathname, item.link);
+        return (
+          <Link
+            onMouseEnter={() => setHovered(idx)}
+            onClick={onItemClick}
+            aria-current={active ? "page" : undefined}
+            className="relative px-4 py-2 text-sm tracking-wide transition-colors duration-200"
+            style={{
+              color: visible
+                ? active
+                  ? "var(--vcmv-charcoal)"
+                  : "var(--vcmv-taupe)"
+                : "#ffffff",
+              fontWeight: active ? 500 : 400,
+            }}
+            key={`link-${idx}`}
+            href={item.link}
+          >
+            {hovered === idx && (
+              <motion.div
+                layoutId="hovered"
+                className="absolute inset-0 h-full w-full rounded-full"
+                style={{ backgroundColor: "color-mix(in srgb, var(--vcmv-gold) 12%, transparent)" }}
+              />
+            )}
+            <span className="relative z-20">{item.name}</span>
+            {active && (
+              <span
+                aria-hidden="true"
+                className="absolute left-1/2 bottom-0.5 h-1 w-1 -translate-x-1/2 rounded-full"
+                style={{ backgroundColor: "var(--vcmv-gold)" }}
+              />
+            )}
+          </Link>
+        );
+      })}
     </motion.div>
   );
 };
@@ -219,14 +241,17 @@ export const MobileNav = ({ children, className, visible: propVisible }: MobileN
     >
       <GlassEffect
         disabled={isHome && !visible}
-        className="w-full transition-all duration-500 rounded-[12px]"
+        tint={visible}
+        className="w-full transition-all duration-500 rounded-2xl"
         style={{
           backgroundColor: visible
             ? "color-mix(in srgb, var(--vcmv-ivory) 80%, transparent)"
             : isHome
               ? "transparent"
-              : "color-mix(in srgb, var(--vcmv-charcoal) 40%, transparent)",
-          transition: "background-color 0.3s ease",
+              : "color-mix(in srgb, var(--vcmv-charcoal) 90%, transparent)",
+          transitionProperty: "background-color",
+          transitionDuration: "300ms",
+          transitionTimingFunction: "ease",
         }}
       >
         <div className="w-full flex-col items-center justify-between px-4 py-3 relative">
@@ -312,7 +337,7 @@ export const MobileNavToggle = ({
       onClick={onClick}
       aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
       aria-expanded={isOpen}
-      className="p-2 -mr-2 cursor-pointer flex items-center justify-center transition-colors duration-300 focus:outline-none select-none bg-transparent border-none"
+      className="h-11 w-11 -mr-2 rounded-full cursor-pointer flex items-center justify-center transition-colors duration-300 select-none bg-transparent border-none focus-visible:outline-2 focus-visible:outline-[var(--vcmv-gold)]"
     >
       {isOpen ? (
         <IconX
@@ -335,7 +360,7 @@ export const MobileNavToggle = ({
 
 export const NavbarButton = ({
   href,
-  as: Tag = "a",
+  as: Tag = Link,
   children,
   className,
   variant = "primary",
@@ -355,12 +380,12 @@ export const NavbarButton = ({
 
   const variantStyles = {
     primary:
-      "bg-[#C9A86A] text-[#2B2A28] rounded-full hover:bg-[#b8935a] hover:-translate-y-0.5",
+      "bg-[var(--vcmv-gold)] text-[var(--vcmv-charcoal)] rounded-full hover:bg-[color-mix(in_srgb,var(--vcmv-gold)_82%,white)] hover:-translate-y-0.5",
     secondary:
-      "bg-transparent text-[#6B6258] hover:text-[#2B2A28] rounded-full",
-    dark: "bg-[#2B2A28] text-[#FFF9EF] rounded-full hover:bg-[#3d3c39] hover:-translate-y-0.5",
+      "bg-transparent text-[var(--vcmv-taupe)] hover:text-[var(--vcmv-charcoal)] rounded-full",
+    dark: "bg-[var(--vcmv-charcoal)] text-[var(--vcmv-ivory)] rounded-full hover:bg-[var(--vcmv-taupe)] hover:-translate-y-0.5",
     gradient:
-      "bg-gradient-to-b from-[#C9A86A] to-[#b8935a] text-[#2B2A28] rounded-full hover:-translate-y-0.5",
+      "bg-[var(--vcmv-gold)] text-[var(--vcmv-charcoal)] rounded-full hover:-translate-y-0.5",
   };
 
   return (

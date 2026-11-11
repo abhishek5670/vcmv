@@ -46,7 +46,7 @@ export default function InsightsPageClient() {
               "color-mix(in srgb, var(--vcmv-gold) 20%, transparent)",
           }}
         />
-        <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-16 py-10 md:py-12 lg:py-16 lg:py-12 md:py-10 md:py-12 lg:py-16 lg:py-20">
+        <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-16 py-10 md:py-12 lg:py-20">
           <div
             className="grid grid-cols-1 lg:grid-cols-[1fr_400px] gap-6 md:gap-8 lg:gap-12 items-center"
             style={{
@@ -177,7 +177,7 @@ export default function InsightsPageClient() {
               "color-mix(in srgb, var(--vcmv-gold) 20%, transparent)",
           }}
         />
-        <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-16 py-12 md:py-10 md:py-12 lg:py-16 lg:py-20 lg:py-10 md:py-12 lg:py-16 md:py-12 md:py-10 md:py-12 lg:py-16 lg:py-20 lg:py-28">
+        <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-16 py-16 md:py-20 lg:py-28">
           {/* Search + Filter row */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -396,7 +396,7 @@ export default function InsightsPageClient() {
               ))}
             </div>
           ) : (
-            <div className="py-12 md:py-10 md:py-12 lg:py-16 lg:py-20 text-center">
+            <div className="py-12 md:py-12 lg:py-20 text-center">
               <p
                 style={{
                   fontFamily: "var(--font-cormorant)",

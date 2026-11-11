@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
+import { buildMetadata, breadcrumbSchema, jsonLd, serviceSchema } from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
 import VCMVNavbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import InventoryAuditClient from "./InventoryAuditClient";
 
-export const metadata: Metadata = {
-  title:
-    "Stock Audit & Inventory Verification Services | V C M V & Associates LLP",
+const seo = {
+  path: "/services/inventory-audit",
+  title: "Stock Audit & Inventory Verification in Chennai | VCMV",
   description:
-    "Independent stock audit, physical inventory verification, bank consortium audits, warehouse verification, reconciliation, and shrinkage analysis. V C M V & Associates LLP, Chennai.",
+    "Independent stock audits for banks and consortiums: physical verification, warehouse checks, reconciliation and shrinkage analysis. VCMV, Chennai.",
   keywords: [
     "Stock Audit Chennai",
     "Inventory Verification Services",
@@ -21,9 +23,20 @@ export const metadata: Metadata = {
   ],
 };
 
+export const metadata: Metadata = buildMetadata(seo);
+
+const structuredData = jsonLd(
+  serviceSchema({ name: "Stock Audit & Inventory Verification Services", description: seo.description, path: seo.path }),
+  breadcrumbSchema([
+    { name: "Services", path: "/services" },
+    { name: "Stock Audit & Inventory Verification Services", path: seo.path },
+  ])
+);
+
 export default function InventoryAuditPage() {
   return (
-    <main>
+    <main id="main-content">
+      <JsonLd data={structuredData} />
       <VCMVNavbar />
       <InventoryAuditClient />
       <Footer />
