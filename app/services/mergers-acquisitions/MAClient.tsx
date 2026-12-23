@@ -16,7 +16,7 @@ const steps = [
     number: "02",
     title: "Deal Advisory",
     description:
-      "Support decision-making throughout the transaction—from initial evaluation and structuring through negotiation and documentation.",
+      "Support decision-making throughout the transaction, from initial evaluation and structuring through negotiation and documentation.",
   },
   {
     number: "03",
@@ -68,7 +68,7 @@ export default function MAClient() {
             initial={{ opacity: 0, y: 28 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.7 }}
-            className="mb-16 text-center"
+            className="mb-8 text-center md:mb-12 lg:mb-16"
           >
             <div className="flex items-center justify-center gap-3 mb-6">
               <span
@@ -111,9 +111,9 @@ export default function MAClient() {
                 initial={{ opacity: 0, x: i % 2 === 0 ? -32 : 32 }}
                 animate={isInView ? { opacity: 1, x: 0 } : {}}
                 transition={{ duration: 0.65, delay: i * 0.15 }}
-                className="grid grid-cols-1 lg:grid-cols-[80px_1fr] gap-6 lg:gap-6 md:gap-8 lg:gap-12 items-start"
+                className="grid grid-cols-1 lg:grid-cols-[80px_1fr] gap-4 lg:gap-12 items-start"
                 style={{
-                  padding: "2.5rem 0",
+                  padding: "clamp(1.5rem, 4vw, 2.5rem) 0",
                   borderTop:
                     "1px solid color-mix(in srgb, var(--vcmv-gold) 15%, transparent)",
                 }}
@@ -136,7 +136,7 @@ export default function MAClient() {
                 </div>
 
                 {/* Content */}
-                <div className="flex flex-col lg:flex-row lg:items-start lg:gap-8 md:gap-6 md:gap-8 lg:gap-12 lg:gap-16">
+                <div className="flex flex-col lg:flex-row lg:items-start gap-4 lg:gap-16">
                   <h3
                     className="mb-3 lg:mb-0 lg:w-64 flex-shrink-0"
                     style={{

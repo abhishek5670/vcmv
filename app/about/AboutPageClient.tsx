@@ -53,8 +53,8 @@ export default function AboutPageClient() {
           }}
         />
 
-        <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-16 py-12 md:py-10 md:py-12 lg:py-16 lg:py-24 lg:py-10 md:py-12 lg:py-16 md:py-12 md:py-10 md:py-12 lg:py-16 lg:py-24 lg:py-36">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-6 md:gap-8 lg:gap-12 lg:gap-16 lg:gap-10 md:gap-8 md:gap-6 md:gap-8 lg:gap-12 lg:gap-16 lg:gap-24 items-start">
+        <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-16 py-14 md:py-20 lg:py-28">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-24 items-start">
             {/* Left */}
             <motion.div
               initial={fadeUp.initial}
@@ -131,7 +131,7 @@ export default function AboutPageClient() {
                   initial={{ opacity: 0, scale: 0.95 }}
                   animate={storyInView ? { opacity: 1, scale: 1 } : {}}
                   transition={{ duration: 0.5, delay: 0.3 + i * 0.1 }}
-                  className="p-10"
+                  className="p-5 sm:p-8 lg:p-10"
                   style={{
                     borderBottom:
                       "1px solid color-mix(in srgb, var(--vcmv-gold) 18%, transparent)",
@@ -175,12 +175,12 @@ export default function AboutPageClient() {
         className="relative overflow-hidden"
         style={{ backgroundColor: "var(--vcmv-ivory)" }}
       >
-        <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-16 py-12 md:py-10 md:py-12 lg:py-16 lg:py-24 lg:py-10 md:py-12 lg:py-16 md:py-12 md:py-10 md:py-12 lg:py-16 lg:py-24 lg:py-36">
+        <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-16 py-14 md:py-20 lg:py-28">
           <motion.div
             initial={fadeUp.initial}
             animate={philosophyInView ? fadeUp.animate : {}}
             transition={{ duration: 0.7 }}
-            className="text-center mb-20"
+            className="mb-6 text-center md:mb-10 lg:mb-14"
           >
             <div className="flex items-center justify-center gap-3 mb-6">
               <span
@@ -223,27 +223,15 @@ export default function AboutPageClient() {
                 initial={fadeUp.initial}
                 animate={philosophyInView ? fadeUp.animate : {}}
                 transition={{ duration: 0.65, delay: i * 0.12 }}
-                className="relative group"
-                style={{
-                  padding: "3rem 2.5rem",
-                  borderLeft:
-                    i > 0
-                      ? "1px solid color-mix(in srgb, var(--vcmv-gold) 18%, transparent)"
-                      : "none",
-                  borderTop: "3px solid transparent",
-                  transition: "border-top-color 0.3s ease",
-                }}
-                onMouseEnter={(e) => {
-                  (e.currentTarget as HTMLElement).style.borderTopColor =
-                    "var(--vcmv-gold)";
-                }}
-                onMouseLeave={(e) => {
-                  (e.currentTarget as HTMLElement).style.borderTopColor =
-                    "transparent";
-                }}
+                className="group relative border-t py-7 first:border-t-0 md:border-t-0 md:border-l md:px-6 md:py-8 md:first:border-l-0 lg:px-10 lg:py-10"
+                style={{ borderColor: "color-mix(in srgb, var(--vcmv-gold) 18%, transparent)" }}
               >
                 <span
-                  className="block mb-6 select-none"
+                  aria-hidden="true"
+                  className="absolute inset-x-0 top-0 hidden h-[3px] bg-[var(--vcmv-gold)] opacity-0 transition-opacity duration-300 group-hover:opacity-100 md:block"
+                />
+                <span
+                  className="block mb-3 select-none md:mb-5"
                   style={{
                     fontFamily: "var(--font-cormorant)",
                     fontSize: "3.5rem",
@@ -300,12 +288,12 @@ export default function AboutPageClient() {
               "color-mix(in srgb, var(--vcmv-gold) 20%, transparent)",
           }}
         />
-        <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-16 py-12 md:py-10 md:py-12 lg:py-16 lg:py-24 lg:py-10 md:py-12 lg:py-16 md:py-12 md:py-10 md:py-12 lg:py-16 lg:py-24 lg:py-36">
+        <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-16 py-14 md:py-20 lg:py-28">
           <motion.div
             initial={fadeUp.initial}
             animate={approachInView ? fadeUp.animate : {}}
             transition={{ duration: 0.7 }}
-            className="mb-20"
+            className="mb-6 md:mb-10 lg:mb-14"
           >
             <div className="flex items-center gap-3 mb-6">
               <span
@@ -360,13 +348,10 @@ export default function AboutPageClient() {
                   initial={fadeUp.initial}
                   animate={approachInView ? fadeUp.animate : {}}
                   transition={{ duration: 0.65, delay: 0.3 + i * 0.15 }}
-                  className="relative"
+                  className="relative border-t py-7 first:border-t-0 md:border-t-0 md:px-8 md:py-8 md:odd:border-r lg:border-r lg:px-10 lg:py-12 lg:last:border-r-0"
                   style={{
-                    padding: "3rem 2.5rem",
-                    borderRight:
-                      i < approach.length - 1
-                        ? "1px solid color-mix(in srgb, var(--vcmv-gold) 12%, transparent)"
-                        : "none",
+                    borderColor:
+                      "color-mix(in srgb, var(--vcmv-gold) 12%, transparent)",
                   }}
                 >
                   {/* Dot on timeline */}
@@ -379,7 +364,7 @@ export default function AboutPageClient() {
                   />
 
                   <span
-                    className="block mb-8 mt-6 lg:mt-10"
+                    className="block mb-3 md:mb-5 lg:mt-10"
                     style={{
                       fontFamily: "var(--font-cormorant)",
                       fontSize: "4rem",
@@ -406,8 +391,7 @@ export default function AboutPageClient() {
                   <div
                     className="h-px w-8 mb-5"
                     style={{
-                      backgroundColor: "var(--vcmv-gold)", opacity: 0.
-
+                      backgroundColor: "var(--vcmv-gold)", opacity: 0.5,
                     }}
                   />
                   <p
@@ -441,7 +425,7 @@ export default function AboutPageClient() {
               "color-mix(in srgb, var(--vcmv-gold) 20%, transparent)",
           }}
         />
-        <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-16 py-12 md:py-10 md:py-12 lg:py-16 lg:py-20 text-center">
+        <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-16 py-14 lg:py-20 text-center">
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}

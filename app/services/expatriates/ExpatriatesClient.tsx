@@ -51,7 +51,7 @@ export default function ExpatriatesClient() {
     <>
       <PageHero
         heading="Making International Mobility Simpler"
-        description="Practical tax and regulatory support for expatriates and businesses managing international employee assignments in India — from arrival through exit."
+        description="Practical tax and regulatory support for expatriates and businesses managing international employee assignments in India, from arrival through exit."
         dark
       />
 
@@ -78,7 +78,7 @@ export default function ExpatriatesClient() {
                 transition={{ duration: 0.6, delay: i * 0.08 }}
                 className="group relative"
                 style={{
-                  padding: "2.5rem 2rem",
+                  padding: "clamp(1.75rem, 4vw, 3rem) clamp(1.5rem, 3vw, 2.5rem)",
                   backgroundColor:
                     "color-mix(in srgb, var(--vcmv-gold) 4%, transparent)",
                   border:

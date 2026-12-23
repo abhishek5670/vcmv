@@ -19,7 +19,7 @@ const scopeItems = [
   {
     title: "Valuation Review",
     description:
-      "Assessment of inventory valuation methodology — FIFO, weighted average, NRV — to confirm consistency with applicable accounting standards (Ind AS / ICAI).",
+      "Assessment of inventory valuation methodology (FIFO, weighted average, NRV) to confirm consistency with applicable accounting standards (Ind AS / ICAI).",
   },
   {
     title: "Shrinkage & Pilferage Analysis",
@@ -76,7 +76,7 @@ export default function InventoryAuditClient() {
       <PageHero
         eyebrow="ASSURANCE"
         heading={"Stock Audit &\nInventory Verification Services"}
-        description="Independent, systematic verification of your stock and inventory — from on-site physical count and bank consortium audits to ERP reconciliation, valuation review and process controls."
+        description="Independent, systematic verification of your stock and inventory, from on-site physical count and bank consortium audits to ERP reconciliation, valuation review and process controls."
       />
 
       {/* Scope of Services */}
@@ -97,7 +97,7 @@ export default function InventoryAuditClient() {
             initial={{ opacity: 0, y: 24 }}
             animate={scopeInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.6 }}
-            className="mb-14"
+            className="mb-8 lg:mb-14"
           >
             <div className="flex items-center gap-3 mb-4">
               <span

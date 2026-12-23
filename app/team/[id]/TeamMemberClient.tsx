@@ -31,7 +31,7 @@ export default function TeamMemberClient({ member }: Props) {
     <>
       {/* Hero / Header */}
       <section
-        className="relative overflow-hidden pt-20 md:pt-24 lg:pt-32 pb-8 md:pb-10 lg:pb-12 lg:pt-40 lg:pb-16"
+        className="relative overflow-hidden pt-28 pb-10 md:pt-32 lg:pt-36 lg:pb-16"
         style={{ backgroundColor: "var(--vcmv-charcoal)" }}
       >
         <div
@@ -55,11 +55,11 @@ export default function TeamMemberClient({ member }: Props) {
             initial={{ opacity: 0, x: -16 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.5 }}
-            className="mb-12"
+            className="mb-6 lg:mb-10"
           >
             <Link
               href="/team"
-              className="inline-flex items-center gap-2 text-xs tracking-[0.16em] uppercase transition-colors duration-200"
+              className="inline-flex items-center gap-2 py-2 text-xs tracking-[0.16em] uppercase transition-colors duration-200"
               style={{
                 fontFamily: "var(--font-inter)",
                 fontWeight: 500,
@@ -81,7 +81,7 @@ export default function TeamMemberClient({ member }: Props) {
             </Link>
           </motion.div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-[340px_1fr] gap-6 md:gap-8 lg:gap-12 lg:gap-10 md:gap-14 lg:gap-20 items-start">
+          <div className="grid grid-cols-1 md:grid-cols-[260px_1fr] lg:grid-cols-[340px_1fr] gap-8 md:gap-10 lg:gap-20 items-start">
             {/* Left — Portrait + Contact */}
             <motion.div
               initial={{ opacity: 0, y: 32 }}
@@ -90,16 +90,16 @@ export default function TeamMemberClient({ member }: Props) {
             >
               {/* Image */}
               <div
-                className="relative w-full mb-8 overflow-hidden"
+                className="relative w-full mb-5 overflow-hidden"
                 style={{ aspectRatio: "3/4" }}
               >
                 <Image
                   src={member.image}
                   alt={`${member.name} — ${member.designation}, V C M V & Associates LLP`}
                   fill
-                  className="object-cover object-top"
+                  className="scale-[1.03] object-cover object-top"
                   priority
-                  sizes="(max-width: 1024px) 100vw, 340px"
+                  sizes="(max-width: 768px) 100vw, 340px"
                 />
                 <div
                   className="absolute inset-0"
@@ -249,7 +249,7 @@ export default function TeamMemberClient({ member }: Props) {
               </p>
 
               {/* Details grid */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-0">
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-0">
                 {/* Education */}
                 <div
                   className="py-6 pr-8"
@@ -289,7 +289,7 @@ export default function TeamMemberClient({ member }: Props) {
 
                 {/* Experience */}
                 <div
-                  className="py-6 pl-0 md:pl-8"
+                  className="py-6 pl-0 lg:pl-8"
                   style={{
                     borderTop:
                       "1px solid color-mix(in srgb, var(--vcmv-gold) 18%, transparent)",
@@ -340,8 +340,8 @@ export default function TeamMemberClient({ member }: Props) {
               "color-mix(in srgb, var(--vcmv-gold) 20%, transparent)",
           }}
         />
-        <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-16 py-16 md:py-20 lg:py-28">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-6 md:gap-8 lg:gap-12 lg:gap-16">
+        <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-16 py-12 md:py-16 lg:py-24">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16">
             {/* Areas of Expertise */}
             <motion.div
               initial={{ opacity: 0, x: -28 }}

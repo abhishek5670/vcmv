@@ -74,9 +74,9 @@ export default function ServicesPageClient() {
           transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
         />
 
-        <div className="relative max-w-[90rem] mx-auto px-6 md:px-12 lg:px-20 py-16 md:py-24 lg:py-32 xl:py-40 z-10">
+        <div className="relative max-w-[90rem] mx-auto px-6 md:px-12 lg:px-16 xl:px-20 py-12 md:py-16 lg:py-24 z-10">
           
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 md:gap-8 lg:gap-px lg:bg-[color-mix(in_srgb,var(--vcmv-gold)_15%,transparent)] lg:border lg:border-[color-mix(in_srgb,var(--vcmv-gold)_15%,transparent)]">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-6 lg:gap-px lg:bg-[color-mix(in_srgb,var(--vcmv-gold)_15%,transparent)] lg:border lg:border-[color-mix(in_srgb,var(--vcmv-gold)_15%,transparent)]">
             {services.map((service, i) => {
               const IconComponent = iconMap[service.icon] || Briefcase;
               return (
@@ -85,7 +85,7 @@ export default function ServicesPageClient() {
                   initial={{ opacity: 0, y: 30 }}
                   animate={isInView ? { opacity: 1, y: 0 } : {}}
                   transition={{ duration: 0.6, delay: i * 0.05, ease: "easeOut" }}
-                  className="h-full"
+                  className="h-full last:col-span-full"
                 >
                   <Link
                     href={service.href}
@@ -93,7 +93,7 @@ export default function ServicesPageClient() {
                     onMouseLeave={() => setHovered(null)}
                     className="relative flex flex-col group bg-[var(--vcmv-charcoal)] h-full rounded-sm border border-[color-mix(in_srgb,var(--vcmv-gold)_15%,transparent)] lg:border-none lg:rounded-none z-0 hover:z-10"
                     style={{
-                      padding: "3.5rem 2.5rem",
+                      padding: "clamp(1.75rem, 4vw, 3rem) clamp(1.5rem, 3vw, 2.5rem)",
                       textDecoration: "none",
                       boxShadow: hovered === service.id ? "0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 10px 10px -5px rgba(0, 0, 0, 0.2)" : "0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)",
                       transition: "box-shadow 0.5s ease, transform 0.2s ease",
@@ -120,7 +120,7 @@ export default function ServicesPageClient() {
                     />
 
                     {/* Header Row: Number + Icon */}
-                    <div className="flex items-start justify-between mb-8">
+                    <div className="flex items-start justify-between mb-5 lg:mb-8">
                       <span
                         className="block text-xs tracking-[0.2em] font-semibold"
                         style={{
@@ -161,7 +161,7 @@ export default function ServicesPageClient() {
 
                     {/* Description */}
                     <p
-                      className="flex-grow mb-8"
+                      className="flex-grow mb-5 lg:mb-8"
                       style={{
                         fontFamily: "var(--font-inter)",
                         fontSize: "0.95rem",

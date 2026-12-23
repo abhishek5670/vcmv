@@ -53,7 +53,7 @@ export default function LitigationClient() {
             initial={{ opacity: 0, y: 28 }}
             animate={forumsInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.7 }}
-            className="mb-16"
+            className="mb-8 md:mb-12 lg:mb-16"
           >
             <div className="flex items-center gap-3 mb-6">
               <span
@@ -197,7 +197,7 @@ export default function LitigationClient() {
           }}
         />
         <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-16 py-16 md:py-20 lg:py-28">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-6 md:gap-8 lg:gap-12 lg:gap-16 lg:gap-10 md:gap-8 md:gap-6 md:gap-8 lg:gap-12 lg:gap-16 lg:gap-24">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-24">
             {/* Areas */}
             <motion.div
               initial={{ opacity: 0, x: -28 }}
@@ -263,7 +263,7 @@ export default function LitigationClient() {
               transition={{ duration: 0.75, delay: 0.1 }}
               className="relative"
               style={{
-                padding: "3rem",
+                padding: "clamp(1.5rem, 5vw, 3rem)",
                 borderLeft:
                   "1px solid color-mix(in srgb, var(--vcmv-gold) 20%, transparent)",
               }}

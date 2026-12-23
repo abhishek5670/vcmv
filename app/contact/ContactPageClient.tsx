@@ -117,7 +117,7 @@ export default function ContactPageClient() {
       <PageHero
         eyebrow="GET IN TOUCH"
         heading="Let's Talk About\nYour Business"
-        description="Whether you need tax advice, assurance support, transaction assistance or help navigating a regulatory challenge, our team is ready to understand your requirements."
+        description="Whether you need tax advice, assurance support, transaction assistance or help with a regulatory issue, our team is ready to understand your requirements."
       />
 
       {/* Main content */}
@@ -133,7 +133,7 @@ export default function ContactPageClient() {
           }}
         />
         <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-16 py-16 md:py-20 lg:py-28">
-          <div className="grid grid-cols-1 lg:grid-cols-[1fr_440px] gap-8 md:gap-6 md:gap-8 lg:gap-12 lg:gap-16 lg:gap-10 md:gap-8 md:gap-6 md:gap-8 lg:gap-12 lg:gap-16 lg:gap-24">
+          <div className="grid grid-cols-1 lg:grid-cols-[1fr_440px] gap-10 lg:gap-24">
 
             {/* Contact Form */}
             <motion.div
@@ -492,11 +492,11 @@ export default function ContactPageClient() {
               initial={{ opacity: 0, x: 32 }}
               animate={detailsInView ? { opacity: 1, x: 0 } : {}}
               transition={{ duration: 0.8, delay: 0.1 }}
-              className="space-y-10"
+              className="grid content-start gap-6 md:grid-cols-2 lg:grid-cols-1 lg:gap-8"
             >
               {/* Office */}
               <div
-                className="p-8"
+                className="p-6 sm:p-8 md:row-span-2 lg:row-span-1"
                 style={{
                   backgroundColor: "var(--vcmv-charcoal)",
                 }}
@@ -552,7 +552,7 @@ export default function ContactPageClient() {
                   />
                   <a
                     href="tel:+919962869428"
-                    className="transition-colors duration-200"
+                    className="-my-2.5 inline-block py-2.5 transition-colors duration-200"
                     style={{
                       fontFamily: "var(--font-inter)",
                       fontSize: "0.875rem",
@@ -581,7 +581,7 @@ export default function ContactPageClient() {
                   />
                   <a
                     href="mailto:monish@vcmv.in"
-                    className="transition-colors duration-200"
+                    className="-my-2.5 inline-block py-2.5 transition-colors duration-200"
                     style={{
                       fontFamily: "var(--font-inter)",
                       fontSize: "0.875rem",

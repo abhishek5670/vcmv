@@ -31,15 +31,15 @@ export default function ServicesPreview() {
         transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
       />
 
-      <div className="relative max-w-[90rem] mx-auto px-6 md:px-12 lg:px-20 py-16 md:py-24 lg:py-32 xl:py-40 z-10">
+      <div className="relative max-w-[90rem] mx-auto px-6 md:px-12 lg:px-20 py-14 md:py-20 lg:py-28 xl:py-32 z-10">
 
         {/* Header */}
-        <div className="mb-10 md:mb-20 lg:mb-28">
+        <div className="mb-10 md:mb-12 lg:mb-16">
           <motion.div
             initial={{ opacity: 0, width: 0 }}
             animate={isInView ? { opacity: 1, width: "100%" } : {}}
             transition={{ duration: 1, ease: "easeInOut" }}
-            className="flex items-center gap-6 mb-12 lg:mb-16 overflow-hidden"
+            className="flex items-center gap-6 mb-8 lg:mb-12 overflow-hidden"
           >
             <span
               className="shrink-0"
@@ -200,7 +200,7 @@ export default function ServicesPreview() {
               initial={{ opacity: 0, y: 30 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.6, delay: 0.4 + i * 0.1, ease: "easeOut" }}
-              className="h-full"
+              className="h-full md:last:col-span-2 lg:last:col-span-1"
             >
               <Link
                 href={`/services/${service.id}`}
@@ -208,7 +208,7 @@ export default function ServicesPreview() {
                 onMouseLeave={() => setHovered(null)}
                 className="relative flex flex-col group bg-[var(--vcmv-charcoal)] h-full rounded-sm border border-[color-mix(in_srgb,var(--vcmv-gold)_15%,transparent)] lg:border-none lg:rounded-none z-0 hover:z-10"
                 style={{
-                  padding: "3.5rem 2.5rem",
+                  padding: "clamp(1.75rem, 4vw, 3rem) clamp(1.5rem, 3vw, 2.5rem)",
                   textDecoration: "none",
                   boxShadow: hovered === service.id ? "0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 10px 10px -5px rgba(0, 0, 0, 0.2)" : "0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)",
                   transition: "box-shadow 0.5s ease, transform 0.2s ease",

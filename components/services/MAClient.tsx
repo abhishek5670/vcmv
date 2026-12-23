@@ -16,7 +16,7 @@ const steps = [
     number: "02",
     title: "Deal Advisory",
     description:
-      "Support decision-making throughout the transaction—from initial evaluation and structuring through negotiation and documentation.",
+      "Support decision-making throughout the transaction, from initial evaluation and structuring through negotiation and documentation.",
   },
   {
     number: "03",

@@ -61,7 +61,7 @@ export const teamPageContent: TeamPageContent = {
       ],
       industryExperience: [],
       summary:
-        "Monish has over 12 years of experience in GST, indirect tax and assurance. He has led the indirect tax and assurance practice at a reputed Chennai firm and continues to advise a diverse range of businesses including entrepreneurial ventures and government-linked entities.",
+        "Monish advises businesses, entrepreneurs and government-linked entities on GST, indirect tax and assurance.",
     },
     {
       id: "vinay-kumar-jain",
@@ -92,7 +92,7 @@ export const teamPageContent: TeamPageContent = {
       ],
       industryExperience: [],
       summary:
-        "Vinay brings 12+ years of experience in income tax, audit and investment advisory. He has led the income tax and audit practice at a reputed Chennai firm and works with a broad base of clients including corporates, entrepreneurs and government-related projects.",
+        "Vinay advises companies, entrepreneurs and government-related projects on income tax, audit and investment matters.",
     },
     {
       id: "rakesh-kumar",
@@ -127,7 +127,7 @@ export const teamPageContent: TeamPageContent = {
         "Information Technology",
       ],
       summary:
-        "Rakesh brings focused expertise in audit and forensic advisory. His corporate experience at Royal Enfield in forensics and internal audit, combined with his earlier work at R.G.N Price & Co., gives him a unique perspective on risk, controls and financial reporting.",
+        "Rakesh specialises in audit and forensic advisory, and has worked in forensics and internal audit at Royal Enfield and earlier at R.G.N Price & Co.",
     },
   ],
 };

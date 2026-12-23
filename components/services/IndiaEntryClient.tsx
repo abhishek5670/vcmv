@@ -14,7 +14,7 @@ const entryModes = [
   {
     title: "Joint Venture",
     description:
-      "Structuring considerations for businesses partnering with Indian entities — covering equity structure, governance, tax efficiency and exit planning.",
+      "Structuring considerations for businesses partnering with Indian entities, covering equity structure, governance, tax efficiency and exit planning.",
   },
   {
     title: "Limited Liability Partnership (LLP)",
@@ -29,12 +29,12 @@ const entryModes = [
   {
     title: "Branch Office",
     description:
-      "Advisory around establishing and operating a branch in India — covering regulatory approvals, permitted activities, PE risks and tax obligations.",
+      "Advisory around establishing and operating a branch in India, covering regulatory approvals, permitted activities, PE risks and tax obligations.",
   },
   {
     title: "Project Office",
     description:
-      "Assistance for foreign entities executing specific projects in India — project office setup, regulatory requirements, withholding tax and project completion formalities.",
+      "Assistance for foreign entities executing specific projects in India, including project office setup, regulatory requirements, withholding tax and project completion formalities.",
   },
 ];
 
@@ -47,7 +47,7 @@ export default function IndiaEntryClient() {
     <>
       <PageHero
         heading="Your Gateway to\nDoing Business in India"
-        description="Understand the structural, tax and regulatory considerations involved in establishing an Indian presence. We help foreign businesses evaluate entry options and navigate the setup process."
+        description="Understand the structural, tax and regulatory considerations involved in establishing an Indian presence. We help foreign businesses evaluate entry options and complete the setup process."
         dark
       />
 

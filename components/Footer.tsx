@@ -28,16 +28,15 @@ export default function Footer() {
 
       {/* ── Split section: Nav left | Contact right ── */}
       <div
-        className="max-w-7xl mx-auto px-6 md:px-12 lg:px-16 grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-6 md:gap-8 lg:gap-12 lg:gap-16 lg:gap-0 pt-16 pb-10"
+        className="max-w-7xl mx-auto px-6 md:px-12 lg:px-16 grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-0 pt-12 md:pt-16 pb-10"
         style={{ borderBottom: "1px solid color-mix(in srgb, var(--vcmv-gold) 12%, transparent)" }}
       >
         {/* Left — Navigation */}
         <div
-          className="flex flex-col justify-between lg:pr-16"
-          style={{ borderRight: "0px" }}
+          className="flex flex-col md:pr-8 lg:pr-16"
         >
           {/* Logo mark */}
-          <div className="mb-10">
+          <div className="mb-6 md:mb-10">
             <Link href="/" className="inline-block" style={{ textDecoration: "none" }}>
               <img
                 src="/VCMV-logo.png"
@@ -54,13 +53,13 @@ export default function Footer() {
           </div>
 
           {/* Nav links */}
-          <nav className="mb-6">
-            <ul className="space-y-3">
+          <nav aria-label="Footer">
+            <ul className="grid grid-cols-2 gap-x-6 md:grid-cols-1">
               {navLinks.map((link) => (
                 <li key={link.name}>
                   <Link
                     href={link.href}
-                    className="group flex items-center gap-2 text-xs tracking-[0.18em] uppercase transition-colors duration-200"
+                    className="group flex items-center gap-2 py-2 text-xs tracking-[0.18em] uppercase transition-colors duration-200"
                     style={{
                       color: "color-mix(in srgb, var(--vcmv-cream) 75%, transparent)",
                       fontFamily: "var(--font-inter)",
@@ -86,37 +85,34 @@ export default function Footer() {
 
         {/* Right — Contact block */}
         <div
-          className="flex flex-col justify-between lg:pl-16"
-          style={{ borderLeft: "1px solid color-mix(in srgb, var(--vcmv-gold) 12%, transparent)" }}
+          className="flex flex-col justify-between border-t pt-8 md:border-l md:border-t-0 md:pl-8 md:pt-0 lg:pl-16"
+          style={{ borderColor: "color-mix(in srgb, var(--vcmv-gold) 12%, transparent)" }}
         >
           {/* Statement */}
-          <div className="mb-10">
+          <div className="mb-6 md:mb-8">
             <p
-              className="uppercase tracking-[0.18em] leading-relaxed"
+              className="max-w-sm uppercase tracking-[0.18em] leading-relaxed"
               style={{
                 fontFamily: "var(--font-inter)",
-                fontSize: "0.72rem",
+                fontSize: "0.75rem",
                 fontWeight: 500,
                 color: "var(--vcmv-ivory)",
                 letterSpacing: "0.18em",
                 lineHeight: 1.85,
               }}
             >
-              A multidisciplinary firm of
-              <br />
-              chartered accountants delivering
-              <br />
+              A multidisciplinary firm of chartered accountants delivering
               expertise that creates lasting value.
             </p>
           </div>
 
           {/* Contact prompt */}
-          <div className="mb-8">
+          <div className="mb-6 md:mb-8">
             <p
               className="uppercase tracking-[0.15em] mb-4"
               style={{
                 fontFamily: "var(--font-inter)",
-                fontSize: "0.68rem",
+                fontSize: "0.75rem",
                 color: "color-mix(in srgb, var(--vcmv-cream) 70%, transparent)",
               }}
             >
@@ -128,7 +124,7 @@ export default function Footer() {
             {/* Start a project link */}
             <Link
               href="/contact"
-              className="inline-block text-xs tracking-[0.18em] uppercase transition-colors duration-200"
+              className="inline-block pt-2 text-xs tracking-[0.18em] uppercase transition-colors duration-200"
               style={{
                 fontFamily: "var(--font-inter)",
                 fontWeight: 500,
@@ -151,9 +147,9 @@ export default function Footer() {
           </div>
 
           {/* Office Timing */}
-          <div className="mb-10">
+          <div className="mb-6 md:mb-8">
             <p
-              className="uppercase tracking-[0.15em] mb-1.5 text-[0.68rem]"
+              className="uppercase tracking-[0.15em] mb-1.5 text-xs"
               style={{
                 fontFamily: "var(--font-inter)",
                 color: "var(--vcmv-gold)",
@@ -175,13 +171,13 @@ export default function Footer() {
           </div>
 
           {/* Contact info: Phone/WhatsApp & Email */}
-          <div className="mb-10 space-y-3">
+          <div className="mb-6 md:mb-8">
             <div>
               <a
                 href="https://wa.me/919962869428"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 transition-colors duration-200"
+                className="inline-flex items-center gap-2 py-2 transition-colors duration-200"
                 style={{
                   fontFamily: "var(--font-inter)",
                   fontSize: "0.8rem",
@@ -204,7 +200,7 @@ export default function Footer() {
             <div>
               <Link
                 href="mailto:monish@vcmv.in"
-                className="inline-flex items-center gap-2 transition-colors duration-200"
+                className="inline-flex items-center gap-2 py-2 transition-colors duration-200"
                 style={{
                   fontFamily: "var(--font-inter)",
                   fontSize: "0.8rem",
@@ -227,7 +223,7 @@ export default function Footer() {
           </div>
 
           {/* Copyright & Credit */}
-          <div className="flex flex-col md:flex-row items-center gap-2 md:gap-4 text-xs tracking-[0.1em] uppercase">
+          <div className="flex flex-col items-start gap-2 text-xs tracking-[0.1em] uppercase">
             <p
               style={{
                 fontFamily: "var(--font-inter)",
@@ -237,12 +233,6 @@ export default function Footer() {
             >
               &copy; {year} V C M V &amp; Associates LLP. All rights reserved.
             </p>
-            <span
-              className="hidden md:inline"
-              style={{ color: "color-mix(in srgb, var(--vcmv-gold) 20%, transparent)" }}
-            >
-              ·
-            </span>
             <p
               style={{
                 fontFamily: "var(--font-inter)",
@@ -305,7 +295,7 @@ export default function Footer() {
         className="max-w-7xl mx-auto px-6 md:px-12 lg:px-16 py-5 flex flex-col sm:flex-row items-center justify-between gap-3"
       >
         <p
-          className="text-xs uppercase tracking-[0.14em]"
+          className="text-center text-xs uppercase tracking-[0.14em]"
           style={{
             fontFamily: "var(--font-inter)",
             color: "color-mix(in srgb, var(--vcmv-cream) 55%, transparent)",
@@ -317,13 +307,13 @@ export default function Footer() {
         <div className="flex items-center gap-4">
           {[
             { label: "Privacy Policy", href: "/privacy-policy" },
-            { label: "Terms of Use", href: "#" },
-            { label: "Disclaimer", href: "#" },
+            { label: "Terms of Use", href: "/terms-of-use" },
+            { label: "Disclaimer", href: "/disclaimer" },
           ].map(({ label, href }) => (
             <Link
               key={label}
               href={href}
-              className="text-xs tracking-wide transition-colors duration-200"
+              className="py-2 text-xs tracking-wide transition-colors duration-200"
               style={{
                 fontFamily: "var(--font-inter)",
                 color: "color-mix(in srgb, var(--vcmv-cream) 55%, transparent)",

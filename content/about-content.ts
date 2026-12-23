@@ -5,7 +5,7 @@ export const aboutPageContent = {
     eyebrow: "ABOUT V C M V",
     heading: "Built on expertise.\nDriven by value.",
     description:
-      "V C M V & Associates LLP brings together specialized Chartered Accountants with deep experience across tax, assurance, litigation and business advisory—built to serve businesses that demand more than just compliance.",
+      "V C M V & Associates LLP brings together specialized Chartered Accountants with deep experience across tax, assurance, litigation and business advisory.",
   },
   story: {
     heading: "A modern professional firm with deep expertise.",
@@ -31,13 +31,13 @@ export const aboutPageContent = {
       id: "quality",
       title: "Quality Service",
       description:
-        "We combine deep technical knowledge with disciplined execution. Every engagement is handled with the rigour and attention it deserves.",
+        "We combine deep technical knowledge with disciplined execution.",
     },
     {
       id: "value",
       title: "Client Value",
       description:
-        "Our advice is focused on helping clients make better business and financial decisions—not just on meeting regulatory requirements.",
+        "Our advice is focused on helping clients make better business and financial decisions.",
     },
   ],
   approach: [
@@ -63,7 +63,7 @@ export const aboutPageContent = {
       number: "04",
       title: "Support",
       description:
-        "We stay involved through implementation, compliance or representation where required—not just at the advice stage.",
+        "We stay involved through implementation, compliance or representation where required.",
     },
   ],
 };

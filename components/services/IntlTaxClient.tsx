@@ -31,8 +31,8 @@ export default function IntlTaxClient() {
   return (
     <>
       <PageHero
-        heading="Navigate Cross-Border Tax With Confidence"
-        description="Practical international tax advice for businesses investing, operating and expanding across borders—from India entry to global expansion."
+        heading="Tax Advice for Cross-Border Business"
+        description="Practical international tax advice for businesses investing, operating and expanding across borders, from India entry to global expansion."
         dark
       />
 

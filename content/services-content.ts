@@ -45,7 +45,7 @@ export const servicesOverviewContent = {
       icon: "Scale",
       title: "Direct Tax",
       description:
-        "Corporate tax planning, transaction advisory, withholding compliance and return filing—covering every dimension of India's direct tax environment.",
+        "Corporate tax planning, transaction advisory, withholding compliance and return filing under India's direct tax laws.",
       href: "/services/direct-tax",
     },
     {
@@ -69,7 +69,7 @@ export const servicesOverviewContent = {
       icon: "Receipt",
       title: "GST & Indirect Tax",
       description:
-        "Advisory, compliance, refunds and litigation across GST, customs and indirect tax—aligned to your supply chain and business model.",
+        "Advisory, compliance, refunds and litigation across GST, customs and indirect tax, aligned to your supply chain and business model.",
       href: "/services/gst-indirect-tax",
     },
     {

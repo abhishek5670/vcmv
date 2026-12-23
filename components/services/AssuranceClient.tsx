@@ -19,7 +19,7 @@ const primaryServices = [
   {
     title: "Tax Audit",
     description:
-      "Comprehensive support for reviewing tax-related financial information and applicable tax audit requirements under the Income Tax Act, ensuring complete and accurate disclosure.",
+      "Comprehensive support for reviewing tax-related financial information and applicable tax audit requirements under the Income Tax Act, to support complete and accurate disclosure.",
   },
   {
     title: "IFRS & Financial Reporting",

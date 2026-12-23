@@ -46,10 +46,12 @@ function ServiceAccordionItem({
       style={{ borderColor: "color-mix(in srgb, var(--vcmv-gold) 20%, transparent)" }}
     >
       <button
+        type="button"
+        aria-expanded={isOpen}
         onClick={onToggle}
-        className="w-full py-8 lg:py-10 flex items-center justify-between text-left group outline-none"
+        className="w-full py-5 md:py-6 lg:py-8 flex items-center justify-between text-left group"
       >
-        <div className="flex items-center gap-6 lg:gap-12">
+        <div className="flex items-center gap-4 md:gap-6 lg:gap-12">
           <span
             className="text-sm lg:text-base font-semibold tracking-[0.2em] transition-colors duration-300"
             style={{
@@ -95,8 +97,8 @@ function ServiceAccordionItem({
             transition={{ duration: 0.4, ease: [0.19, 1, 0.22, 1] }}
             className="overflow-hidden"
           >
-            <div className="pb-10 pl-[4.5rem] lg:pl-[6.5rem]">
-              <ul className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-6">
+            <div className="pb-8 pl-10 md:pl-[4.5rem] lg:pl-[6.5rem]">
+              <ul className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-4">
                 {section.items.map((item, i) => (
                   <motion.li
                     key={i}
@@ -139,8 +141,8 @@ export default function ServicePageLayout({
   return (
     <>
       {imageSrc ? (
-        <section className="relative w-full min-h-[65vh] lg:min-h-[80vh] flex items-center justify-center overflow-hidden bg-[var(--vcmv-charcoal)] pt-24 pb-16">
-          <div className="absolute inset-0 bg-[var(--vcmv-charcoal)]/60 z-10 pointer-events-none" />
+        <section className="relative w-full min-h-[420px] md:min-h-[460px] lg:min-h-[70vh] flex items-center justify-center overflow-hidden bg-[var(--vcmv-charcoal)] pt-32 pb-14">
+          <div className="absolute inset-0 bg-[var(--vcmv-charcoal)]/75 z-10 pointer-events-none" />
           <motion.img
             initial={{ scale: 1.1 }}
             animate={{ scale: 1 }}
@@ -151,7 +153,7 @@ export default function ServicePageLayout({
           />
           <div className="absolute bottom-0 left-0 right-0 h-40 bg-gradient-to-t from-[var(--vcmv-charcoal)] to-transparent z-10 pointer-events-none" />
 
-          <div className="relative z-20 max-w-5xl mx-auto px-6 md:px-12 lg:px-20 text-center mt-10 md:mt-16">
+          <div className="relative z-20 max-w-5xl mx-auto px-6 md:px-12 lg:px-20 text-center">
             <motion.h1
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
@@ -195,7 +197,7 @@ export default function ServicePageLayout({
         className="relative overflow-hidden"
         style={{ backgroundColor: "var(--vcmv-charcoal)" }}
       >
-        <div className="max-w-[70rem] mx-auto px-6 md:px-12 lg:px-20 py-16 lg:py-24">
+        <div className="max-w-[70rem] mx-auto px-6 md:px-12 lg:px-20 py-12 md:py-16 lg:py-24">
           <div
             className="border-t"
             style={{ borderColor: "color-mix(in srgb, var(--vcmv-gold) 20%, transparent)" }}
@@ -219,7 +221,7 @@ export default function ServicePageLayout({
         style={{ backgroundColor: "var(--vcmv-ivory)" }}
       >
         <div className="absolute top-0 left-0 right-0 h-px bg-[color-mix(in_srgb,var(--vcmv-gold)_20%,transparent)]" />
-        <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-16 py-20 lg:py-28 text-center">
+        <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-16 py-14 md:py-16 lg:py-24 text-center">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -228,7 +230,7 @@ export default function ServicePageLayout({
             className="flex flex-col items-center"
           >
             <h2
-              className="text-4xl md:text-5xl lg:text-5xl mb-10 text-[var(--vcmv-charcoal)]"
+              className="text-4xl md:text-5xl lg:text-5xl mb-8 text-[var(--vcmv-charcoal)]"
               style={{ fontFamily: "var(--font-cormorant)", lineHeight: 1.1, fontWeight: 600 }}
             >
               Ready to discuss your requirements?
@@ -245,7 +247,7 @@ export default function ServicePageLayout({
                 color: "var(--vcmv-gold)",
                 backgroundColor: "var(--vcmv-charcoal)",
                 textDecoration: "none",
-                padding: "1.25rem 3rem",
+                padding: "1.15rem clamp(1.25rem, 5vw, 3rem)",
               }}
             >
               <span className="absolute inset-0 w-full h-full bg-[var(--vcmv-gold)] translate-y-[100%] group-hover:translate-y-0 transition-transform duration-500 ease-[0.19,1,0.22,1]" />

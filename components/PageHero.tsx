@@ -23,7 +23,7 @@ export default function PageHero({
 
   return (
     <section
-      className="relative overflow-hidden pt-20 md:pt-24 lg:pt-32 pb-20 lg:pt-40 lg:pb-28"
+      className="relative overflow-hidden pt-32 pb-12 md:pt-36 md:pb-16 lg:pt-40 lg:pb-24"
       style={{ backgroundColor: bg }}
     >
       {/* Decorative background grain */}
@@ -73,7 +73,7 @@ export default function PageHero({
           initial={{ opacity: 0, y: 28 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.05, ease: "easeOut" }}
-          className="whitespace-pre-line mb-6"
+          className="mb-6"
           style={{
             fontFamily: "var(--font-cormorant)",
             fontSize: "clamp(2.4rem, 5vw, 4.2rem)",
@@ -84,7 +84,11 @@ export default function PageHero({
             maxWidth: "800px",
           }}
         >
-          {heading.replace(/\\n/g, '\n')}
+          {heading.replace(/\\n/g, "\n").split("\n").map((line) => (
+            <span key={line} className="block">
+              {line}
+            </span>
+          ))}
         </motion.h1>
 
         {/* Gold rule */}

@@ -7,7 +7,7 @@ export default function IPOAdvisoryClient() {
     <ServicePageLayout
       imageSrc="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?q=80&w=2000&auto=format&fit=crop"
       heroHeading="IPO Advisory & Capital Market Services"
-      heroDescription="Navigating the transition from private ownership to the public capital markets with structured readiness planning, regulatory compliance, financial restatement, and transaction guidance."
+      heroDescription="Structured readiness planning, regulatory compliance, financial restatement, and transaction guidance for companies moving from private ownership to the public capital markets."
       ctaText="Discuss Your IPO Journey →"
       sections={[
         {

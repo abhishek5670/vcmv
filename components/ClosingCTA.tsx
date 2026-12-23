@@ -52,7 +52,7 @@ export default function ClosingCTA() {
           initial={{ opacity: 0, y: 32 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.75, delay: 0.1, ease: "easeOut" }}
-          className="mb-6 whitespace-pre-line"
+          className="mb-6"
           style={{
             fontFamily: "var(--font-cormorant)",
             fontSize: "clamp(2rem, 4vw, 3.6rem)",
@@ -62,7 +62,11 @@ export default function ClosingCTA() {
             letterSpacing: "-0.01em",
           }}
         >
-          {closingCTA.heading}
+          {closingCTA.heading.split("\n").map((line) => (
+            <span key={line} className="block">
+              {line}
+            </span>
+          ))}
         </motion.h2>
 
         {/* Gold rule */}
@@ -121,22 +125,6 @@ export default function ClosingCTA() {
             {closingCTA.cta}
           </Link>
         </motion.div>
-
-        {/* Footer note */}
-        <motion.p
-          initial={{ opacity: 0 }}
-          animate={isInView ? { opacity: 1 } : {}}
-          transition={{ duration: 0.6, delay: 0.55 }}
-          className="mt-12 text-xs"
-          style={{
-            color: "color-mix(in srgb, var(--vcmv-cream) 30%, transparent)",
-            fontFamily: "var(--font-inter)",
-            fontWeight: 300,
-            letterSpacing: "0.06em",
-          }}
-        >
-          V C M V &amp; Associates LLP · Chartered Accountants &amp; Advisors
-        </motion.p>
       </div>
     </section>
   );

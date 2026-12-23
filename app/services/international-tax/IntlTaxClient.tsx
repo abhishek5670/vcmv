@@ -31,8 +31,8 @@ export default function IntlTaxClient() {
   return (
     <>
       <PageHero
-        heading="Navigate Cross-Border Tax With Confidence"
-        description="Practical international tax advice for businesses investing, operating and expanding across borders—from India entry to global expansion."
+        heading="Tax Advice for\nCross-Border Business"
+        description="Practical international tax advice for businesses investing, operating and expanding across borders, from India entry to global expansion."
         dark
       />
 
@@ -58,7 +58,7 @@ export default function IntlTaxClient() {
               transition={{ duration: 0.75 }}
               className="relative"
               style={{
-                padding: "3rem",
+                padding: "clamp(1.5rem, 5vw, 3rem)",
                 borderRight:
                   "1px solid color-mix(in srgb, var(--vcmv-gold) 18%, transparent)",
                 borderTop:
@@ -145,7 +145,7 @@ export default function IntlTaxClient() {
               transition={{ duration: 0.75, delay: 0.1 }}
               className="relative"
               style={{
-                padding: "3rem",
+                padding: "clamp(1.5rem, 5vw, 3rem)",
                 borderTop:
                   "3px solid color-mix(in srgb, var(--vcmv-gold) 45%, transparent)",
               }}

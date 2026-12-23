@@ -3,7 +3,8 @@ import { buildMetadata, breadcrumbSchema, jsonLd } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
 import VCMVNavbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import PrivacyPageClient from "./PrivacyPageClient";
+import LegalPage from "@/components/LegalPage";
+import { privacyContent } from "@/content/legal-content";
 
 const seo = {
   path: "/privacy-policy",
@@ -21,7 +22,7 @@ export default function PrivacyPolicyPage() {
     <main id="main-content">
       <JsonLd data={structuredData} />
       <VCMVNavbar />
-      <PrivacyPageClient />
+      <LegalPage {...privacyContent} />
       <Footer />
     </main>
   );

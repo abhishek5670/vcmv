@@ -22,8 +22,9 @@ export const heroSection = {
 export const heroSlides = [
   {
     id: 1,
-    heading: "Strategic Tax & Advisory Solutions",
-    body: "Helping businesses navigate complex tax, regulatory and financial challenges with clarity and confidence.",
+    heading: "Strategic Tax &",
+    headingAccent: "Advisory Solutions",
+    body: "We advise businesses on tax, regulatory and financial matters.",
     cta: "Explore Our Services →",
     ctaHref: "#services",
     image:
@@ -31,17 +32,19 @@ export const heroSlides = [
   },
   {
     id: 2,
-    heading: "Expertise That Goes Beyond Compliance",
-    body: "Practical tax and regulatory solutions designed around your business, not just the rulebook.",
+    heading: "Expertise That Goes",
+    headingAccent: "Beyond Compliance",
+    body: "Practical tax and regulatory advice designed around your business.",
     cta: "Our Expertise →",
     ctaHref: "#expertise",
     image:
-      "https://images.unsplash.com/photo-1497366216548-37526070297c?w=1800&q=80&fit=crop",
+      "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=1800&q=80&fit=crop",
   },
   {
     id: 3,
-    heading: "Clarity for Complex Business Decisions",
-    body: "From transactions and restructuring to valuation and advisory, turn complexity into confident decisions.",
+    heading: "Clarity for Complex",
+    headingAccent: "Business Decisions",
+    body: "We advise on transactions, restructuring and valuation.",
     cta: "Discover Our Expertise →",
     ctaHref: "#expertise",
     image:
@@ -49,22 +52,23 @@ export const heroSlides = [
   },
   {
     id: 4,
-    heading: "Experience. Integrity. Value.",
-    body: "Experienced professionals delivering thoughtful advice with a clear focus on what matters—your business.",
+    heading: "Meet the People",
+    headingAccent: "Behind Our Advice",
+    body: "Experienced professionals delivering thoughtful advice focused on your business.",
     cta: "Meet Our Team →",
     ctaHref: "#team",
     image:
-      "https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=1800&q=80&fit=crop",
+      "https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=1800&q=80&fit=crop",
   },
 ];
 
 export const aboutContent = {
   label: "WHO WE ARE",
-  heading: "Professional expertise.\nPractical thinking.\nLasting value.",
-  body: "V C M V & Associates LLP is a multidisciplinary firm of Chartered Accountants specialising in Direct Tax, International Tax, Transfer Pricing, GST, Assurance and Business Advisory. We bring together deep regulatory knowledge and practical commercial insight to help clients navigate complexity—confidently and effectively.",
+  heading: "Chartered Accountants\nfor tax, assurance\nand advisory.",
+  body: "V C M V & Associates LLP is a multidisciplinary firm of Chartered Accountants specialising in Direct Tax, International Tax, Transfer Pricing, GST, Assurance and Business Advisory. We bring together deep regulatory knowledge and practical commercial insight.",
   cta: "Discover V C M V",
   image:
-    "https://images.unsplash.com/photo-1577495508048-b635879837f1?w=1000&q=80&fit=crop",
+    "https://images.unsplash.com/photo-1497366216548-37526070297c?w=1000&q=80&fit=crop",
 };
 
 export const services = [
@@ -96,7 +100,7 @@ export const services = [
     id: "direct-tax",
     title: "Direct Tax",
     description:
-      "Strategic tax structuring, corporate tax planning, and advisory that minimises liability while keeping you fully compliant.",
+      "Strategic tax structuring, corporate tax planning, and advisory focused on tax efficiency and compliance.",
   },
   {
     id: "international-tax",
@@ -120,7 +124,7 @@ export const services = [
     id: "assurance",
     title: "Assurance & Audit",
     description:
-      "Statutory, tax, internal, and IFC audits that deliver rigorous transparency and build stakeholder confidence.",
+      "Statutory, tax, internal, and IFC audits that build stakeholder confidence.",
   },
 ];
 
@@ -130,7 +134,7 @@ export const whyVCMV = {
     {
       id: "expertise",
       label: "Expertise",
-      copy: "Decades of collective experience across tax, assurance and advisory disciplines — brought to every engagement.",
+      copy: "Decades of collective experience across tax, assurance and advisory disciplines, brought to every engagement.",
     },
     {
       id: "integrity",
@@ -140,12 +144,12 @@ export const whyVCMV = {
     {
       id: "practical-thinking",
       label: "Practical Thinking",
-      copy: "Solutions grounded in commercial reality — not textbook theory. We understand how business actually works.",
+      copy: "Solutions grounded in commercial reality. We understand how business actually works.",
     },
     {
       id: "client-value",
       label: "Client Value",
-      copy: "Every engagement is measured by the tangible difference it makes to your business, not just billable hours.",
+      copy: "Every engagement is measured by the tangible difference it makes to your business.",
     },
   ],
 };

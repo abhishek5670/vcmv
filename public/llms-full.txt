@@ -136,4 +136,6 @@ Phone: +91 99628 69428 | Email: monish@vcmv.in | WhatsApp: https://wa.me/9199628
 - Insights: https://vcmv.in/insights
 - Contact: https://vcmv.in/contact
 - Privacy Policy: https://vcmv.in/privacy-policy
+- Terms of Use: https://vcmv.in/terms-of-use
+- Disclaimer: https://vcmv.in/disclaimer
 - Sitemap: https://vcmv.in/sitemap.xml

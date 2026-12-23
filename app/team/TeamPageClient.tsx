@@ -34,8 +34,8 @@ export default function TeamPageClient() {
               "color-mix(in srgb, var(--vcmv-gold) 20%, transparent)",
           }}
         />
-        <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-16 py-16 md:py-20 lg:py-28">
-          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-8 lg:gap-10">
+        <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-16 py-14 md:py-16 lg:py-24">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-6 lg:gap-10">
             {members.map((member, i) => (
               <motion.div
                 key={member.id}
@@ -53,7 +53,7 @@ export default function TeamPageClient() {
                     src={member.image}
                     alt={`${member.name}, ${member.designation} at V C M V & Associates LLP`}
                     fill
-                    className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                    className="object-cover object-top scale-[1.03] transition-transform duration-700 group-hover:scale-105"
                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
                   />
                   {/* Overlay */}
@@ -131,7 +131,7 @@ export default function TeamPageClient() {
                     <a
                       href={`mailto:${member.email}`}
                       aria-label={`Email ${member.name}`}
-                      className="transition-colors duration-200"
+                      className="-m-2.5 p-2.5 transition-colors duration-200"
                       style={{ color: "var(--vcmv-taupe)" }}
                       onMouseEnter={(e) =>
                         ((e.currentTarget as HTMLElement).style.color =
@@ -147,7 +147,7 @@ export default function TeamPageClient() {
                     <a
                       href={`tel:${member.phone}`}
                       aria-label={`Call ${member.name}`}
-                      className="transition-colors duration-200"
+                      className="-m-2.5 p-2.5 transition-colors duration-200"
                       style={{ color: "var(--vcmv-taupe)" }}
                       onMouseEnter={(e) =>
                         ((e.currentTarget as HTMLElement).style.color =
@@ -165,7 +165,7 @@ export default function TeamPageClient() {
                   {/* View Profile */}
                   <Link
                     href={`/team/${member.id}`}
-                    className="mt-auto inline-block text-xs tracking-[0.12em] uppercase transition-all duration-200"
+                    className="mt-auto inline-block self-start pt-2 text-xs tracking-[0.12em] uppercase transition-all duration-200"
                     style={{
                       fontFamily: "var(--font-inter)",
                       fontWeight: 500,

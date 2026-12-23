@@ -15,12 +15,6 @@ export default function WhyVCMV() {
       className="relative overflow-hidden"
       style={{ backgroundColor: "var(--vcmv-ivory)" }}
     >
-      {/* Decorative vertical rule */}
-      <div
-        className="absolute left-1/2 top-0 bottom-0 w-px hidden lg:block"
-        style={{ backgroundColor: "color-mix(in srgb, var(--vcmv-gold) 12%, transparent)" }}
-      />
-
       <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-16 py-16 md:py-20 lg:py-28">
 
         {/* Heading */}
@@ -28,7 +22,7 @@ export default function WhyVCMV() {
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.7 }}
-          className="mb-20 text-center"
+          className="mb-6 text-center md:mb-10 lg:mb-14"
         >
           <div className="flex items-center justify-center gap-3 mb-6">
             <span className="inline-block h-px w-8" style={{ backgroundColor: "var(--vcmv-gold)" }} />
@@ -41,7 +35,7 @@ export default function WhyVCMV() {
             <span className="inline-block h-px w-8" style={{ backgroundColor: "var(--vcmv-gold)" }} />
           </div>
           <h2
-            className="whitespace-pre-line mx-auto"
+            className="mx-auto"
             style={{
               fontFamily: "var(--font-cormorant)",
               fontSize: "clamp(1.9rem, 3.5vw, 3.2rem)",
@@ -52,7 +46,11 @@ export default function WhyVCMV() {
               maxWidth: "640px",
             }}
           >
-            {whyVCMV.heading}
+            {whyVCMV.heading.split("\n").map((line) => (
+              <span key={line} className="block">
+                {line}
+              </span>
+            ))}
           </h2>
         </motion.div>
 
@@ -64,23 +62,16 @@ export default function WhyVCMV() {
               initial={{ opacity: 0, y: 30 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.65, delay: i * 0.1, ease: "easeOut" }}
-              className="relative group"
-              style={{
-                padding: "3rem 2.5rem",
-                borderLeft: i > 0 ? "1px solid color-mix(in srgb, var(--vcmv-gold) 18%, transparent)" : "none",
-                borderTop: "3px solid transparent",
-                transition: "border-top-color 0.3s ease",
-              }}
-              onMouseEnter={(e) => {
-                (e.currentTarget as HTMLElement).style.borderTopColor = "var(--vcmv-gold)";
-              }}
-              onMouseLeave={(e) => {
-                (e.currentTarget as HTMLElement).style.borderTopColor = "transparent";
-              }}
+              className="group relative border-t py-7 first:border-t-0 last:pb-0 md:border-t-0 md:px-8 md:py-8 md:even:border-l lg:border-l lg:px-10 lg:py-10 lg:first:border-l-0"
+              style={{ borderColor: "color-mix(in srgb, var(--vcmv-gold) 18%, transparent)" }}
             >
+              <span
+                aria-hidden="true"
+                className="absolute inset-x-0 top-0 hidden h-[3px] bg-[var(--vcmv-gold)] opacity-0 transition-opacity duration-300 group-hover:opacity-100 md:block"
+              />
               {/* Large serif number */}
               <span
-                className="block mb-6 select-none"
+                className="block mb-3 select-none md:mb-5"
                 style={{
                   fontFamily: "var(--font-cormorant)",
                   fontSize: "4rem",

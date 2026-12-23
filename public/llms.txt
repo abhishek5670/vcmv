@@ -37,3 +37,5 @@ Hours: Monday–Friday, 9:30 AM – 6:30 PM IST
 - [Contact](https://vcmv.in/contact): Get in touch, office location and WhatsApp.
 - [Insights](https://vcmv.in/insights): Tax updates, regulatory changes and industry insights.
 - [Privacy Policy](https://vcmv.in/privacy-policy): How we handle your data.
+- [Terms of Use](https://vcmv.in/terms-of-use): Terms for using this website.
+- [Disclaimer](https://vcmv.in/disclaimer): Limits of the information on this website.

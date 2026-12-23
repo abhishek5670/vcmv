@@ -115,7 +115,7 @@ export const NavBody = ({ children, className, visible: propVisible }: NavBodyPr
         damping: 50,
       }}
       style={{
-        minWidth: "800px",
+        minWidth: "940px",
       }}
       className={cn(
         "relative z-[60] mx-auto hidden flex-row items-center justify-between self-start lg:flex",

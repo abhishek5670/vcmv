@@ -1,241 +1,284 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { heroSlides } from "@/content/site-content";
-import { Button } from "@/components/ui/button";
-import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
-import { motion, useReducedMotion } from "motion/react";
+import { ArrowRight, ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
+import { useReducedMotion } from "motion/react";
 import Link from "next/link";
 import gsap from "gsap";
 
+const STRIPS = 5;
+const SLIDE_MS = 7000;
+
+// Brand green deepened towards black, so the photos sit in the site's palette
+const SHADE = "color-mix(in srgb, var(--vcmv-charcoal) 65%, black)";
+const shade = (pct: number) => `color-mix(in srgb, ${SHADE} ${pct}%, transparent)`;
+
+const controlClass =
+  "flex h-12 w-12 cursor-pointer items-center justify-center border border-white/25 text-white transition-colors hover:border-[var(--vcmv-gold)] hover:text-[var(--vcmv-gold)]";
+
 export default function HeroSlider() {
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [nextIndex, setNextIndex] = useState(1);
-  const [isAnimating, setIsAnimating] = useState(false);
-  const [isAutoPlaying, setIsAutoPlaying] = useState(true);
-  // No auto-rotation for people who ask their OS for reduced motion
+  // Photo on the strips, photo waiting behind them, and the copy on show.
+  // They differ only while a transition is running.
+  const [stripIndex, setStripIndex] = useState(0);
+  const [behindIndex, setBehindIndex] = useState(0);
+  const [textIndex, setTextIndex] = useState(0);
+  const [isPlaying, setIsPlaying] = useState(true);
   const reduceMotion = useReducedMotion();
 
   const stripsRef = useRef<(HTMLDivElement | null)[]>([]);
   const textRef = useRef<HTMLDivElement>(null);
-  const currentSlide = heroSlides[currentIndex];
+  const timelineRef = useRef<gsap.core.Timeline | null>(null);
+  const busyRef = useRef(false);
 
-  const totalStrips = 5;
+  const slide = heroSlides[textIndex];
 
-  const handleNext = () => {
-    if (isAnimating) return;
-    setIsAutoPlaying(false);
-    triggerTransition("next");
-  };
+  const showSlide = useCallback(
+    (target: number) => {
+      if (busyRef.current) return;
+      const index = (target + heroSlides.length) % heroSlides.length;
 
-  const handlePrev = () => {
-    if (isAnimating) return;
-    setIsAutoPlaying(false);
-    triggerTransition("prev");
-  };
+      if (reduceMotion) {
+        setBehindIndex(index);
+        setStripIndex(index);
+        setTextIndex(index);
+        return;
+      }
 
-  const goToSlide = (idx: number) => {
-    if (isAnimating || idx === currentIndex) return;
-    setIsAutoPlaying(false);
-    triggerTransition("jump", idx);
-  };
+      busyRef.current = true;
+      setBehindIndex(index);
 
-  // Auto-play
+      const tl = gsap.timeline({
+        onComplete: () => {
+          busyRef.current = false;
+        },
+      });
+      timelineRef.current = tl;
+
+      tl.to(textRef.current, { y: -16, autoAlpha: 0, duration: 0.3, ease: "power2.in" }, 0);
+      tl.call(() => setTextIndex(index), [], 0.35);
+      tl.fromTo(
+        textRef.current,
+        { y: 20, autoAlpha: 0 },
+        { y: 0, autoAlpha: 1, duration: 0.6, ease: "power3.out", immediateRender: false },
+        0.5
+      );
+
+      stripsRef.current.forEach((strip, i) => {
+        tl.to(
+          strip,
+          { yPercent: i % 2 === 0 ? -100 : 100, duration: 0.9, ease: "power3.inOut" },
+          i * 0.06
+        );
+      });
+
+      // Swap the strip photo while off-screen, then return the strips over the
+      // identical photo behind them
+      tl.call(() => setStripIndex(index), [], ">");
+      tl.set(stripsRef.current, { yPercent: 0 }, ">0.1");
+    },
+    [reduceMotion]
+  );
+
   useEffect(() => {
-    if (!isAutoPlaying || reduceMotion) return;
-    const timer = setInterval(() => {
-      triggerTransition("next");
-    }, 6000);
-    return () => clearInterval(timer);
-  }, [isAutoPlaying, reduceMotion, currentIndex, isAnimating]);
+    if (!isPlaying || reduceMotion) return;
+    const timer = setTimeout(() => showSlide(textIndex + 1), SLIDE_MS);
+    return () => clearTimeout(timer);
+  }, [isPlaying, reduceMotion, textIndex, showSlide]);
 
-  const triggerTransition = (direction: "next" | "prev" | "jump", targetIdx?: number) => {
-    setIsAnimating(true);
+  useEffect(
+    () => () => {
+      timelineRef.current?.kill();
+      busyRef.current = false;
+    },
+    []
+  );
 
-    let newIndex = currentIndex;
-    if (direction === "next") newIndex = currentIndex === heroSlides.length - 1 ? 0 : currentIndex + 1;
-    else if (direction === "prev") newIndex = currentIndex === 0 ? heroSlides.length - 1 : currentIndex - 1;
-    else if (direction === "jump" && targetIdx !== undefined) newIndex = targetIdx;
-
-    setNextIndex(newIndex);
-
-    // Animate text out
-    gsap.to(textRef.current, {
-      y: -30,
-      opacity: 0,
-      duration: 0.4,
-      ease: "power2.in"
-    });
-
-    // Animate strips out
-    const tl = gsap.timeline({
-      onComplete: () => {
-        setCurrentIndex(newIndex);
-
-        // Setup next background behind strips before resetting them
-        setTimeout(() => {
-          // Reset strips immediately to 0
-          gsap.set(stripsRef.current, { y: 0 });
-
-          // Animate text back in
-          gsap.fromTo(textRef.current,
-            { y: 30, opacity: 0 },
-            { y: 0, opacity: 1, duration: 0.8, ease: "power3.out", delay: 0.1 }
-          );
-
-          setIsAnimating(false);
-
-          // Prep the next index for future transitions
-          setNextIndex(newIndex === heroSlides.length - 1 ? 0 : newIndex + 1);
-        }, 50);
-      }
-    });
-
-    // Alternate directions for strips
-    stripsRef.current.forEach((strip, i) => {
-      if (strip) {
-        tl.to(strip, {
-          y: i % 2 === 0 ? "-100%" : "100%",
-          duration: 1.2,
-          ease: "power4.inOut"
-        }, i * 0.08); // Stagger
-      }
-    });
+  // Choosing a slide by hand stops the rotation
+  const choose = (index: number) => {
+    setIsPlaying(false);
+    if (index !== textIndex) showSlide(index);
   };
 
   return (
-    <section className="relative w-full h-[100dvh] overflow-hidden bg-black">
-
-      {/* BACKGROUND (The "Next" Image waiting to be revealed) */}
-      <div className="absolute inset-0 z-0">
-        {/* Decorative backdrop — the slide's meaning is carried by the heading */}
-        <img
-          src={heroSlides[nextIndex].image}
-          alt=""
-          aria-hidden="true"
-          decoding="async"
-          className="w-full h-full object-cover"
-        />
+    <section
+      aria-label="Introduction"
+      className="relative flex min-h-[100dvh] w-full flex-col overflow-hidden"
+      style={{ backgroundColor: SHADE }}
+    >
+      {/* Photos behind the strips. Decorative: the heading carries the meaning */}
+      <div className="absolute inset-0" aria-hidden="true">
+        {heroSlides.map((s, i) => (
+          <img
+            key={s.id}
+            src={s.image}
+            alt=""
+            decoding="async"
+            fetchPriority={i === 0 ? "high" : "low"}
+            className="absolute inset-0 h-full w-full object-cover saturate-[0.6]"
+            style={{ opacity: i === behindIndex ? 1 : 0 }}
+          />
+        ))}
       </div>
 
-      {/* STRIPS (The "Current" Image being sliced) */}
-      <div className="absolute inset-0 z-10 flex w-full h-full">
-        {Array.from({ length: totalStrips }).map((_, i) => (
+      {/* Current photo, cut into strips that slide apart */}
+      <div className="absolute inset-0 flex" aria-hidden="true">
+        {Array.from({ length: STRIPS }).map((_, i) => (
           <div
             key={i}
-            ref={el => { stripsRef.current[i] = el; }}
-            className="relative w-1/5 h-full overflow-hidden"
+            ref={(el) => {
+              stripsRef.current[i] = el;
+            }}
+            className="relative h-full flex-1 overflow-hidden"
           >
             <img
-              src={currentSlide.image}
+              src={heroSlides[stripIndex].image}
               alt=""
-              aria-hidden="true"
-              // Largest element on first paint — fetch it ahead of everything else
-              fetchPriority="high"
-              className="absolute top-0 h-full max-w-none object-cover"
-              style={{
-                width: "500vw",
-                left: `-${i * 100}%`
-              }}
+              className="absolute top-0 h-full max-w-none object-cover saturate-[0.6]"
+              // Percentages are of the strip, so this spans exactly the full hero
+              style={{ width: `${STRIPS * 100}%`, left: `${i * -100}%` }}
             />
           </div>
         ))}
       </div>
 
-      {/* OVERLAY & TEXT CONTENT */}
-      <div className="absolute inset-0 z-20 pointer-events-none flex flex-col justify-center px-6 md:px-16 lg:px-24 md:pt-20">
-        {/* Global image darkening to ensure contrast */}
-        <div className="absolute inset-0 bg-black/30 pointer-events-none" />
+      {/* Brand tint, then extra depth behind the copy, navbar and controls */}
+      <div
+        className="pointer-events-none absolute inset-0"
+        aria-hidden="true"
+        style={{
+          backgroundImage: [
+            `linear-gradient(to bottom, ${shade(70)} 0%, transparent 22%)`,
+            `linear-gradient(to top, ${shade(92)} 0%, transparent 38%)`,
+          ].join(", "),
+          backgroundColor: shade(30),
+        }}
+      />
+      <div
+        className="pointer-events-none absolute inset-0 md:hidden"
+        aria-hidden="true"
+        style={{ backgroundColor: shade(72) }}
+      />
+      <div
+        className="pointer-events-none absolute inset-0 hidden md:block"
+        aria-hidden="true"
+        style={{
+          backgroundImage: `linear-gradient(to right, ${shade(94)} 0%, ${shade(78)} 38%, transparent 78%)`,
+        }}
+      />
 
-        {/* Dark Gradient Overlay at the BOTTOM & CENTER for hero text readability */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent pointer-events-none" />
+      <div className="relative z-10 mx-auto flex w-full max-w-[90rem] flex-1 flex-col px-6 md:px-12 lg:px-20">
+        <div className="flex flex-1 flex-col justify-center pb-12 pt-32">
+          <div className="mb-6 flex items-center gap-4 md:mb-8">
+            <span className="h-px w-8 shrink-0 bg-[var(--vcmv-gold)]" aria-hidden="true" />
+            <span
+              className="text-xs font-medium uppercase tracking-[0.16em] sm:tracking-[0.22em]"
+              style={{ fontFamily: "var(--font-inter)", color: "var(--vcmv-gold)" }}
+            >
+              Chartered Accountants · Chennai
+            </span>
+          </div>
 
-        <div className="relative z-30 max-w-3xl pointer-events-auto flex flex-col items-center text-center md:items-start md:text-left" ref={textRef}>
-          {/* Category Label */}
-          <div className="mb-6 flex items-center justify-center md:justify-start gap-3">
-            <span className="inline-block h-px w-8 bg-primary shadow-sm hidden md:block" />
-            <motion.span
-              animate={{ 
-                boxShadow: ["0px 0px 0px rgba(201,168,106,0)", "0px 0px 14px rgba(201,168,106,0.5)", "0px 0px 0px rgba(201,168,106,0)"],
-                borderColor: ["rgba(201,168,106,0.3)", "rgba(201,168,106,0.8)", "rgba(201,168,106,0.3)"]
+          <div ref={textRef} className="max-w-3xl">
+            <h1
+              className="mb-6"
+              style={{
+                fontSize: "clamp(2.6rem, 5.5vw, 5rem)",
+                lineHeight: 1.05,
+                letterSpacing: "-0.02em",
+                color: "var(--vcmv-ivory)",
               }}
-              transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-              className="text-[10px] sm:text-xs tracking-[0.1em] sm:tracking-[0.22em] uppercase font-medium text-primary px-3 py-1.5 md:px-4 md:py-2 rounded-full bg-black/60 backdrop-blur-md border border-primary/30 shadow-xl whitespace-nowrap"
-              style={{ fontFamily: "var(--font-inter)" }}
             >
-              CA · Tax · Assurance · Advisory
-            </motion.span>
-          </div>
+              {slide.heading}{" "}
+              <span
+                className="block italic"
+                style={{ color: "var(--vcmv-gold)", fontWeight: 400 }}
+              >
+                {slide.headingAccent}
+              </span>
+            </h1>
 
-          <h1
-            className="text-4xl sm:text-5xl lg:text-7xl leading-[1.05] mb-6 text-white font-semibold drop-shadow-[0_4px_24px_rgba(0,0,0,0.8)]"
-            style={{ fontFamily: "var(--font-cormorant)", letterSpacing: "-0.01em", color: "var(--vcmv-cream)" }}
-          >
-            {currentSlide.heading}
-          </h1>
-
-          <p
-            className="text-base sm:text-lg text-white/90 mb-10 max-w-lg leading-relaxed font-light drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)]"
-            style={{ fontFamily: "var(--font-inter)" }}
-          >
-            {currentSlide.body}
-          </p>
-
-          <div className="flex w-full flex-col items-stretch gap-3 sm:w-auto sm:flex-row sm:items-center">
-            <Button
-              size="lg"
-              onClick={() => document.getElementById(currentSlide.ctaHref.replace('#', ''))?.scrollIntoView({ behavior: "smooth" })}
-              className="group bg-primary text-primary-foreground hover:bg-primary/90 rounded-none px-8 py-6 text-xs tracking-widest uppercase font-medium shadow-none"
+            {/* Two lines reserved so the buttons stay put between slides */}
+            <p
+              className="mb-10 min-h-[3.5em] max-w-md text-base sm:text-lg"
+              style={{ color: "var(--vcmv-cream)", fontWeight: 400 }}
             >
-              {currentSlide.cta.replace('→', '').trim()}
-              <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
-            </Button>
-            <Link
-              href="/contact"
-              className="inline-flex items-center justify-center border border-white/40 px-8 py-[1.05rem] text-xs font-medium uppercase tracking-widest text-white transition-colors hover:border-white hover:bg-white/10"
-              style={{ fontFamily: "var(--font-inter)", textDecoration: "none", color: "#ffffff" }}
-            >
-              Talk to a partner
-            </Link>
+              {slide.body}
+            </p>
+
+            <div className="flex flex-col gap-3 sm:flex-row">
+              <a
+                href={slide.ctaHref}
+                className="group inline-flex min-h-[3.25rem] items-center justify-center gap-3 border border-[var(--vcmv-gold)] bg-[var(--vcmv-gold)] px-8 text-xs font-semibold uppercase tracking-widest transition-colors hover:border-[var(--vcmv-cream)] hover:bg-[var(--vcmv-cream)]"
+                style={{ color: "var(--vcmv-charcoal)", textDecoration: "none" }}
+              >
+                {slide.cta.replace("→", "").trim()}
+                <ArrowRight
+                  className="h-4 w-4 transition-transform group-hover:translate-x-1"
+                  aria-hidden="true"
+                />
+              </a>
+              <Link
+                href="/contact"
+                className="inline-flex min-h-[3.25rem] items-center justify-center border border-white/40 px-8 text-xs font-medium uppercase tracking-widest transition-colors hover:border-white hover:bg-white/10"
+                style={{ color: "var(--vcmv-ivory)", textDecoration: "none" }}
+              >
+                Talk to a partner
+              </Link>
+            </div>
           </div>
         </div>
-      </div>
 
-      {/* NAVIGATION CONTROLS */}
-      <div className="absolute bottom-8 left-6 md:left-16 lg:left-24 right-6 md:right-16 lg:right-24 z-30 flex items-center justify-between border-t border-white/20 pt-6">
-        <div className="flex gap-3">
-          {heroSlides.map((_, idx) => (
+        <div className="flex items-center justify-between border-t border-white/20 py-6">
+          <div className="flex gap-2">
+            {heroSlides.map((s, i) => (
+              <button
+                key={s.id}
+                type="button"
+                onClick={() => choose(i)}
+                className="group flex h-11 cursor-pointer items-center"
+                aria-label={`Go to slide ${i + 1}: ${s.heading} ${s.headingAccent}`}
+                aria-current={i === textIndex ? "true" : undefined}
+              >
+                <span
+                  className={`block h-0.5 w-5 transition-colors duration-300 min-[400px]:w-8 sm:w-12 ${
+                    i === textIndex
+                      ? "bg-[var(--vcmv-gold)]"
+                      : "bg-white/35 group-hover:bg-white/80"
+                  }`}
+                />
+              </button>
+            ))}
+          </div>
+
+          <div className="flex gap-2">
             <button
-              key={idx}
-              onClick={() => goToSlide(idx)}
-              className="group py-2 relative"
-              aria-label={`Go to slide ${idx + 1}`}
+              type="button"
+              onClick={() => setIsPlaying((p) => !p)}
+              className={`${controlClass} motion-reduce:hidden`}
+              aria-label={isPlaying ? "Pause slides" : "Play slides"}
             >
-              <div
-                className={`h-[2px] transition-all duration-500 ease-out ${currentIndex === idx ? 'w-12 bg-white' : 'w-4 bg-white/30 group-hover:bg-white/70'}`}
-              />
+              {isPlaying ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
             </button>
-          ))}
-        </div>
-
-        <div className="flex gap-2 text-white pointer-events-auto">
-          <button
-            onClick={handlePrev}
-            className="w-12 h-12 border border-white/20 flex items-center justify-center hover:bg-white/10 hover:border-white/50 backdrop-blur-sm transition-colors cursor-pointer"
-            aria-label="Previous slide"
-          >
-            <ChevronLeft className="w-5 h-5" />
-          </button>
-          <button
-            onClick={handleNext}
-            className="w-12 h-12 border border-white/20 flex items-center justify-center hover:bg-white/10 hover:border-white/50 backdrop-blur-sm transition-colors cursor-pointer"
-            aria-label="Next slide"
-          >
-            <ChevronRight className="w-5 h-5" />
-          </button>
+            <button
+              type="button"
+              onClick={() => choose(textIndex - 1)}
+              className={controlClass}
+              aria-label="Previous slide"
+            >
+              <ChevronLeft className="h-5 w-5" />
+            </button>
+            <button
+              type="button"
+              onClick={() => choose(textIndex + 1)}
+              className={controlClass}
+              aria-label="Next slide"
+            >
+              <ChevronRight className="h-5 w-5" />
+            </button>
+          </div>
         </div>
       </div>
-
     </section>
   );
 }

@@ -21,7 +21,7 @@ const primaryServices = [
   {
     title: "Tax Audit",
     description:
-      "Comprehensive support for reviewing tax-related financial information and applicable tax audit requirements under the Income Tax Act, ensuring complete and accurate disclosure.",
+      "Comprehensive support for reviewing tax-related financial information and applicable tax audit requirements under the Income Tax Act, to support complete and accurate disclosure.",
     href: undefined as string | undefined,
   },
   {
@@ -112,7 +112,7 @@ export default function AssuranceClient() {
                 transition={{ duration: 0.65, delay: i * 0.12 }}
                 className="relative"
                 style={{
-                  padding: "3rem 2rem",
+                  padding: "clamp(1.75rem, 4vw, 3rem) clamp(1.5rem, 3vw, 2.5rem)",
                   borderLeft:
                     i > 0
                       ? "1px solid color-mix(in srgb, var(--vcmv-gold) 18%, transparent)"
@@ -151,7 +151,7 @@ export default function AssuranceClient() {
                 {service.href && (
                   <Link
                     href={service.href}
-                    className="inline-flex items-center gap-2 mt-5 text-xs tracking-widest uppercase transition-colors duration-200"
+                    className="inline-flex items-center gap-2 mt-3 py-2 text-xs tracking-widest uppercase transition-colors duration-200"
                     style={{
                       fontFamily: "var(--font-inter)",
                       fontWeight: 500,
@@ -186,7 +186,7 @@ export default function AssuranceClient() {
             initial={{ opacity: 0, y: 28 }}
             animate={internalInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.7 }}
-            className="mb-14"
+            className="mb-8 lg:mb-14"
           >
             <div className="flex items-center gap-3 mb-6">
               <span
@@ -280,7 +280,7 @@ export default function AssuranceClient() {
             initial={{ opacity: 0, y: 28 }}
             animate={additionalInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.7 }}
-            className="mb-14"
+            className="mb-8 lg:mb-14"
           >
             <div className="flex items-center gap-3 mb-6">
               <span
@@ -319,7 +319,7 @@ export default function AssuranceClient() {
                 animate={additionalInView ? { opacity: 1, y: 0 } : {}}
                 transition={{ duration: 0.55, delay: i * 0.1 }}
                 style={{
-                  padding: "2.5rem 2rem",
+                  padding: "clamp(1.75rem, 4vw, 3rem) clamp(1.5rem, 3vw, 2.5rem)",
                   borderLeft:
                     i > 0
                       ? "1px solid color-mix(in srgb, var(--vcmv-gold) 12%, transparent)"

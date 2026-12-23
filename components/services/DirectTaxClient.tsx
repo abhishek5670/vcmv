@@ -6,7 +6,7 @@ export default function DirectTaxClient() {
   return (
     <ServicePageLayout
       heroHeading="Direct Tax Solutions That Support Better Business Decisions"
-      heroDescription="Navigate India's direct tax environment with practical, well-reasoned advice covering corporate tax, transactions, compliance and withholding requirements."
+      heroDescription="Practical, well-reasoned advice on India's direct taxes, covering corporate tax, transactions, compliance and withholding requirements."
       ctaText="Discuss Your Tax Requirement →"
       sections={[
         {

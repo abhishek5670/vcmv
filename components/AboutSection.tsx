@@ -136,14 +136,14 @@ export default function AboutSection() {
         V C M V
       </div>
 
-      <div className="max-w-[90rem] mx-auto px-6 md:px-12 lg:px-20 py-12 md:py-16 lg:py-24 xl:py-40" ref={containerRef}>
+      <div className="max-w-[90rem] mx-auto px-6 md:px-12 lg:px-20 py-14 md:py-20 lg:py-28 xl:py-32" ref={containerRef}>
 
         {/* ── TOP ROW: Label + Eyebrow line ─────────────── */}
         <motion.div
           initial={{ opacity: 0, width: 0 }}
           animate={isInView ? { opacity: 1, width: "100%" } : {}}
           transition={{ duration: 1, ease: "easeInOut" }}
-          className="flex items-center gap-6 mb-16 lg:mb-24 overflow-hidden"
+          className="flex items-center gap-6 mb-8 md:mb-12 lg:mb-20 overflow-hidden"
         >
           <span
             className="shrink-0"
@@ -164,11 +164,11 @@ export default function AboutSection() {
           />
         </motion.div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_1fr] gap-12 lg:gap-24 xl:gap-32 items-center mb-16 lg:mb-36">
+        <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_1fr] gap-12 lg:gap-24 xl:gap-32 items-center mb-12 lg:mb-20">
           <div className="relative z-10">
             {/* Animated Heading */}
             <h2
-              className="mb-10 lg:mb-12"
+              className="mb-8 lg:mb-12"
               style={{
                 fontFamily: "var(--font-cormorant)",
                 fontSize: "clamp(2.8rem, 5.5vw, 5rem)",
@@ -179,12 +179,12 @@ export default function AboutSection() {
               }}
             >
               {[
-                { text: "Professional", em: false },
-                { text: " expertise.", em: true },
-                { text: " Practical", em: false },
-                { text: " thinking.", em: true },
-                { text: " Lasting", em: false },
-                { text: " value.", em: true },
+                { text: "Chartered", em: false },
+                { text: "Accountants", em: true },
+                { text: "for tax,", em: false },
+                { text: "assurance", em: true },
+                { text: "and", em: false },
+                { text: "advisory.", em: true },
               ].map((chunk, i) => (
                 <motion.span
                   key={i}
@@ -204,11 +204,11 @@ export default function AboutSection() {
                 >
                   {chunk.text}
                 </motion.span>
-              ))}
+              )).flatMap((word, i) => (i === 0 ? [word] : [" ", word]))}
             </h2>
 
             {/* Animated body */}
-            <div className="mb-12 lg:mb-16 max-w-xl pl-4 lg:pl-8" style={{ borderLeft: "1px solid color-mix(in srgb, var(--vcmv-gold) 30%, transparent)" }}>
+            <div className="mb-8 lg:mb-12 max-w-xl pl-4 lg:pl-8" style={{ borderLeft: "1px solid color-mix(in srgb, var(--vcmv-gold) 30%, transparent)" }}>
               <AnimatedParagraph
                 text={aboutContent.body}
                 delay={0.6}
@@ -249,12 +249,12 @@ export default function AboutSection() {
           </div>
 
           {/* RIGHT: Dynamic Image Collage */}
-          <div className="relative h-[600px] lg:h-[750px] w-full mt-10 lg:mt-0">
+          <div className="relative h-[420px] w-full sm:h-[560px] lg:h-[700px]">
 
             {/* Rotating Badge */}
             <motion.div
               style={{ rotate: rotateBadge, zIndex: 10 }}
-              className="absolute -left-10 lg:-left-20 top-1/4 w-32 h-32 lg:w-40 lg:h-40 rounded-full border border-[var(--vcmv-gold)] flex items-center justify-center bg-[var(--vcmv-ivory)] shadow-2xl"
+              className="absolute -left-3 top-1/4 h-24 w-24 md:-left-6 md:h-32 md:w-32 lg:-left-20 lg:h-40 lg:w-40 rounded-full border border-[var(--vcmv-gold)] flex items-center justify-center bg-[var(--vcmv-ivory)] shadow-2xl"
             >
               <div className="relative w-full h-full rounded-full flex items-center justify-center text-[var(--vcmv-charcoal)]">
                 <svg viewBox="0 0 100 100" className="w-full h-full animate-spin-slow" style={{ animationDuration: "20s" }}>
@@ -280,7 +280,8 @@ export default function AboutSection() {
               className="absolute top-0 right-0 w-[85%] h-[75%] lg:h-[80%] z-0 overflow-hidden rounded-sm"
             >
               <motion.img
-                style={{ y: image1Y, width: "100%", height: "120%", objectFit: "cover" }}
+                // Taller than its frame and offset upwards, so the parallax never exposes an edge
+                style={{ y: image1Y, position: "absolute", top: "-10%", width: "100%", height: "120%", objectFit: "cover" }}
                 src={aboutContent.image}
                 alt="V C M V & Associates — professional advisory"
                 className="filter grayscale-[15%] contrast-110"
@@ -296,7 +297,7 @@ export default function AboutSection() {
               className="absolute bottom-0 left-0 w-[55%] h-[45%] lg:h-[50%] z-10 overflow-hidden shadow-2xl rounded-sm border-4 border-[var(--vcmv-ivory)]"
             >
               <motion.img
-                style={{ y: image2Y, width: "100%", height: "130%", objectFit: "cover" }}
+                style={{ y: image2Y, position: "absolute", top: "-15%", width: "100%", height: "130%", objectFit: "cover" }}
                 src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=800&q=80&fit=crop"
                 alt="V C M V Detail"
                 className="filter grayscale-[30%] contrast-100"
@@ -314,12 +315,11 @@ export default function AboutSection() {
         </div>
 
         {/* ── STATS STRIP ──────────────────────────────── */}
-        <div className="mt-20 lg:mt-10">
+        <div>
           <div
-            className="grid grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8 lg:gap-12"
+            className="grid grid-cols-2 gap-x-6 gap-y-8 pt-10 md:grid-cols-4 lg:gap-12 lg:pt-14"
             style={{
               borderTop: "1px solid color-mix(in srgb, var(--vcmv-charcoal) 10%, transparent)",
-              paddingTop: "4rem",
             }}
           >
             {stats.map((stat, i) => (

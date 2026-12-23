@@ -51,7 +51,7 @@ export default function ExpatriatesClient() {
     <>
       <PageHero
         heading="Making International Mobility Simpler"
-        description="Practical tax and regulatory support for expatriates and businesses managing international employee assignments in India — from arrival through exit."
+        description="Practical tax and regulatory support for expatriates and businesses managing international employee assignments in India, from arrival through exit."
         dark
       />
 

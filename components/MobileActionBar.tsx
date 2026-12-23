@@ -29,7 +29,7 @@ export default function MobileActionBar() {
   if (pathname === "/contact") return null;
 
   const btn =
-    "flex h-12 items-center justify-center gap-2 rounded-full text-sm font-medium transition-colors";
+    "flex h-12 items-center justify-center gap-1.5 rounded-full text-[13px] min-[380px]:text-sm font-medium transition-colors";
 
   return (
     <>
