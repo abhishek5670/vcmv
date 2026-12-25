@@ -1,48 +1,39 @@
 import type { Metadata } from "next";
-import { buildMetadata } from "@/lib/seo";
+import { buildMetadata, pageJsonLd } from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
 import VCMVNavbar from "@/components/Navbar";
-import HeroSlider from "@/components/HeroSlider";
+import Hero from "@/components/Hero";
 import AboutSection from "@/components/AboutSection";
 import ServicesPreview from "@/components/ServicesPreview";
 import WhyVCMV from "@/components/WhyVCMV";
 import TeamSection from "@/components/TeamSection";
+import LifeSection from "@/components/LifeSection";
 import ClosingCTA from "@/components/ClosingCTA";
 import Footer from "@/components/Footer";
+import PageMain from "@/components/PageMain";
 
-export const metadata: Metadata = buildMetadata({
+const seo = {
   title: "VCMV & Associates LLP | Chartered Accountants in Chennai",
   description:
-    "Chennai CA firm founded by Big4 alumni. Direct and international tax, transfer pricing, GST, audit, forensic audit, valuation and M&A advisory.",
+    "Partner-led CA firm in Chennai. Direct and international tax, transfer pricing, GST, audit, forensic audit, valuation and M&A advisory.",
   path: "/",
-});
+};
+
+export const metadata: Metadata = buildMetadata(seo);
 
 export default function HomePage() {
   return (
-    <main id="main-content">
-      {/* Sticky fixed navbar */}
+    <PageMain>
+      <JsonLd data={pageJsonLd(seo)} />
       <VCMVNavbar />
-
-      {/* Split-layout hero with image collage */}
-      <HeroSlider />
-
-      {/* About / Who We Are — split editorial */}
+      <Hero />
       <AboutSection />
-
-      {/* Services — dark grid with hover accents */}
       <ServicesPreview />
-
-      {/* Why VCMV — 4 pillars */}
       <WhyVCMV />
-
-      {/* Team — leadership profiles */}
       <TeamSection />
-
-      {/* Closing CTA — dark premium */}
+      <LifeSection />
       <ClosingCTA />
-
-      {/* Footer — split nav/contact + oversized wordmark */}
       <Footer />
-    </main>
+    </PageMain>
   );
 }
-

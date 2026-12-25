@@ -44,7 +44,6 @@ export default function ServicesPageClient() {
   return (
     <>
       <PageHero
-        eyebrow={hero.eyebrow}
         heading={hero.heading}
         description={hero.description}
       />
@@ -141,7 +140,7 @@ export default function ServicesPageClient() {
                       className="block mb-4 text-xs tracking-[0.2em] font-semibold"
                       style={{
                         color: hovered === service.id ? "var(--vcmv-gold)" : "color-mix(in srgb, var(--vcmv-cream) 30%, transparent)",
-                        fontFamily: "var(--font-inter)",
+                        fontFamily: "var(--font-body)",
                         transition: "color 0.4s ease",
                       }}
                     >
@@ -152,9 +151,9 @@ export default function ServicesPageClient() {
                     <h3
                       className="mb-4 transition-colors duration-400"
                       style={{
-                        fontFamily: "var(--font-cormorant)",
-                        fontSize: "1.8rem",
-                        fontWeight: 600,
+                        fontFamily: "var(--font-heading)",
+                        fontSize: "1.476rem",
+                        fontWeight: 500,
                         color: hovered === service.id ? "var(--vcmv-gold)" : "var(--vcmv-ivory)",
                         lineHeight: 1.15,
                         letterSpacing: "-0.01em",
@@ -167,11 +166,11 @@ export default function ServicesPageClient() {
                     <p
                       className="flex-grow mb-8"
                       style={{
-                        fontFamily: "var(--font-inter)",
+                        fontFamily: "var(--font-body)",
                         fontSize: "1rem",
                         color: "color-mix(in srgb, var(--vcmv-cream) 65%, transparent)",
                         lineHeight: 1.6,
-                        fontWeight: 300,
+                        fontWeight: 400,
                       }}
                     >
                       {service.description}
@@ -183,7 +182,7 @@ export default function ServicesPageClient() {
                         className="text-xs font-semibold uppercase tracking-[0.15em] transition-colors duration-300"
                         style={{
                           color: hovered === service.id ? "var(--vcmv-gold)" : "color-mix(in srgb, var(--vcmv-cream) 50%, transparent)",
-                          fontFamily: "var(--font-inter)",
+                          fontFamily: "var(--font-body)",
                         }}
                       >
                         Explore

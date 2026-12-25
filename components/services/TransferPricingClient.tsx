@@ -5,6 +5,7 @@ import ServicePageLayout from "@/components/ServicePageLayout";
 export default function TransferPricingClient() {
   return (
     <ServicePageLayout
+      path="/services/transfer-pricing"
       heroHeading="Transfer Pricing Built Around Your Business"
       heroDescription="From compliance and benchmarking to complex cross-border transactions and dispute resolution, we provide end-to-end transfer pricing support tailored to your group structure."
       ctaText="Discuss Your Transfer Pricing Requirement →"

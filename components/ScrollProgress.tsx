@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { usePathname } from "next/navigation";
 import {
   AnimatePresence,
   motion,
@@ -13,8 +12,6 @@ import {
 /** Thin reading-progress bar + back-to-top button, shown on every page. */
 export default function ScrollProgress() {
   const reduce = useReducedMotion();
-  // Sit above the mobile contact bar, which is hidden on /contact
-  const aboveBar = usePathname() !== "/contact";
   const { scrollYProgress, scrollY } = useScroll();
   const smooth = useSpring(scrollYProgress, {
     stiffness: 140,
@@ -51,7 +48,7 @@ export default function ScrollProgress() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 12 }}
             transition={{ duration: 0.25 }}
-            className={`fixed ${aboveBar ? "bottom-[5.75rem]" : "bottom-6"} right-4 md:bottom-6 md:right-6 z-[90] grid h-11 w-11 place-items-center rounded-full shadow-lg transition-colors duration-200 hover:bg-[var(--vcmv-gold)] hover:text-[var(--vcmv-charcoal)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--vcmv-gold)]`}
+            className="fixed bottom-6 right-6 z-[90] hidden h-11 w-11 place-items-center rounded-full shadow-lg md:grid transition-colors duration-200 hover:bg-[var(--vcmv-gold)] hover:text-[var(--vcmv-charcoal)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--vcmv-gold)]"
             style={{
               backgroundColor: "var(--vcmv-charcoal)",
               color: "var(--vcmv-ivory)",

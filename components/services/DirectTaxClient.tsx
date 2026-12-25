@@ -5,6 +5,7 @@ import ServicePageLayout from "@/components/ServicePageLayout";
 export default function DirectTaxClient() {
   return (
     <ServicePageLayout
+      path="/services/direct-tax"
       heroHeading="Direct Tax Solutions That Support Better Business Decisions"
       heroDescription="Practical, well-reasoned advice on India's direct taxes, covering corporate tax, transactions, compliance and withholding requirements."
       ctaText="Discuss Your Tax Requirement →"

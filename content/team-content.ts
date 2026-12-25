@@ -1,9 +1,17 @@
+import type { StaticImageData } from "next/image";
+import monish from "@/public/team/portraits/monish.jpg";
+import rakesh from "@/public/team/portraits/rakesh.jpg";
+import vinay from "@/public/team/portraits/vinay.jpg";
+
 export interface TeamMember {
   id: string;
   name: string;
   designation: string;
   focus: string;
+  /** Original photo, used for search and share data */
   image: string;
+  /** Web-sized portrait shown on the site */
+  portrait: StaticImageData;
   phone: string;
   email: string;
   education: string[];
@@ -18,7 +26,6 @@ export interface TeamMember {
 
 export interface TeamPageContent {
   hero: {
-    eyebrow: string;
     heading: string;
     description: string;
   };
@@ -27,10 +34,9 @@ export interface TeamPageContent {
 
 export const teamPageContent: TeamPageContent = {
   hero: {
-    eyebrow: "OUR PEOPLE",
-    heading: "Experienced Professionals.\nSpecialized Expertise.",
+    heading: "The partners you will work with.",
     description:
-      "Our partners bring experience across Big4, established CA practices and corporate environments, with focused expertise across tax, assurance, litigation and advisory.",
+      "Our partners bring experience from established CA practices and corporate roles, with a focus on tax, assurance, litigation and advisory.",
   },
   members: [
 
@@ -40,6 +46,7 @@ export const teamPageContent: TeamPageContent = {
       designation: "Partner",
       focus: "GST & Assurance",
       image: "/team/monish.jpeg",
+      portrait: monish,
       phone: "+91 99628 69428",
       email: "monish@vcmv.in",
       education: [
@@ -69,6 +76,7 @@ export const teamPageContent: TeamPageContent = {
       designation: "Partner",
       focus: "Income Tax & Investment Advisory",
       image: "/team/vinay.jpeg",
+      portrait: vinay,
       phone: "+91 98842 72661",
       email: "vinay@vcmv.in",
       education: [
@@ -100,6 +108,7 @@ export const teamPageContent: TeamPageContent = {
       designation: "Partner",
       focus: "Audit & Forensic Advisory",
       image: "/team/rakesh.jpeg",
+      portrait: rakesh,
       phone: "+91 98414 55618",
       email: "rakesh@vcmv.in",
       education: [

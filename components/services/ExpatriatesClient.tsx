@@ -52,7 +52,6 @@ export default function ExpatriatesClient() {
       <PageHero
         heading="Making International Mobility Simpler"
         description="Practical tax and regulatory support for expatriates and businesses managing international employee assignments in India, from arrival through exit."
-        dark
       />
 
       {/* Services Cards */}
@@ -102,9 +101,9 @@ export default function ExpatriatesClient() {
                 <span
                   className="block mb-5 select-none"
                   style={{
-                    fontFamily: "var(--font-cormorant)",
-                    fontSize: "2.5rem",
-                    fontWeight: 600,
+                    fontFamily: "var(--font-heading)",
+                    fontSize: "2.05rem",
+                    fontWeight: 500,
                     color:
                       "color-mix(in srgb, var(--vcmv-gold) 20%, transparent)",
                     lineHeight: 1,
@@ -115,9 +114,9 @@ export default function ExpatriatesClient() {
                 <h3
                   className="mb-4"
                   style={{
-                    fontFamily: "var(--font-cormorant)",
-                    fontSize: "1.35rem",
-                    fontWeight: 600,
+                    fontFamily: "var(--font-heading)",
+                    fontSize: "1.107rem",
+                    fontWeight: 500,
                     color: "var(--vcmv-ivory)",
                     lineHeight: 1.25,
                   }}
@@ -130,12 +129,12 @@ export default function ExpatriatesClient() {
                 />
                 <p
                   style={{
-                    fontFamily: "var(--font-inter)",
+                    fontFamily: "var(--font-body)",
                     fontSize: "0.875rem",
                     color:
                       "color-mix(in srgb, var(--vcmv-cream) 60%, transparent)",
                     lineHeight: 1.7,
-                    fontWeight: 300,
+                    fontWeight: 400,
                   }}
                 >
                   {service.description}
@@ -169,7 +168,7 @@ export default function ExpatriatesClient() {
               href="/contact"
               className="inline-flex items-center justify-center transition-all duration-250"
               style={{
-                fontFamily: "var(--font-inter)",
+                fontFamily: "var(--font-body)",
                 fontSize: "0.8rem",
                 fontWeight: 500,
                 letterSpacing: "0.12em",

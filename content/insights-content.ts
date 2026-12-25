@@ -2,7 +2,6 @@
 
 export const insightsPageContent = {
   hero: {
-    eyebrow: "INSIGHTS",
     heading: "Insights That Keep You Informed",
     description:
       "Explore tax, regulatory and business insights from the V C M V team. Our articles are published with a clear date. Always check it before relying on rates, deadlines or legislation.",

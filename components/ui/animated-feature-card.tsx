@@ -64,7 +64,7 @@ const AnimatedFeatureCard = React.forwardRef<
       {/* Index Number */}
       <div 
         className="absolute top-6 left-6 text-sm font-semibold tracking-[0.2em]"
-        style={{ fontFamily: "var(--font-inter)", color: "color-mix(in srgb, var(--vcmv-gold) 70%, transparent)" }}
+        style={{ fontFamily: "var(--font-body)", color: "color-mix(in srgb, var(--vcmv-gold) 70%, transparent)" }}
       >
         {index}
       </div>
@@ -93,7 +93,7 @@ const AnimatedFeatureCard = React.forwardRef<
           style={{ 
             backgroundColor: 'var(--feature-color-dark)', 
             color: 'var(--feature-color)',
-            fontFamily: "var(--font-inter)"
+            fontFamily: "var(--font-body)"
           }}
         >
           {tag}
@@ -101,9 +101,9 @@ const AnimatedFeatureCard = React.forwardRef<
         <h3 
           className="text-2xl"
           style={{ 
-            fontFamily: "var(--font-cormorant)", 
+            fontFamily: "var(--font-heading)", 
             color: "var(--vcmv-ivory)",
-            fontWeight: 600,
+            fontWeight: 500,
             lineHeight: 1.15
           }}
         >

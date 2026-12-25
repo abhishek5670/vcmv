@@ -5,6 +5,7 @@ import ServicePageLayout from "@/components/ServicePageLayout";
 export default function ValuationClient() {
   return (
     <ServicePageLayout
+      path="/services/valuation"
       heroHeading="Valuation That Supports Critical Decisions"
       heroDescription="Independent and purpose-driven valuation support for transactions, regulatory compliance, financial reporting, restructuring and strategic decision-making."
       ctaText="Discuss Your Valuation Requirement →"

@@ -32,7 +32,6 @@ export default function LitigationClient() {
       <PageHero
         heading="Strong Representation.\nStrategic Resolution."
         description="Tax disputes require technical knowledge, thorough preparation and the right representation. Our team supports clients across multiple stages of tax litigation with structured, evidence-based advocacy."
-        dark
       />
 
       {/* Forum Progression */}
@@ -64,7 +63,7 @@ export default function LitigationClient() {
                 className="text-xs tracking-[0.22em] uppercase"
                 style={{
                   color: "var(--vcmv-gold)",
-                  fontFamily: "var(--font-inter)",
+                  fontFamily: "var(--font-body)",
                   fontWeight: 500,
                 }}
               >
@@ -73,9 +72,9 @@ export default function LitigationClient() {
             </div>
             <h2
               style={{
-                fontFamily: "var(--font-cormorant)",
-                fontSize: "clamp(1.9rem, 3vw, 2.8rem)",
-                fontWeight: 600,
+                fontFamily: "var(--font-heading)",
+                fontSize: "clamp(1.558rem, 2.46vw, 2.296rem)",
+                fontWeight: 500,
                 color: "var(--vcmv-ivory)",
                 lineHeight: 1.18,
                 letterSpacing: "-0.01em",
@@ -130,7 +129,7 @@ export default function LitigationClient() {
                     style={{
                       color:
                         "color-mix(in srgb, var(--vcmv-gold) 40%, transparent)",
-                      fontFamily: "var(--font-inter)",
+                      fontFamily: "var(--font-body)",
                       fontWeight: 500,
                       letterSpacing: "0.15em",
                     }}
@@ -141,9 +140,9 @@ export default function LitigationClient() {
                   <span
                     className="block mb-2"
                     style={{
-                      fontFamily: "var(--font-cormorant)",
-                      fontSize: "1.15rem",
-                      fontWeight: 600,
+                      fontFamily: "var(--font-heading)",
+                      fontSize: "0.943rem",
+                      fontWeight: 500,
                       color: "var(--vcmv-gold)",
                     }}
                   >
@@ -152,12 +151,12 @@ export default function LitigationClient() {
 
                   <span
                     style={{
-                      fontFamily: "var(--font-inter)",
+                      fontFamily: "var(--font-body)",
                       fontSize: "0.78rem",
                       color:
                         "color-mix(in srgb, var(--vcmv-cream) 55%, transparent)",
                       lineHeight: 1.5,
-                      fontWeight: 300,
+                      fontWeight: 400,
                     }}
                   >
                     {step.label}
@@ -213,7 +212,7 @@ export default function LitigationClient() {
                   className="text-xs tracking-[0.22em] uppercase"
                   style={{
                     color: "var(--vcmv-gold)",
-                    fontFamily: "var(--font-inter)",
+                    fontFamily: "var(--font-body)",
                     fontWeight: 500,
                   }}
                 >
@@ -223,9 +222,9 @@ export default function LitigationClient() {
               <h2
                 className="mb-8"
                 style={{
-                  fontFamily: "var(--font-cormorant)",
-                  fontSize: "clamp(1.7rem, 2.5vw, 2.4rem)",
-                  fontWeight: 600,
+                  fontFamily: "var(--font-heading)",
+                  fontSize: "clamp(1.394rem, 2.05vw, 1.968rem)",
+                  fontWeight: 500,
                   color: "var(--vcmv-charcoal)",
                   lineHeight: 1.18,
                 }}
@@ -241,7 +240,7 @@ export default function LitigationClient() {
                     transition={{ duration: 0.45, delay: 0.1 + i * 0.08 }}
                     className="px-5 py-2.5"
                     style={{
-                      fontFamily: "var(--font-inter)",
+                      fontFamily: "var(--font-body)",
                       fontSize: "0.83rem",
                       fontWeight: 500,
                       color: "var(--vcmv-charcoal)",
@@ -277,7 +276,7 @@ export default function LitigationClient() {
                   className="text-xs tracking-[0.22em] uppercase"
                   style={{
                     color: "var(--vcmv-gold)",
-                    fontFamily: "var(--font-inter)",
+                    fontFamily: "var(--font-body)",
                     fontWeight: 500,
                   }}
                 >
@@ -287,9 +286,9 @@ export default function LitigationClient() {
               <h3
                 className="mb-5"
                 style={{
-                  fontFamily: "var(--font-cormorant)",
-                  fontSize: "1.55rem",
-                  fontWeight: 600,
+                  fontFamily: "var(--font-heading)",
+                  fontSize: "1.271rem",
+                  fontWeight: 500,
                   color: "var(--vcmv-charcoal)",
                   lineHeight: 1.2,
                 }}
@@ -298,11 +297,11 @@ export default function LitigationClient() {
               </h3>
               <p
                 style={{
-                  fontFamily: "var(--font-inter)",
+                  fontFamily: "var(--font-body)",
                   fontSize: "0.9rem",
                   color: "var(--vcmv-taupe)",
                   lineHeight: 1.78,
-                  fontWeight: 300,
+                  fontWeight: 400,
                 }}
               >
                 Where matters require representation before High Courts or
@@ -337,9 +336,9 @@ export default function LitigationClient() {
             <p
               className="mb-8"
               style={{
-                fontFamily: "var(--font-cormorant)",
-                fontSize: "clamp(1.6rem, 2.5vw, 2.4rem)",
-                fontWeight: 600,
+                fontFamily: "var(--font-heading)",
+                fontSize: "clamp(1.312rem, 2.05vw, 1.968rem)",
+                fontWeight: 500,
                 color: "var(--vcmv-ivory)",
               }}
             >
@@ -349,7 +348,7 @@ export default function LitigationClient() {
               href="/contact"
               className="inline-flex items-center justify-center transition-all duration-250"
               style={{
-                fontFamily: "var(--font-inter)",
+                fontFamily: "var(--font-body)",
                 fontSize: "0.8rem",
                 fontWeight: 500,
                 letterSpacing: "0.12em",

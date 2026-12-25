@@ -47,7 +47,6 @@ export default function MAClient() {
       <PageHero
         heading="From Opportunity\nto Transaction"
         description="The right transaction starts with the right target and requires disciplined execution from initial evaluation through closing. Our team provides focused support across the deal lifecycle."
-        dark
       />
 
       {/* Process Steps */}
@@ -79,7 +78,7 @@ export default function MAClient() {
                 className="text-xs tracking-[0.22em] uppercase"
                 style={{
                   color: "var(--vcmv-gold)",
-                  fontFamily: "var(--font-inter)",
+                  fontFamily: "var(--font-body)",
                   fontWeight: 500,
                 }}
               >
@@ -92,9 +91,9 @@ export default function MAClient() {
             </div>
             <h2
               style={{
-                fontFamily: "var(--font-cormorant)",
-                fontSize: "clamp(1.9rem, 3vw, 2.8rem)",
-                fontWeight: 600,
+                fontFamily: "var(--font-heading)",
+                fontSize: "clamp(1.558rem, 2.46vw, 2.296rem)",
+                fontWeight: 500,
                 color: "var(--vcmv-ivory)",
                 lineHeight: 1.18,
               }}
@@ -122,9 +121,9 @@ export default function MAClient() {
                 <div className="flex items-center gap-6">
                   <span
                     style={{
-                      fontFamily: "var(--font-cormorant)",
-                      fontSize: "3.5rem",
-                      fontWeight: 600,
+                      fontFamily: "var(--font-heading)",
+                      fontSize: "2.87rem",
+                      fontWeight: 500,
                       color:
                         "color-mix(in srgb, var(--vcmv-gold) 22%, transparent)",
                       lineHeight: 1,
@@ -140,9 +139,9 @@ export default function MAClient() {
                   <h3
                     className="mb-3 lg:mb-0 lg:w-64 flex-shrink-0"
                     style={{
-                      fontFamily: "var(--font-cormorant)",
-                      fontSize: "1.5rem",
-                      fontWeight: 600,
+                      fontFamily: "var(--font-heading)",
+                      fontSize: "1.23rem",
+                      fontWeight: 500,
                       color: "var(--vcmv-gold)",
                       lineHeight: 1.2,
                     }}
@@ -151,12 +150,12 @@ export default function MAClient() {
                   </h3>
                   <p
                     style={{
-                      fontFamily: "var(--font-inter)",
+                      fontFamily: "var(--font-body)",
                       fontSize: "0.9rem",
                       color:
                         "color-mix(in srgb, var(--vcmv-cream) 65%, transparent)",
                       lineHeight: 1.78,
-                      fontWeight: 300,
+                      fontWeight: 400,
                       maxWidth: "560px",
                     }}
                   >
@@ -199,7 +198,7 @@ export default function MAClient() {
               href="/contact"
               className="inline-flex items-center justify-center transition-all duration-250"
               style={{
-                fontFamily: "var(--font-inter)",
+                fontFamily: "var(--font-body)",
                 fontSize: "0.8rem",
                 fontWeight: 500,
                 letterSpacing: "0.12em",

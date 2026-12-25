@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import { buildMetadata, breadcrumbSchema, jsonLd, serviceSchema } from "@/lib/seo";
+import { buildMetadata, pageJsonLd } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
 import VCMVNavbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import PageMain from "@/components/PageMain";
 import IndiaEntryClient from "./IndiaEntryClient";
 
 const seo = {
@@ -24,21 +25,15 @@ const seo = {
 
 export const metadata: Metadata = buildMetadata(seo);
 
-const structuredData = jsonLd(
-  serviceSchema({ name: "Foreign Company Incorporation & India Entry Advisory", description: seo.description, path: seo.path }),
-  breadcrumbSchema([
-    { name: "Services", path: "/services" },
-    { name: "Foreign Company Incorporation & India Entry Advisory", path: seo.path },
-  ])
-);
+const structuredData = pageJsonLd(seo);
 
 export default function IndiaEntryPage() {
   return (
-    <main id="main-content">
+    <PageMain>
       <JsonLd data={structuredData} />
       <VCMVNavbar />
       <IndiaEntryClient />
       <Footer />
-    </main>
+    </PageMain>
   );
 }

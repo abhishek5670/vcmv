@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import { buildMetadata, breadcrumbSchema, jsonLd, serviceSchema } from "@/lib/seo";
+import { buildMetadata, pageJsonLd } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
 import VCMVNavbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import PageMain from "@/components/PageMain";
 import ValuationClient from "./ValuationClient";
 
 const seo = {
@@ -22,21 +23,15 @@ const seo = {
 
 export const metadata: Metadata = buildMetadata(seo);
 
-const structuredData = jsonLd(
-  serviceSchema({ name: "Business & Equity Valuation Services", description: seo.description, path: seo.path }),
-  breadcrumbSchema([
-    { name: "Services", path: "/services" },
-    { name: "Business & Equity Valuation Services", path: seo.path },
-  ])
-);
+const structuredData = pageJsonLd(seo);
 
 export default function ValuationPage() {
   return (
-    <main id="main-content">
+    <PageMain>
       <JsonLd data={structuredData} />
       <VCMVNavbar />
       <ValuationClient />
       <Footer />
-    </main>
+    </PageMain>
   );
 }

@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import { buildMetadata, breadcrumbSchema, jsonLd, serviceSchema } from "@/lib/seo";
+import { buildMetadata, pageJsonLd } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
 import VCMVNavbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import PageMain from "@/components/PageMain";
 import AssuranceClient from "./AssuranceClient";
 
 const seo = {
@@ -23,21 +24,15 @@ const seo = {
 
 export const metadata: Metadata = buildMetadata(seo);
 
-const structuredData = jsonLd(
-  serviceSchema({ name: "Audit & Assurance Services", description: seo.description, path: seo.path }),
-  breadcrumbSchema([
-    { name: "Services", path: "/services" },
-    { name: "Audit & Assurance Services", path: seo.path },
-  ])
-);
+const structuredData = pageJsonLd(seo);
 
 export default function AssurancePage() {
   return (
-    <main id="main-content">
+    <PageMain>
       <JsonLd data={structuredData} />
       <VCMVNavbar />
       <AssuranceClient />
       <Footer />
-    </main>
+    </PageMain>
   );
 }

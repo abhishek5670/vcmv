@@ -1,126 +1,30 @@
-"use client";
-
-import Link from "next/link";
-import { motion } from "framer-motion";
 import VCMVNavbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import PageMain from "@/components/PageMain";
+import RevealWords from "@/components/motion/RevealWords";
+import CTAButton from "@/components/ui/cta-button";
 
 export default function NotFound() {
   return (
-    <main id="main-content">
+    <PageMain>
       <VCMVNavbar />
-      <section
-        className="min-h-[80vh] flex flex-col items-center justify-center relative overflow-hidden"
-        style={{ backgroundColor: "var(--vcmv-ivory)" }}
-      >
-        {/* Background watermark */}
-        <div
-          className="absolute inset-0 flex items-center justify-center pointer-events-none select-none"
-          aria-hidden="true"
-        >
-          <span
-            className="text-[20vw] font-bold leading-none tracking-tighter opacity-[0.04]"
-            style={{
-              fontFamily: "var(--font-cormorant)",
-              color: "var(--vcmv-charcoal)",
-            }}
-          >
-            404
-          </span>
-        </div>
-
-        <div className="relative z-10 text-center px-6 max-w-2xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-          >
-            <p
-              className="text-xs tracking-[0.28em] uppercase mb-6"
-              style={{
-                fontFamily: "var(--font-inter)",
-                color: "var(--vcmv-gold)",
-                fontWeight: 500,
-              }}
-            >
-              Page Not Found
-            </p>
-            <h1
-              className="mb-6 tracking-tight"
-              style={{
-                fontFamily: "var(--font-cormorant)",
-                fontSize: "clamp(2.5rem, 6vw, 4rem)",
-                fontWeight: 500,
-                color: "var(--vcmv-charcoal)",
-                lineHeight: 1.1,
-              }}
-            >
-              This page doesn&apos;t exist.
-            </h1>
-            <p
-              className="mb-10 leading-relaxed"
-              style={{
-                fontFamily: "var(--font-inter)",
-                fontSize: "0.95rem",
-                color: "var(--vcmv-taupe)",
-                fontWeight: 300,
-              }}
-            >
-              The page you&apos;re looking for may have been moved or removed.
-              Return to our homepage or explore our services.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 items-center justify-center">
-              <Link
-                href="/"
-                className="px-8 py-4 text-xs tracking-widest uppercase transition-all duration-200"
-                style={{
-                  fontFamily: "var(--font-inter)",
-                  fontWeight: 500,
-                  color: "var(--vcmv-charcoal)",
-                  backgroundColor: "var(--vcmv-gold)",
-                  textDecoration: "none",
-                }}
-                onMouseEnter={(e) => {
-                  (e.currentTarget as HTMLElement).style.backgroundColor =
-                    "var(--vcmv-charcoal)";
-                  (e.currentTarget as HTMLElement).style.color =
-                    "var(--vcmv-gold)";
-                }}
-                onMouseLeave={(e) => {
-                  (e.currentTarget as HTMLElement).style.backgroundColor =
-                    "var(--vcmv-gold)";
-                  (e.currentTarget as HTMLElement).style.color =
-                    "var(--vcmv-charcoal)";
-                }}
-              >
-                Back to Home
-              </Link>
-              <Link
-                href="/services"
-                className="px-8 py-4 text-xs tracking-widest uppercase transition-all duration-200"
-                style={{
-                  fontFamily: "var(--font-inter)",
-                  fontWeight: 500,
-                  color: "var(--vcmv-charcoal)",
-                  border: "1px solid color-mix(in srgb, var(--vcmv-gold) 40%, transparent)",
-                  textDecoration: "none",
-                }}
-                onMouseEnter={(e) => {
-                  (e.currentTarget as HTMLElement).style.borderColor =
-                    "var(--vcmv-gold)";
-                }}
-                onMouseLeave={(e) => {
-                  (e.currentTarget as HTMLElement).style.borderColor =
-                    "color-mix(in srgb, var(--vcmv-gold) 40%, transparent)";
-                }}
-              >
-                Explore Services
-              </Link>
-            </div>
-          </motion.div>
+      <section className="flex min-h-[80svh] items-center bg-vcmv-charcoal">
+        <div className="mx-auto w-full max-w-7xl px-5 pb-16 pt-32 sm:px-8 lg:px-12">
+          <h1 className="max-w-[14ch] text-[clamp(2.6rem,7vw,5.5rem)] leading-[1.04] tracking-[-0.03em] text-vcmv-ivory">
+            <RevealWords text="We can't find that page." />
+          </h1>
+          <p className="mt-6 max-w-[44ch] text-lg text-vcmv-cream">
+            It may have been moved or removed. Try the homepage, or look through our services.
+          </p>
+          <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+            <CTAButton href="/">Go to homepage</CTAButton>
+            <CTAButton href="/services" variant="outlineLight" arrow={false}>
+              Explore services
+            </CTAButton>
+          </div>
         </div>
       </section>
       <Footer />
-    </main>
+    </PageMain>
   );
 }

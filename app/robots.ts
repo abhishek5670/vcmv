@@ -1,84 +1,27 @@
 import type { MetadataRoute } from "next";
+import { SITE_URL } from "@/lib/seo";
+
+// AI crawlers named so the permission is explicit. Search and answer crawlers can cite
+// the site; GPTBot, ClaudeBot, Google-Extended and similar also cover model training.
+const aiCrawlers = [
+  "OAI-SearchBot",
+  "ChatGPT-User",
+  "GPTBot",
+  "PerplexityBot",
+  "Perplexity-User",
+  "ClaudeBot",
+  "Claude-SearchBot",
+  "Claude-User",
+  "Google-Extended",
+  "Applebot-Extended",
+  "meta-externalagent",
+  "cohere-ai",
+  "YouBot",
+];
 
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: [
-      // ── Standard search engines ──────────────────────────────────────
-      {
-        userAgent: "*",
-        allow: "/",
-      },
-
-      // ── AI answer engines (explicitly allowed for GEO / citation) ────
-      // OpenAI — ChatGPT browsing & search
-      {
-        userAgent: "OAI-SearchBot",
-        allow: "/",
-      },
-      {
-        userAgent: "ChatGPT-User",
-        allow: "/",
-      },
-      {
-        userAgent: "GPTBot",
-        allow: ["/", "/llms.txt", "/llms-full.txt"],
-      },
-
-      // Perplexity AI
-      {
-        userAgent: "PerplexityBot",
-        allow: "/",
-      },
-
-      // Anthropic — Claude
-      {
-        userAgent: "ClaudeBot",
-        allow: "/",
-      },
-      {
-        userAgent: "Claude-Web",
-        allow: "/",
-      },
-      {
-        userAgent: "anthropic-ai",
-        allow: "/",
-      },
-
-      // Google — Gemini / AI Overview
-      {
-        userAgent: "Googlebot",
-        allow: "/",
-      },
-      {
-        userAgent: "Google-Extended",
-        allow: "/",
-      },
-
-      // Meta — Llama / AI features
-      {
-        userAgent: "meta-externalagent",
-        allow: "/",
-      },
-
-      // Cohere AI
-      {
-        userAgent: "cohere-ai",
-        allow: "/",
-      },
-
-      // You.com
-      {
-        userAgent: "YouBot",
-        allow: "/",
-      },
-
-      // Brave Search AI
-      {
-        userAgent: "Brave",
-        allow: "/",
-      },
-    ],
-    sitemap: "https://vcmv.in/sitemap.xml",
-    host: "https://vcmv.in",
+    rules: ["*", aiCrawlers].map((userAgent) => ({ userAgent, allow: "/", disallow: "/api/" })),
+    sitemap: `${SITE_URL}/sitemap.xml`,
   };
 }

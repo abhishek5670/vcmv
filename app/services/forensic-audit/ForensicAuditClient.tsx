@@ -1,11 +1,11 @@
-"use client";
-
+import photo from "@/public/stock/desk-papers.jpg";
 import ServicePageLayout from "@/components/ServicePageLayout";
 
 export default function ForensicAuditClient() {
   return (
     <ServicePageLayout
-      imageSrc="https://images.unsplash.com/photo-1450133064473-71024230f91b?q=80&w=2000&auto=format&fit=crop"
+      path="/services/forensic-audit"
+      imageSrc={photo}
       heroHeading="Forensic Audit & Investigation Services"
       heroDescription="Uncovering financial anomalies, investigating fraud, tracing diverted funds, and delivering defensible evidentiary insights for corporate boards, lenders, investors, and legal proceedings."
       ctaText="Consult Our Forensic Team →"

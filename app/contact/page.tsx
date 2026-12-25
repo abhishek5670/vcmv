@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
-import { buildMetadata, breadcrumbSchema, jsonLd } from "@/lib/seo";
+import { buildMetadata, pageJsonLd } from "@/lib/seo";
+import Faq from "@/components/Faq";
 import JsonLd from "@/components/JsonLd";
 import VCMVNavbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import PageMain from "@/components/PageMain";
 import ContactPageClient from "./ContactPageClient";
 
 const seo = {
@@ -21,15 +23,16 @@ const seo = {
 
 export const metadata: Metadata = buildMetadata(seo);
 
-const structuredData = jsonLd(breadcrumbSchema([{ name: "Contact", path: seo.path }]));
+const structuredData = pageJsonLd(seo);
 
 export default function ContactPage() {
   return (
-    <main id="main-content">
+    <PageMain>
       <JsonLd data={structuredData} />
       <VCMVNavbar />
       <ContactPageClient />
+      <Faq path={seo.path} />
       <Footer />
-    </main>
+    </PageMain>
   );
 }

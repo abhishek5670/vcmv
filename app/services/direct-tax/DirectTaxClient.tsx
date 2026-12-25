@@ -1,11 +1,11 @@
-"use client";
-
+import photo from "@/public/services/DirectTaxClient.avif";
 import ServicePageLayout from "@/components/ServicePageLayout";
 
 export default function DirectTaxClient() {
   return (
     <ServicePageLayout
-      imageSrc="/services/DirectTaxClient.avif"
+      path="/services/direct-tax"
+      imageSrc={photo}
       heroHeading="Direct Tax Solutions That Support Better Business Decisions"
       heroDescription="Practical, well-reasoned advice on India's direct taxes, covering corporate tax, transactions, compliance and withholding requirements."
       ctaText="Discuss Your Tax Requirement →"

@@ -115,7 +115,7 @@ export const NavBody = ({ children, className, visible: propVisible }: NavBodyPr
         damping: 50,
       }}
       style={{
-        minWidth: "940px",
+        minWidth: "1000px",
       }}
       className={cn(
         "relative z-[60] mx-auto hidden flex-row items-center justify-between self-start lg:flex",
@@ -166,7 +166,7 @@ export const NavItems = ({ items, className, onItemClick, visible: propVisible }
             onMouseEnter={() => setHovered(idx)}
             onClick={onItemClick}
             aria-current={active ? "page" : undefined}
-            className="relative px-4 py-2 text-sm tracking-wide transition-colors duration-200"
+            className="relative px-3.5 py-2 text-[0.95rem] transition-colors duration-200"
             style={{
               color: visible
                 ? active

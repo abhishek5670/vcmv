@@ -82,7 +82,6 @@ export default function AssuranceClient() {
       <PageHero
         heading="Assurance That Builds Confidence"
         description="Independent, structured assurance services designed to strengthen financial reporting, internal controls and business processes."
-        dark
       />
 
       {/* Primary Audit Services */}
@@ -119,9 +118,9 @@ export default function AssuranceClient() {
                 <h3
                   className="mb-4"
                   style={{
-                    fontFamily: "var(--font-cormorant)",
-                    fontSize: "1.6rem",
-                    fontWeight: 600,
+                    fontFamily: "var(--font-heading)",
+                    fontSize: "1.312rem",
+                    fontWeight: 500,
                     color: "var(--vcmv-ivory)",
                     lineHeight: 1.2,
                   }}
@@ -134,12 +133,12 @@ export default function AssuranceClient() {
                 />
                 <p
                   style={{
-                    fontFamily: "var(--font-inter)",
+                    fontFamily: "var(--font-body)",
                     fontSize: "0.875rem",
                     color:
                       "color-mix(in srgb, var(--vcmv-cream) 65%, transparent)",
                     lineHeight: 1.75,
-                    fontWeight: 300,
+                    fontWeight: 400,
                   }}
                 >
                   {service.description}
@@ -179,7 +178,7 @@ export default function AssuranceClient() {
                 className="text-xs tracking-[0.22em] uppercase"
                 style={{
                   color: "var(--vcmv-gold)",
-                  fontFamily: "var(--font-inter)",
+                  fontFamily: "var(--font-body)",
                   fontWeight: 500,
                 }}
               >
@@ -188,9 +187,9 @@ export default function AssuranceClient() {
             </div>
             <h2
               style={{
-                fontFamily: "var(--font-cormorant)",
-                fontSize: "clamp(1.9rem, 3vw, 2.8rem)",
-                fontWeight: 600,
+                fontFamily: "var(--font-heading)",
+                fontSize: "clamp(1.558rem, 2.46vw, 2.296rem)",
+                fontWeight: 500,
                 color: "var(--vcmv-charcoal)",
                 lineHeight: 1.18,
                 letterSpacing: "-0.01em",
@@ -229,7 +228,7 @@ export default function AssuranceClient() {
               >
                 <p
                   style={{
-                    fontFamily: "var(--font-inter)",
+                    fontFamily: "var(--font-body)",
                     fontSize: "0.82rem",
                     color: "var(--vcmv-taupe)",
                     lineHeight: 1.4,
@@ -273,7 +272,7 @@ export default function AssuranceClient() {
                 className="text-xs tracking-[0.22em] uppercase"
                 style={{
                   color: "var(--vcmv-gold)",
-                  fontFamily: "var(--font-inter)",
+                  fontFamily: "var(--font-body)",
                   fontWeight: 500,
                 }}
               >
@@ -282,9 +281,9 @@ export default function AssuranceClient() {
             </div>
             <h2
               style={{
-                fontFamily: "var(--font-cormorant)",
-                fontSize: "clamp(1.9rem, 3vw, 2.8rem)",
-                fontWeight: 600,
+                fontFamily: "var(--font-heading)",
+                fontSize: "clamp(1.558rem, 2.46vw, 2.296rem)",
+                fontWeight: 500,
                 color: "var(--vcmv-ivory)",
                 lineHeight: 1.18,
                 letterSpacing: "-0.01em",
@@ -313,9 +312,9 @@ export default function AssuranceClient() {
                 <h3
                   className="mb-3"
                   style={{
-                    fontFamily: "var(--font-cormorant)",
-                    fontSize: "1.25rem",
-                    fontWeight: 600,
+                    fontFamily: "var(--font-heading)",
+                    fontSize: "1.025rem",
+                    fontWeight: 500,
                     color: "var(--vcmv-gold)",
                     lineHeight: 1.25,
                   }}
@@ -324,12 +323,12 @@ export default function AssuranceClient() {
                 </h3>
                 <p
                   style={{
-                    fontFamily: "var(--font-inter)",
+                    fontFamily: "var(--font-body)",
                     fontSize: "0.83rem",
                     color:
                       "color-mix(in srgb, var(--vcmv-cream) 55%, transparent)",
                     lineHeight: 1.7,
-                    fontWeight: 300,
+                    fontWeight: 400,
                   }}
                 >
                   {service.description}
@@ -363,7 +362,7 @@ export default function AssuranceClient() {
               href="/contact"
               className="inline-flex items-center justify-center transition-all duration-250"
               style={{
-                fontFamily: "var(--font-inter)",
+                fontFamily: "var(--font-body)",
                 fontSize: "0.8rem",
                 fontWeight: 500,
                 letterSpacing: "0.12em",

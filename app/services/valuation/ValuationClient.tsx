@@ -1,11 +1,11 @@
-"use client";
-
+import photo from "@/public/services/ValuationClient.avif";
 import ServicePageLayout from "@/components/ServicePageLayout";
 
 export default function ValuationClient() {
   return (
     <ServicePageLayout
-      imageSrc="/services/ValuationClient.avif"
+      path="/services/valuation"
+      imageSrc={photo}
       heroHeading="Valuation That Supports Critical Decisions"
       heroDescription="Independent and purpose-driven valuation support for transactions, regulatory compliance, financial reporting, restructuring and strategic decision-making."
       ctaText="Discuss Your Valuation Requirement →"

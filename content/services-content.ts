@@ -2,7 +2,6 @@
 
 export const servicesOverviewContent = {
   hero: {
-    eyebrow: "OUR SERVICES",
     heading: "Specialized expertise\nfor every stage of business.",
     description:
       "From compliance and taxation to transactions, disputes and strategic advisory, our services are designed around the specific needs of businesses and their stakeholders.",
@@ -114,3 +113,48 @@ export const servicesOverviewContent = {
     },
   ],
 };
+
+type ServiceLink = { label: string; href: string };
+
+/** The thirteen services sorted into three practices. Used on the home and services pages. */
+export const serviceGroups: {
+  id: string;
+  title: string;
+  intro: string;
+  services: ServiceLink[];
+}[] = [
+  {
+    id: "tax",
+    title: "Tax",
+    intro: "Planning, filing and representation, in India and across borders.",
+    services: [
+      { label: "Direct Tax", href: "/services/direct-tax" },
+      { label: "International Tax", href: "/services/international-tax" },
+      { label: "Transfer Pricing", href: "/services/transfer-pricing" },
+      { label: "GST & Indirect Tax", href: "/services/gst-indirect-tax" },
+      { label: "Tax Litigation", href: "/services/litigation" },
+      { label: "Taxation of Expatriates", href: "/services/expatriates" },
+    ],
+  },
+  {
+    id: "audit",
+    title: "Audit & assurance",
+    intro: "Independent checks on your accounts, stock and controls.",
+    services: [
+      { label: "Assurance & Audit", href: "/services/assurance" },
+      { label: "Forensic Audit & Investigations", href: "/services/forensic-audit" },
+      { label: "Stock Audit & Inventory Verification", href: "/services/inventory-audit" },
+    ],
+  },
+  {
+    id: "transactions",
+    title: "Deals & growth",
+    intro: "Support for setting up, raising capital, buying and selling.",
+    services: [
+      { label: "India Entry & Incorporation", href: "/services/india-entry" },
+      { label: "IPO Advisory & Capital Markets", href: "/services/ipo-advisory" },
+      { label: "Business Valuation", href: "/services/valuation" },
+      { label: "Mergers & Acquisitions", href: "/services/mergers-acquisitions" },
+    ],
+  },
+];

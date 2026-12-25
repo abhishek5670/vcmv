@@ -44,6 +44,11 @@
   --vcmv-cream:    var(--theme-light);
   --vcmv-ivory:    var(--theme-lightest);
 
+  /* Supporting colours: the gold of the "&" in the logo, a warm paper tone, a deeper green */
+  --vcmv-brass:    #D6B27A;
+  --vcmv-sand:     #F4EEE2;
+  --vcmv-ink:      #08261D;
+
   /* shadcn / Tailwind semantic tokens mapped to dynamic theme */
   --background:         var(--theme-lightest);
   --foreground:         var(--theme-darkest);
@@ -62,8 +67,9 @@
 
   /* Font families */
   /* --font-*-next are injected by next/font in app/layout.tsx */
-  --font-cormorant: var(--font-cormorant-next), "Cormorant Garamond", Georgia, serif;
-  --font-inter: var(--font-inter-next), "Inter", system-ui, sans-serif;
+  --font-heading: var(--font-heading-next), "Anek Latin", system-ui, sans-serif;
+  --font-body: var(--font-body-next), "Hanken Grotesk", system-ui, sans-serif;
+  --font-reading: var(--font-serif-next), "Newsreader", Georgia, serif;
 }
 
 @theme inline {
@@ -72,6 +78,9 @@
   --color-vcmv-gold:           var(--vcmv-gold);
   --color-vcmv-cream:          var(--vcmv-cream);
   --color-vcmv-ivory:          var(--vcmv-ivory);
+  --color-vcmv-brass:          var(--vcmv-brass);
+  --color-vcmv-sand:           var(--vcmv-sand);
+  --color-vcmv-ink:            var(--vcmv-ink);
 
   --color-background:          var(--background);
   --color-foreground:          var(--foreground);
@@ -86,7 +95,11 @@
   --color-border:              var(--border);
   --color-input:               var(--input);
   --color-ring:                var(--ring);
-  --font-sans: var(--font-inter);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-heading);
+  --font-serif: var(--font-reading);
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out-soft: cubic-bezier(0.65, 0, 0.15, 1);
 }
 
 /* ─── Base reset ──────────────────────────────────────────────────── */
@@ -111,6 +124,7 @@ html {
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
@@ -125,7 +139,7 @@ html {
   padding: 0.75rem 1.25rem;
   background: var(--vcmv-charcoal);
   color: var(--vcmv-ivory);
-  font-family: var(--font-inter);
+  font-family: var(--font-body);
   font-size: 0.8rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -148,30 +162,130 @@ html {
 body {
   background-color: var(--vcmv-ivory);
   color: var(--vcmv-charcoal);
-  font-family: var(--font-inter);
+  font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
 }
 
 /* ─── Typography ──────────────────────────────────────────────────── */
-h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-cormorant);
-  font-weight: 600;
-  line-height: 1.18;
-  color: var(--vcmv-charcoal);
-  text-wrap: balance;
+/* In the base layer, so utility classes on a component can override them */
+@layer base {
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    font-stretch: 112%;
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--vcmv-charcoal);
+    text-wrap: balance;
+  }
+
+  p {
+    font-weight: 400;
+    line-height: 1.65;
+    text-wrap: pretty;
+  }
+
+  a {
+    color: inherit;
+  }
 }
 
-p {
-  font-family: var(--font-inter);
-  font-weight: 300;
-  line-height: 1.75;
-  text-wrap: pretty;
+@utility font-wide {
+  font-family: var(--font-heading);
+  font-stretch: 112%;
 }
 
-a {
-  color: inherit;
+/* Words of a headline rise into place, one after another */
+@keyframes word-rise {
+  from { transform: translateY(110%); }
+  to   { transform: translateY(0); }
+}
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@utility animate-word {
+  display: inline-block;
+  animation: word-rise 0.9s var(--ease-out-quint) both;
+}
+@utility animate-fade-up {
+  animation: fade-up 0.8s var(--ease-out-quint) both;
+}
+/* Hero: time left on the current part */
+@keyframes hero-progress {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+@utility animate-hero-progress {
+  animation: hero-progress 7s linear both;
+}
+
+/* Loading placeholder: a soft light passing over the shape */
+@keyframes sheen {
+  from { transform: translateX(-100%); }
+  to   { transform: translateX(100%); }
+}
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background-color: color-mix(in srgb, var(--vcmv-cream) 55%, transparent);
+}
+.skeleton.absolute { position: absolute; }
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 20%, rgb(255 255 255 / 0.45) 50%, transparent 80%);
+  animation: sheen 1.6s ease-in-out infinite;
+}
+
+/* Questions open smoothly where the browser supports it, and instantly elsewhere */
+.faq { interpolate-size: allow-keywords; }
+.faq::details-content {
+  height: 0;
+  overflow: clip;
+  transition: height 0.45s var(--ease-out-quint), content-visibility 0.45s allow-discrete;
+}
+.faq[open]::details-content { height: auto; }
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
+
+/* ─── Page transitions ────────────────────────────────────────────── */
+@keyframes vt-fade {
+  from { opacity: 0; }
+}
+::view-transition-old(.page-out) {
+  animation: vt-fade 180ms ease-out reverse both;
+}
+::view-transition-new(.page-in) {
+  animation: vt-fade 420ms ease-out 80ms both;
+}
+/* Partner portrait gliding between card and profile */
+::view-transition-group(.morph) {
+  animation-duration: 620ms;
+  animation-timing-function: var(--ease-out-quint);
+  z-index: 10;
+}
+::view-transition-old(.morph),
+::view-transition-new(.morph) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  overflow: clip;
+  border-radius: 1.5rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
 }
 
 /* ─── Selection ───────────────────────────────────────────────────── */

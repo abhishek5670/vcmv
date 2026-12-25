@@ -48,7 +48,6 @@ export default function IndiaEntryClient() {
       <PageHero
         heading="Your Gateway to\nDoing Business in India"
         description="Understand the structural, tax and regulatory considerations involved in establishing an Indian presence. We help foreign businesses evaluate entry options and complete the setup process."
-        dark
       />
 
       {/* Entry modes */}
@@ -101,9 +100,9 @@ export default function IndiaEntryClient() {
                 <span
                   className="block mb-6 select-none"
                   style={{
-                    fontFamily: "var(--font-cormorant)",
-                    fontSize: "3rem",
-                    fontWeight: 600,
+                    fontFamily: "var(--font-heading)",
+                    fontSize: "2.46rem",
+                    fontWeight: 500,
                     color:
                       "color-mix(in srgb, var(--vcmv-gold) 15%, transparent)",
                     lineHeight: 1,
@@ -115,9 +114,9 @@ export default function IndiaEntryClient() {
                 <h3
                   className="mb-4"
                   style={{
-                    fontFamily: "var(--font-cormorant)",
-                    fontSize: "1.5rem",
-                    fontWeight: 600,
+                    fontFamily: "var(--font-heading)",
+                    fontSize: "1.23rem",
+                    fontWeight: 500,
                     color: "var(--vcmv-ivory)",
                     lineHeight: 1.2,
                     transition: "color 0.3s ease",
@@ -131,12 +130,12 @@ export default function IndiaEntryClient() {
                 />
                 <p
                   style={{
-                    fontFamily: "var(--font-inter)",
+                    fontFamily: "var(--font-body)",
                     fontSize: "0.875rem",
                     color:
                       "color-mix(in srgb, var(--vcmv-cream) 60%, transparent)",
                     lineHeight: 1.75,
-                    fontWeight: 300,
+                    fontWeight: 400,
                   }}
                 >
                   {mode.description}
@@ -171,7 +170,7 @@ export default function IndiaEntryClient() {
               href="/contact"
               className="inline-flex items-center justify-center transition-all duration-250"
               style={{
-                fontFamily: "var(--font-inter)",
+                fontFamily: "var(--font-body)",
                 fontSize: "0.8rem",
                 fontWeight: 500,
                 letterSpacing: "0.12em",

@@ -2,7 +2,6 @@
 
 export const aboutPageContent = {
   hero: {
-    eyebrow: "ABOUT V C M V",
     heading: "Built on expertise.\nDriven by value.",
     description:
       "V C M V & Associates LLP brings together specialized Chartered Accountants with deep experience across tax, assurance, litigation and business advisory.",
@@ -10,14 +9,14 @@ export const aboutPageContent = {
   story: {
     heading: "A modern professional firm with deep expertise.",
     paragraphs: [
-      "V C M V & Associates LLP is a Limited Liability Partnership founded by professionals with experience across Big4 and reputed Chennai firms. The firm brings together specialists in Direct Tax, International Tax, Transfer Pricing, GST and Regulatory matters, Litigation, Advisory and Assurance.",
+      "V C M V & Associates LLP is a Limited Liability Partnership. The firm brings together specialists in Direct Tax, International Tax, Transfer Pricing, GST and Regulatory matters, Litigation, Advisory and Assurance.",
       "V C M V & Associates was converted from a partnership firm into an LLP with effect from 17 January 2019, pursuant to approval from the Ministry of Corporate Affairs and the Institute of Chartered Accountants of India.",
     ],
     stats: [
       { value: "3", label: "Partners" },
       { value: "25+", label: "Years Combined Experience" },
       { value: "2019", label: "LLP Registration" },
-      { value: "Big4", label: "Alumni Background" },
+      { value: "13", label: "Practice Areas" },
     ],
   },
   philosophy: [

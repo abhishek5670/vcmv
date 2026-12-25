@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import { buildMetadata, breadcrumbSchema, jsonLd } from "@/lib/seo";
+import { buildMetadata, pageJsonLd } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
 import VCMVNavbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import PageMain from "@/components/PageMain";
 import LegalPage from "@/components/LegalPage";
 import { termsContent } from "@/content/legal-content";
 
@@ -15,15 +16,15 @@ const seo = {
 
 export const metadata: Metadata = buildMetadata(seo);
 
-const structuredData = jsonLd(breadcrumbSchema([{ name: "Terms of Use", path: seo.path }]));
+const structuredData = pageJsonLd(seo);
 
 export default function TermsOfUsePage() {
   return (
-    <main id="main-content">
+    <PageMain>
       <JsonLd data={structuredData} />
       <VCMVNavbar />
       <LegalPage {...termsContent} />
       <Footer />
-    </main>
+    </PageMain>
   );
 }

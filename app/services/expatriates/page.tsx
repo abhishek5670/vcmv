@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import { buildMetadata, breadcrumbSchema, jsonLd, serviceSchema } from "@/lib/seo";
+import { buildMetadata, pageJsonLd } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
 import VCMVNavbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import PageMain from "@/components/PageMain";
 import ExpatriatesClient from "./ExpatriatesClient";
 
 const seo = {
@@ -21,21 +22,15 @@ const seo = {
 
 export const metadata: Metadata = buildMetadata(seo);
 
-const structuredData = jsonLd(
-  serviceSchema({ name: "Expatriate Tax Services India", description: seo.description, path: seo.path }),
-  breadcrumbSchema([
-    { name: "Services", path: "/services" },
-    { name: "Expatriate Tax Services India", path: seo.path },
-  ])
-);
+const structuredData = pageJsonLd(seo);
 
 export default function ExpatriatesPage() {
   return (
-    <main id="main-content">
+    <PageMain>
       <JsonLd data={structuredData} />
       <VCMVNavbar />
       <ExpatriatesClient />
       <Footer />
-    </main>
+    </PageMain>
   );
 }

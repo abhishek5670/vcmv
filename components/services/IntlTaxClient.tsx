@@ -33,7 +33,6 @@ export default function IntlTaxClient() {
       <PageHero
         heading="Tax Advice for Cross-Border Business"
         description="Practical international tax advice for businesses investing, operating and expanding across borders, from India entry to global expansion."
-        dark
       />
 
       {/* Split Layout — Inbound | Outbound */}
@@ -74,7 +73,7 @@ export default function IntlTaxClient() {
                   className="text-xs tracking-[0.22em] uppercase"
                   style={{
                     color: "var(--vcmv-gold)",
-                    fontFamily: "var(--font-inter)",
+                    fontFamily: "var(--font-body)",
                     fontWeight: 500,
                   }}
                 >
@@ -84,9 +83,9 @@ export default function IntlTaxClient() {
               <h2
                 className="mb-4"
                 style={{
-                  fontFamily: "var(--font-cormorant)",
-                  fontSize: "clamp(1.7rem, 2.5vw, 2.4rem)",
-                  fontWeight: 600,
+                  fontFamily: "var(--font-heading)",
+                  fontSize: "clamp(1.394rem, 2.05vw, 1.968rem)",
+                  fontWeight: 500,
                   color: "var(--vcmv-ivory)",
                   lineHeight: 1.15,
                 }}
@@ -96,12 +95,12 @@ export default function IntlTaxClient() {
               <p
                 className="mb-8"
                 style={{
-                  fontFamily: "var(--font-inter)",
+                  fontFamily: "var(--font-body)",
                   fontSize: "0.9rem",
                   color:
                     "color-mix(in srgb, var(--vcmv-cream) 60%, transparent)",
                   lineHeight: 1.75,
-                  fontWeight: 300,
+                  fontWeight: 400,
                 }}
               >
                 For foreign businesses and investors establishing an Indian
@@ -120,12 +119,12 @@ export default function IntlTaxClient() {
                     transition={{ duration: 0.5, delay: 0.2 + i * 0.08 }}
                     className="flex items-start gap-3"
                     style={{
-                      fontFamily: "var(--font-inter)",
+                      fontFamily: "var(--font-body)",
                       fontSize: "0.875rem",
                       color:
                         "color-mix(in srgb, var(--vcmv-cream) 65%, transparent)",
                       lineHeight: 1.7,
-                      fontWeight: 300,
+                      fontWeight: 400,
                     }}
                   >
                     <span
@@ -159,7 +158,7 @@ export default function IntlTaxClient() {
                   className="text-xs tracking-[0.22em] uppercase"
                   style={{
                     color: "var(--vcmv-gold)",
-                    fontFamily: "var(--font-inter)",
+                    fontFamily: "var(--font-body)",
                     fontWeight: 500,
                   }}
                 >
@@ -169,9 +168,9 @@ export default function IntlTaxClient() {
               <h2
                 className="mb-4"
                 style={{
-                  fontFamily: "var(--font-cormorant)",
-                  fontSize: "clamp(1.7rem, 2.5vw, 2.4rem)",
-                  fontWeight: 600,
+                  fontFamily: "var(--font-heading)",
+                  fontSize: "clamp(1.394rem, 2.05vw, 1.968rem)",
+                  fontWeight: 500,
                   color: "var(--vcmv-ivory)",
                   lineHeight: 1.15,
                 }}
@@ -181,12 +180,12 @@ export default function IntlTaxClient() {
               <p
                 className="mb-8"
                 style={{
-                  fontFamily: "var(--font-inter)",
+                  fontFamily: "var(--font-body)",
                   fontSize: "0.9rem",
                   color:
                     "color-mix(in srgb, var(--vcmv-cream) 60%, transparent)",
                   lineHeight: 1.75,
-                  fontWeight: 300,
+                  fontWeight: 400,
                 }}
               >
                 For Indian businesses investing, acquiring or establishing
@@ -205,12 +204,12 @@ export default function IntlTaxClient() {
                     transition={{ duration: 0.5, delay: 0.2 + i * 0.08 }}
                     className="flex items-start gap-3"
                     style={{
-                      fontFamily: "var(--font-inter)",
+                      fontFamily: "var(--font-body)",
                       fontSize: "0.875rem",
                       color:
                         "color-mix(in srgb, var(--vcmv-cream) 65%, transparent)",
                       lineHeight: 1.7,
-                      fontWeight: 300,
+                      fontWeight: 400,
                     }}
                   >
                     <span
@@ -249,7 +248,7 @@ export default function IntlTaxClient() {
               href="/contact"
               className="inline-flex items-center justify-center transition-all duration-250"
               style={{
-                fontFamily: "var(--font-inter)",
+                fontFamily: "var(--font-body)",
                 fontSize: "0.8rem",
                 fontWeight: 500,
                 letterSpacing: "0.12em",

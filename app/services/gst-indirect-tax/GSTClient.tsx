@@ -1,11 +1,11 @@
-"use client";
-
+import photo from "@/public/services/GSTClient.avif";
 import ServicePageLayout from "@/components/ServicePageLayout";
 
 export default function GSTClient() {
   return (
     <ServicePageLayout
-      imageSrc="/services/GSTClient.avif"
+      path="/services/gst-indirect-tax"
+      imageSrc={photo}
       heroHeading="GST & Indirect Tax Solutions for a Changing Business Environment"
       heroDescription="GST influences pricing, cash flow, contracts, supply chains, reporting and technology. Our team helps businesses manage these interconnected challenges with clear, practical advice."
       ctaText="Get GST Advisory →"

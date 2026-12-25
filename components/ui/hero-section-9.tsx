@@ -98,7 +98,7 @@ const HeroSection = ({
               className="text-xs tracking-[0.22em] uppercase"
               style={{
                 color: "var(--vcmv-gold)",
-                fontFamily: "var(--font-inter)",
+                fontFamily: "var(--font-body)",
                 fontWeight: 500,
               }}
             >
@@ -110,9 +110,9 @@ const HeroSection = ({
           <motion.h1
             variants={itemVariants}
             style={{
-              fontFamily: "var(--font-cormorant)",
-              fontSize: "clamp(2.5rem, 4.5vw, 4rem)",
-              fontWeight: 600,
+              fontFamily: "var(--font-heading)",
+              fontSize: "clamp(2.05rem, 3.69vw, 3.28rem)",
+              fontWeight: 500,
               color: "var(--vcmv-charcoal)",
               lineHeight: 1.12,
               letterSpacing: "-0.01em",
@@ -127,11 +127,11 @@ const HeroSection = ({
             variants={itemVariants}
             className="mt-6 max-w-md"
             style={{
-              fontFamily: "var(--font-inter)",
+              fontFamily: "var(--font-body)",
               fontSize: "1rem",
               color: "var(--vcmv-taupe)",
               lineHeight: 1.78,
-              fontWeight: 300,
+              fontWeight: 400,
               margin: "1.5rem 0 0",
             }}
           >
@@ -175,9 +175,9 @@ const HeroSection = ({
                   <p
                     style={{
                       color: "var(--vcmv-charcoal)",
-                      fontFamily: "var(--font-cormorant)",
-                      fontSize: "1.45rem",
-                      fontWeight: 600,
+                      fontFamily: "var(--font-heading)",
+                      fontSize: "1.189rem",
+                      fontWeight: 500,
                       lineHeight: 1.1,
                       margin: 0,
                     }}
@@ -187,7 +187,7 @@ const HeroSection = ({
                   <p
                     style={{
                       color: "var(--vcmv-taupe)",
-                      fontFamily: "var(--font-inter)",
+                      fontFamily: "var(--font-body)",
                       fontSize: "0.7rem",
                       fontWeight: 400,
                       letterSpacing: "0.09em",
@@ -308,9 +308,9 @@ const HeroSection = ({
             <p
               style={{
                 color: "var(--vcmv-gold)",
-                fontFamily: "var(--font-cormorant)",
-                fontSize: "1.15rem",
-                fontWeight: 600,
+                fontFamily: "var(--font-heading)",
+                fontSize: "0.943rem",
+                fontWeight: 500,
                 margin: 0,
                 lineHeight: 1.2,
               }}
@@ -320,8 +320,8 @@ const HeroSection = ({
             <p
               style={{
                 color: "color-mix(in srgb, var(--vcmv-cream) 62%, transparent)",
-                fontFamily: "var(--font-inter)",
-                fontWeight: 300,
+                fontFamily: "var(--font-body)",
+                fontWeight: 400,
                 fontSize: "0.68rem",
                 letterSpacing: "0.07em",
                 margin: "3px 0 0",

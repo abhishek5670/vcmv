@@ -1,337 +1,137 @@
-"use client";
-
+import Image from "next/image";
 import Link from "next/link";
-import { Mail, Phone } from "lucide-react";
+import { MapPin, Phone } from "lucide-react";
+import FooterGroup from "@/components/footer/FooterGroup";
+import OfficeStatus from "@/components/footer/OfficeStatus";
+import { serviceGroups } from "@/content/services-content";
+import { teamPageContent } from "@/content/team-content";
+import logo from "@/public/VCMV-logo.png";
 
-const navLinks = [
-  { name: "Home", href: "/" },
-  { name: "About", href: "/about" },
-  { name: "Services", href: "/services" },
-  { name: "Team", href: "/team" },
-  { name: "Insights", href: "/insights" },
-  { name: "Contact", href: "/contact" },
+const firm = [
+  { label: "About", href: "/about" },
+  { label: "Team", href: "/team" },
+  { label: "Gallery", href: "/gallery" },
+  { label: "Insights", href: "/insights" },
+  { label: "Contact", href: "/contact" },
 ];
 
+const legal = [
+  { label: "Privacy Policy", href: "/privacy-policy" },
+  { label: "Terms of Use", href: "/terms-of-use" },
+  { label: "Disclaimer", href: "/disclaimer" },
+];
+
+const MAP_HREF =
+  "https://www.google.com/maps/search/?api=1&query=VCMV+%26+Associates+LLP%2C+Willingdon+Crescent%2C+Nungambakkam%2C+Chennai+600006";
+
 export default function Footer() {
-  const year = new Date().getFullYear();
-
   return (
-    <footer
-      style={{ backgroundColor: "var(--vcmv-charcoal)" }}
-      className="relative overflow-hidden"
-    >
-      {/* ── Top gold rule ── */}
-      <div
-        className="absolute top-0 left-0 right-0 h-px"
-        style={{ backgroundColor: "color-mix(in srgb, var(--vcmv-gold) 25%, transparent)" }}
-      />
-
-      {/* ── Split section: Nav left | Contact right ── */}
-      <div
-        className="max-w-7xl mx-auto px-6 md:px-12 lg:px-16 grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-0 pt-12 md:pt-16 pb-10"
-        style={{ borderBottom: "1px solid color-mix(in srgb, var(--vcmv-gold) 12%, transparent)" }}
-      >
-        {/* Left — Navigation */}
-        <div
-          className="flex flex-col md:pr-8 lg:pr-16"
-        >
-          {/* Logo mark */}
-          <div className="mb-6 md:mb-10">
-            <Link href="/" className="inline-block" style={{ textDecoration: "none" }}>
-              <img
-                src="/VCMV-logo.png"
-                alt="VCMV Logo"
-                className="h-9 md:h-11 w-auto mb-2 object-contain"
-              />
-            </Link>
-            <p
-              className="mt-1 text-xs tracking-[0.18em] uppercase"
-              style={{ color: "var(--vcmv-gold)", fontFamily: "var(--font-inter)" }}
-            >
-              Chartered Accountants &amp; Advisors
-            </p>
-          </div>
-
-          {/* Nav links */}
-          <nav aria-label="Footer">
-            <ul className="grid grid-cols-2 gap-x-6 md:grid-cols-1">
-              {navLinks.map((link) => (
-                <li key={link.name}>
-                  <Link
-                    href={link.href}
-                    className="group flex items-center gap-2 py-2 text-xs tracking-[0.18em] uppercase transition-colors duration-200"
-                    style={{
-                      color: "color-mix(in srgb, var(--vcmv-cream) 75%, transparent)",
-                      fontFamily: "var(--font-inter)",
-                      fontWeight: 400,
-                      textDecoration: "none",
-                    }}
-                    onMouseEnter={(e) => {
-                      (e.currentTarget as HTMLElement).style.color =
-                        "var(--vcmv-gold)";
-                    }}
-                    onMouseLeave={(e) => {
-                      (e.currentTarget as HTMLElement).style.color =
-                        "color-mix(in srgb, var(--vcmv-cream) 75%, transparent)";
-                    }}
+    <footer className="overflow-hidden bg-vcmv-ink text-vcmv-cream">
+      <div className="mx-auto max-w-7xl px-5 pt-14 sm:px-8 md:pt-20 lg:px-12">
+        {/* Direct lines and the office */}
+        <div className="grid gap-10 lg:grid-cols-[1.35fr_1fr] lg:gap-20">
+          <div>
+            <h2 className="text-[clamp(1.75rem,3vw,2.5rem)] text-vcmv-ivory">Call a partner directly.</h2>
+            <ul className="mt-6 md:mt-8">
+              {teamPageContent.members.map((m) => (
+                <li key={m.id} className="border-t border-white/15 last:border-b">
+                  <a
+                    href={`tel:${m.phone.replace(/\s+/g, "")}`}
+                    className="group/line flex items-center gap-4 py-3.5 no-underline"
                   >
-                    {link.name}
-                  </Link>
+                    <Image
+                      src={m.portrait}
+                      alt=""
+                      sizes="56px"
+                      className="h-13 w-13 shrink-0 rounded-full object-cover object-top"
+                    />
+                    <span className="min-w-0 flex-1">
+                      <span className="block font-wide text-lg font-medium leading-tight text-vcmv-ivory transition-colors duration-300 group-hover/line:text-vcmv-brass">
+                        {m.name}
+                      </span>
+                      <span className="block text-[0.95rem] mt-0.5 leading-snug">{m.focus}</span>
+                    </span>
+                    <span className="hidden tabular-nums text-vcmv-ivory sm:block">{m.phone}</span>
+                    <span
+                      aria-hidden="true"
+                      className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-white/25 text-vcmv-ivory transition-colors duration-300 group-hover/line:border-vcmv-brass group-hover/line:bg-vcmv-brass group-hover/line:text-vcmv-ink"
+                    >
+                      <Phone className="h-4 w-4" />
+                    </span>
+                  </a>
                 </li>
               ))}
             </ul>
-          </nav>
-        </div>
-
-        {/* Right — Contact block */}
-        <div
-          className="flex flex-col justify-between border-t pt-8 md:border-l md:border-t-0 md:pl-8 md:pt-0 lg:pl-16"
-          style={{ borderColor: "color-mix(in srgb, var(--vcmv-gold) 12%, transparent)" }}
-        >
-          {/* Statement */}
-          <div className="mb-6 md:mb-8">
-            <p
-              className="max-w-sm uppercase tracking-[0.18em] leading-relaxed"
-              style={{
-                fontFamily: "var(--font-inter)",
-                fontSize: "0.75rem",
-                fontWeight: 500,
-                color: "var(--vcmv-ivory)",
-                letterSpacing: "0.18em",
-                lineHeight: 1.85,
-              }}
-            >
-              A multidisciplinary firm of chartered accountants delivering
-              expertise that creates lasting value.
-            </p>
           </div>
 
-          {/* Contact prompt */}
-          <div className="mb-6 md:mb-8">
-            <p
-              className="uppercase tracking-[0.15em] mb-4"
-              style={{
-                fontFamily: "var(--font-inter)",
-                fontSize: "0.75rem",
-                color: "color-mix(in srgb, var(--vcmv-cream) 70%, transparent)",
-              }}
-            >
-              Have a tax, advisory or regulatory challenge?
-              <br />
-              Let&apos;s find the right way forward.
-            </p>
-
-            {/* Start a project link */}
-            <Link
-              href="/contact"
-              className="inline-block pt-2 text-xs tracking-[0.18em] uppercase transition-colors duration-200"
-              style={{
-                fontFamily: "var(--font-inter)",
-                fontWeight: 500,
-                color: "var(--vcmv-gold)",
-                textDecoration: "none",
-                paddingBottom: "3px",
-                borderBottom: "1px solid color-mix(in srgb, var(--vcmv-gold) 40%, transparent)",
-              }}
-              onMouseEnter={(e) => {
-                (e.currentTarget as HTMLElement).style.borderColor =
-                  "var(--vcmv-gold)";
-              }}
-              onMouseLeave={(e) => {
-                (e.currentTarget as HTMLElement).style.borderColor =
-                  "color-mix(in srgb, var(--vcmv-gold) 40%, transparent)";
-              }}
-            >
-              Start a Conversation →
-            </Link>
-          </div>
-
-          {/* Office Timing */}
-          <div className="mb-6 md:mb-8">
-            <p
-              className="uppercase tracking-[0.15em] mb-1.5 text-xs"
-              style={{
-                fontFamily: "var(--font-inter)",
-                color: "var(--vcmv-gold)",
-                fontWeight: 500,
-              }}
-            >
-              Office Hours
-            </p>
-            <p
-              className="text-xs tracking-wider"
-              style={{
-                fontFamily: "var(--font-inter)",
-                color: "color-mix(in srgb, var(--vcmv-cream) 80%, transparent)",
-                fontWeight: 300,
-              }}
-            >
-              Monday – Friday: 9:30 AM – 6:30 PM IST
-            </p>
-          </div>
-
-          {/* Contact info: Phone/WhatsApp & Email */}
-          <div className="mb-6 md:mb-8">
-            <div>
+          <div className="flex flex-col items-start rounded-[1.5rem] bg-vcmv-charcoal p-6 sm:p-8">
+            <h2 className="text-2xl text-vcmv-ivory">Visit the office</h2>
+            <address className="mt-4 max-w-[34ch] font-serif text-lg not-italic leading-relaxed">
+              Willingdon Crescent, 4th Floor, No. 6/2, Dr. S.S. Badrinath Road, Thousand Lights West,
+              Nungambakkam, Chennai 600 006
+            </address>
+            <div className="mb-6 mt-5 space-y-1">
+              <OfficeStatus />
+              <p>Monday to Friday, 9:30 am to 6:30 pm</p>
+            </div>
+            <div className="mt-auto flex flex-wrap items-center gap-x-6 gap-y-2">
               <a
-                href="https://wa.me/919962869428"
+                href={MAP_HREF}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 py-2 transition-colors duration-200"
-                style={{
-                  fontFamily: "var(--font-inter)",
-                  fontSize: "0.8rem",
-                  color: "color-mix(in srgb, var(--vcmv-cream) 80%, transparent)",
-                  textDecoration: "none",
-                  letterSpacing: "0.04em",
-                }}
-                onMouseEnter={(e) => {
-                  (e.currentTarget as HTMLElement).style.color = "var(--vcmv-ivory)";
-                }}
-                onMouseLeave={(e) => {
-                  (e.currentTarget as HTMLElement).style.color =
-                    "color-mix(in srgb, var(--vcmv-cream) 80%, transparent)";
-                }}
+                className="inline-flex min-h-12 items-center gap-2.5 rounded-full bg-vcmv-brass px-6 font-medium text-vcmv-ink no-underline transition-colors duration-300 hover:bg-vcmv-sand"
               >
-                <Phone className="h-3.5 w-3.5 flex-shrink-0" style={{ color: "var(--vcmv-gold)" }} />
-                +91 99628 69428 (WhatsApp)
+                <MapPin aria-hidden="true" className="h-4 w-4" />
+                Get directions
               </a>
-            </div>
-            <div>
-              <Link
+              <a
                 href="mailto:monish@vcmv.in"
-                className="inline-flex items-center gap-2 py-2 transition-colors duration-200"
-                style={{
-                  fontFamily: "var(--font-inter)",
-                  fontSize: "0.8rem",
-                  color: "color-mix(in srgb, var(--vcmv-cream) 80%, transparent)",
-                  textDecoration: "none",
-                  letterSpacing: "0.04em",
-                }}
-                onMouseEnter={(e) => {
-                  (e.currentTarget as HTMLElement).style.color = "var(--vcmv-ivory)";
-                }}
-                onMouseLeave={(e) => {
-                  (e.currentTarget as HTMLElement).style.color =
-                    "color-mix(in srgb, var(--vcmv-cream) 80%, transparent)";
-                }}
+                className="py-2 text-vcmv-ivory no-underline transition-colors duration-300 hover:text-vcmv-brass"
               >
-                <Mail className="h-3.5 w-3.5 flex-shrink-0" style={{ color: "var(--vcmv-gold)" }} />
                 monish@vcmv.in
-              </Link>
+              </a>
             </div>
           </div>
-
-          {/* Copyright & Credit */}
-          <div className="flex flex-col items-start gap-2 text-xs tracking-[0.1em] uppercase">
-            <p
-              style={{
-                fontFamily: "var(--font-inter)",
-                color: "color-mix(in srgb, var(--vcmv-cream) 60%, transparent)",
-                fontWeight: 300,
-              }}
-            >
-              &copy; {year} V C M V &amp; Associates LLP. All rights reserved.
-            </p>
-            <p
-              style={{
-                fontFamily: "var(--font-inter)",
-                color: "color-mix(in srgb, var(--vcmv-cream) 70%, transparent)",
-                fontWeight: 300,
-              }}
-            >
-              Created by{" "}
-              <a
-                href="https://zgendigital.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="transition-colors duration-200 hover:text-[var(--vcmv-gold)] underline-offset-4 hover:underline"
-                style={{ color: "var(--vcmv-gold)", fontWeight: 500 }}
-              >
-                zgendigital.com
-              </a>
-            </p>
-          </div>
-        </div>
-      </div>
-
-      {/* ── Oversized Brand Wordmark ── */}
-      <div
-        className="relative overflow-hidden"
-        style={{ borderBottom: "1px solid color-mix(in srgb, var(--vcmv-gold) 12%, transparent)" }}
-      >
-        <div
-          className="whitespace-nowrap text-center select-none leading-none py-4"
-          style={{
-            fontFamily: "var(--font-cormorant)",
-            fontWeight: 700,
-            fontSize: "clamp(5rem, 18vw, 18rem)",
-            color: "color-mix(in srgb, var(--vcmv-gold) 7%, transparent)",
-            letterSpacing: "0.08em",
-            lineHeight: 0.9,
-          }}
-          aria-hidden="true"
-        >
-          V C M V
         </div>
 
-        {/* Centred tagline over the wordmark */}
-        <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-          <p
-            className="text-center text-xs uppercase tracking-[0.28em]"
-            style={{
-              fontFamily: "var(--font-inter)",
-              color: "color-mix(in srgb, var(--vcmv-gold) 70%, transparent)",
-              fontWeight: 400,
-            }}
-          >
-            Experience &nbsp;·&nbsp; Integrity &nbsp;·&nbsp; Value
-          </p>
-        </div>
-      </div>
-
-      {/* ── Bottom bar ── */}
-      <div
-        className="max-w-7xl mx-auto px-6 md:px-12 lg:px-16 py-5 flex flex-col sm:flex-row items-center justify-between gap-3"
-      >
-        <p
-          className="text-center text-xs uppercase tracking-[0.14em]"
-          style={{
-            fontFamily: "var(--font-inter)",
-            color: "color-mix(in srgb, var(--vcmv-cream) 55%, transparent)",
-            fontWeight: 300,
-          }}
-        >
-          CA · Tax · Assurance · Business Advisory
-        </p>
-        <div className="flex items-center gap-4">
-          {[
-            { label: "Privacy Policy", href: "/privacy-policy" },
-            { label: "Terms of Use", href: "/terms-of-use" },
-            { label: "Disclaimer", href: "/disclaimer" },
-          ].map(({ label, href }) => (
-            <Link
-              key={label}
-              href={href}
-              className="py-2 text-xs tracking-wide transition-colors duration-200"
-              style={{
-                fontFamily: "var(--font-inter)",
-                color: "color-mix(in srgb, var(--vcmv-cream) 55%, transparent)",
-                textDecoration: "none",
-                fontWeight: 300,
-              }}
-              onMouseEnter={(e) => {
-                (e.currentTarget as HTMLElement).style.color =
-                  "color-mix(in srgb, var(--vcmv-cream) 85%, transparent)";
-              }}
-              onMouseLeave={(e) => {
-                (e.currentTarget as HTMLElement).style.color =
-                  "color-mix(in srgb, var(--vcmv-cream) 55%, transparent)";
-              }}
-            >
-              {label}
-            </Link>
+        <div className="mt-10 grid gap-x-8 max-md:border-t max-md:border-white/15 md:mt-16 md:grid-cols-4">
+          {serviceGroups.map((group) => (
+            <FooterGroup key={group.id} title={group.title} links={group.services} />
           ))}
+          <FooterGroup title="The firm" links={firm} />
+        </div>
+
+        <div className="mt-10 flex flex-col gap-6 md:mt-16 md:flex-row md:items-end md:justify-between">
+          <Link href="/" aria-label="V C M V & Associates LLP, home">
+            <Image src={logo} alt="" sizes="260px" className="h-12 w-auto" />
+          </Link>
+          <p className="font-serif text-lg text-vcmv-cream">Chartered Accountants, Chennai</p>
+        </div>
+
+        <div className="mt-6 flex flex-col gap-x-8 gap-y-1 border-t border-white/15 py-5 text-[0.95rem] md:flex-row md:items-center md:justify-between">
+          <ul className="flex flex-wrap gap-x-6 md:order-last">
+            {legal.map((link) => (
+              <li key={link.href}>
+                <Link
+                  href={link.href}
+                  className="inline-block py-2 no-underline transition-colors duration-300 hover:text-vcmv-brass"
+                >
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <p>
+            &copy; {new Date().getFullYear()} V C M V &amp; Associates LLP. Created by{" "}
+            <a
+              href="https://zgendigital.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-block py-1.5 text-vcmv-brass underline-offset-4 hover:underline"
+            >
+              zgendigital.com
+            </a>
+          </p>
         </div>
       </div>
     </footer>

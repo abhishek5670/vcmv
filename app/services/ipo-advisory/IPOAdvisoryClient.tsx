@@ -1,11 +1,11 @@
-"use client";
-
+import photo from "@/public/stock/towers.jpg";
 import ServicePageLayout from "@/components/ServicePageLayout";
 
 export default function IPOAdvisoryClient() {
   return (
     <ServicePageLayout
-      imageSrc="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?q=80&w=2000&auto=format&fit=crop"
+      path="/services/ipo-advisory"
+      imageSrc={photo}
       heroHeading="IPO Advisory & Capital Market Services"
       heroDescription="Structured readiness planning, regulatory compliance, financial restatement, and transaction guidance for companies moving from private ownership to the public capital markets."
       ctaText="Discuss Your IPO Journey →"

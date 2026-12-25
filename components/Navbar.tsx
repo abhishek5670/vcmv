@@ -23,6 +23,9 @@ import {
   isActivePath,
   useNavbar,
 } from "@/components/ui/resizable-navbar";
+import Image from "next/image";
+import logoLight from "@/public/VCMV-logo.png";
+import logoDark from "@/public/VCMV-white.png";
 import { navItems } from "@/content/site-content";
 
 const PHONE_DISPLAY = "+91 99628 69428";
@@ -43,8 +46,10 @@ function NavbarBrandLogo({
   return (
     <div className="relative flex items-center">
       {/* VCMV-logo.png = white text (dark backgrounds); VCMV-white.png = dark text */}
-      <img
-        src="/VCMV-logo.png"
+      <Image
+        src={logoLight}
+        sizes="240px"
+        loading="eager"
         alt="V C M V & Associates LLP"
         className={cn(
           "w-auto object-contain transition-opacity duration-300",
@@ -52,8 +57,10 @@ function NavbarBrandLogo({
           isScrolled ? "opacity-0 absolute inset-0 pointer-events-none" : "opacity-100 relative"
         )}
       />
-      <img
-        src="/VCMV-white.png"
+      <Image
+        src={logoDark}
+        sizes="240px"
+        loading="eager"
         alt=""
         aria-hidden="true"
         className={cn(
@@ -88,12 +95,13 @@ function MobileMenu({
     () => false
   );
 
-  // Lock page scroll, close on Escape, keep Tab focus inside the menu.
+  // Lock page scroll, close on Escape, keep Tab focus inside, hand focus back on close.
   useEffect(() => {
     if (!open) return;
     const root = document.documentElement;
     const prevOverflow = root.style.overflow;
     root.style.overflow = "hidden";
+    const opener = document.activeElement as HTMLElement | null;
     closeRef.current?.focus();
 
     const onKey = (e: KeyboardEvent) => {
@@ -114,6 +122,7 @@ function MobileMenu({
     return () => {
       root.style.overflow = prevOverflow;
       document.removeEventListener("keydown", onKey);
+      opener?.focus({ preventScroll: true });
     };
   }, [open, onClose]);
 
@@ -134,6 +143,7 @@ function MobileMenu({
         <motion.div
           ref={panelRef}
           id="mobile-menu"
+          data-lenis-prevent
           role="dialog"
           aria-modal="true"
           aria-label="Site menu"
@@ -152,7 +162,7 @@ function MobileMenu({
           {/* Top bar — mirrors the closed navbar so the logo doesn't jump */}
           <div className="flex items-center justify-between px-6 pt-5 pb-4">
             <Link href="/" onClick={onClose} aria-label="V C M V & Associates LLP — home">
-              <img src="/VCMV-logo.png" alt="" className="h-8 w-auto" />
+              <Image src={logoLight} sizes="240px" alt="" className="h-8 w-auto" />
             </Link>
             <button
               ref={closeRef}
@@ -187,8 +197,8 @@ function MobileMenu({
                       <span
                         className="transition-colors duration-200 group-hover:text-[var(--vcmv-gold)]"
                         style={{
-                          fontFamily: "var(--font-cormorant)",
-                          fontSize: "clamp(2rem, 9vw, 2.6rem)",
+                          fontFamily: "var(--font-heading)",
+                          fontSize: "clamp(1.64rem, 7.38vw, 2.132rem)",
                           lineHeight: 1.05,
                           fontWeight: active ? 600 : 400,
                           color: active ? "var(--vcmv-ivory)" : "color-mix(in srgb, var(--vcmv-ivory) 78%, transparent)",
@@ -239,7 +249,7 @@ function MobileMenu({
                   className="flex flex-col items-center justify-center gap-1.5 rounded-2xl py-3.5 text-xs transition-colors hover:bg-white/10"
                   style={{
                     border: "1px solid color-mix(in srgb, var(--vcmv-ivory) 14%, transparent)",
-                    fontFamily: "var(--font-inter)",
+                    fontFamily: "var(--font-body)",
                     color: "var(--vcmv-cream)",
                   }}
                 >

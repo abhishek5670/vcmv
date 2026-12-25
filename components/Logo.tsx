@@ -106,9 +106,9 @@ export default function Logo({
           y="23"
           className="transition-colors duration-300"
           style={{
-            fontFamily: "var(--font-cormorant), Cormorant Garamond, Georgia, serif",
+            fontFamily: "var(--font-heading), Cormorant Garamond, Georgia, serif",
             fontSize: "22px",
-            fontWeight: 600,
+            fontWeight: 500,
             letterSpacing: "0.15em",
             fill: textColor,
           }}
@@ -133,7 +133,7 @@ export default function Logo({
           y="38.5"
           className="transition-colors duration-300"
           style={{
-            fontFamily: "var(--font-inter), Inter, -apple-system, sans-serif",
+            fontFamily: "var(--font-body), Inter, -apple-system, sans-serif",
             fontSize: "8.2px",
             fontWeight: 500,
             letterSpacing: "0.26em",
