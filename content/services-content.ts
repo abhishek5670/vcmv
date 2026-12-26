@@ -121,19 +121,20 @@ export const serviceGroups: {
   id: string;
   title: string;
   intro: string;
-  services: ServiceLink[];
+  /** `short` is the name shown on phones, where every service has to fit at once. */
+  services: (ServiceLink & { short: string })[];
 }[] = [
   {
     id: "tax",
     title: "Tax",
     intro: "Planning, filing and representation, in India and across borders.",
     services: [
-      { label: "Direct Tax", href: "/services/direct-tax" },
-      { label: "International Tax", href: "/services/international-tax" },
-      { label: "Transfer Pricing", href: "/services/transfer-pricing" },
-      { label: "GST & Indirect Tax", href: "/services/gst-indirect-tax" },
-      { label: "Tax Litigation", href: "/services/litigation" },
-      { label: "Taxation of Expatriates", href: "/services/expatriates" },
+      { label: "Direct Tax", short: "Direct", href: "/services/direct-tax" },
+      { label: "International Tax", short: "International", href: "/services/international-tax" },
+      { label: "Transfer Pricing", short: "Transfer pricing", href: "/services/transfer-pricing" },
+      { label: "GST & Indirect Tax", short: "GST", href: "/services/gst-indirect-tax" },
+      { label: "Tax Litigation", short: "Litigation", href: "/services/litigation" },
+      { label: "Taxation of Expatriates", short: "Expatriates", href: "/services/expatriates" },
     ],
   },
   {
@@ -141,9 +142,9 @@ export const serviceGroups: {
     title: "Audit & assurance",
     intro: "Independent checks on your accounts, stock and controls.",
     services: [
-      { label: "Assurance & Audit", href: "/services/assurance" },
-      { label: "Forensic Audit & Investigations", href: "/services/forensic-audit" },
-      { label: "Stock Audit & Inventory Verification", href: "/services/inventory-audit" },
+      { label: "Assurance & Audit", short: "Assurance", href: "/services/assurance" },
+      { label: "Forensic Audit & Investigations", short: "Forensic audit", href: "/services/forensic-audit" },
+      { label: "Stock Audit & Inventory Verification", short: "Stock audit", href: "/services/inventory-audit" },
     ],
   },
   {
@@ -151,10 +152,10 @@ export const serviceGroups: {
     title: "Deals & growth",
     intro: "Support for setting up, raising capital, buying and selling.",
     services: [
-      { label: "India Entry & Incorporation", href: "/services/india-entry" },
-      { label: "IPO Advisory & Capital Markets", href: "/services/ipo-advisory" },
-      { label: "Business Valuation", href: "/services/valuation" },
-      { label: "Mergers & Acquisitions", href: "/services/mergers-acquisitions" },
+      { label: "India Entry & Incorporation", short: "India entry", href: "/services/india-entry" },
+      { label: "IPO Advisory & Capital Markets", short: "IPO", href: "/services/ipo-advisory" },
+      { label: "Business Valuation", short: "Valuation", href: "/services/valuation" },
+      { label: "Mergers & Acquisitions", short: "M&A", href: "/services/mergers-acquisitions" },
     ],
   },
 ];

@@ -69,7 +69,6 @@
   /* --font-*-next are injected by next/font in app/layout.tsx */
   --font-heading: var(--font-heading-next), "Anek Latin", system-ui, sans-serif;
   --font-body: var(--font-body-next), "Hanken Grotesk", system-ui, sans-serif;
-  --font-reading: var(--font-serif-next), "Newsreader", Georgia, serif;
 }
 
 @theme inline {
@@ -97,7 +96,6 @@
   --color-ring:                var(--ring);
   --font-sans: var(--font-body);
   --font-display: var(--font-heading);
-  --font-serif: var(--font-reading);
   --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out-soft: cubic-bezier(0.65, 0, 0.15, 1);
 }

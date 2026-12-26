@@ -45,7 +45,7 @@ export default function InsightsPageClient() {
       <PageHero heading={hero.heading} description={hero.description} />
 
       <section aria-label="Articles" className="bg-vcmv-ivory">
-        <div className="mx-auto max-w-7xl px-3 pb-10 pt-12 sm:px-8 md:pt-20 lg:px-12">
+        <div className="mx-auto max-w-7xl px-3 pb-6 pt-8 sm:px-8 md:pt-12 lg:px-12">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-center">
             <div className="relative lg:w-80 lg:shrink-0">
               <Search
@@ -61,7 +61,7 @@ export default function InsightsPageClient() {
                 className="h-13 w-full rounded-full border border-vcmv-taupe/50 bg-white pl-13 pr-5 text-base text-vcmv-charcoal placeholder:text-vcmv-taupe focus:border-vcmv-charcoal"
               />
             </div>
-            <div className="no-scrollbar -mx-3 flex gap-2 overflow-x-auto px-3 py-1 sm:-mx-8 sm:px-8 lg:mx-0 lg:flex-wrap lg:px-0">
+            <div className="flex flex-wrap gap-1.5 sm:gap-2">
               {used.map((c) => (
                 <button
                   key={c}
@@ -69,7 +69,7 @@ export default function InsightsPageClient() {
                   aria-pressed={category === c}
                   onClick={() => setCategory(c)}
                   className={cn(
-                    "min-h-11 shrink-0 cursor-pointer rounded-full px-5 text-base font-medium transition-colors duration-300",
+                    "min-h-11 cursor-pointer rounded-full px-3.5 text-[0.9rem] sm:px-5 sm:text-base font-medium transition-colors duration-300",
                     category === c
                       ? "bg-vcmv-charcoal text-vcmv-ivory"
                       : "bg-vcmv-cream/70 text-vcmv-charcoal hover:bg-vcmv-cream"
@@ -82,7 +82,7 @@ export default function InsightsPageClient() {
           </div>
 
           {!isFiltering && (
-            <article className="mt-8 grid gap-5 rounded-[1.75rem] bg-vcmv-charcoal px-6 py-9 sm:p-12 lg:grid-cols-[1.6fr_1fr] lg:items-end lg:gap-16 lg:p-16">
+            <article className="mt-8 grid gap-5 rounded-[1.75rem] bg-vcmv-charcoal px-6 py-9 sm:p-12 lg:grid-cols-[1.6fr_1fr] lg:items-end lg:gap-16 lg:p-12">
               <div>
                 <p className="text-vcmv-gold">
                   {featured.category}, <time>{featured.date}</time>

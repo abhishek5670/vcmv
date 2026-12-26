@@ -37,8 +37,8 @@ export default function ServicesPreview() {
 
   return (
     <section id="services" className="bg-vcmv-ivory">
-      <div className="mx-auto max-w-7xl px-3 pb-20 sm:px-8 md:pb-28 lg:px-12 lg:pb-36">
-        <div className="flex flex-col gap-6 px-2 pb-10 sm:px-0 md:flex-row md:items-end md:justify-between md:pb-14">
+      <div className="mx-auto max-w-7xl px-3 pb-10 sm:px-8 md:pb-14 lg:px-12 lg:pb-16">
+        <div className="flex flex-col gap-6 px-2 pb-7 sm:px-0 md:flex-row md:items-end md:justify-between md:pb-10">
           <h2 className="max-w-[16ch] text-[clamp(2.1rem,5vw,4rem)]">
             Thirteen services, three practices.
           </h2>
@@ -58,7 +58,7 @@ export default function ServicesPreview() {
                 style={{ top: `calc(6.5rem + ${i * 0.75}rem)` }}
               >
                 <div
-                  className={`grid origin-top will-change-transform gap-8 rounded-[1.75rem] px-6 py-8 sm:p-10 lg:min-h-[30rem] lg:grid-cols-2 lg:gap-16 lg:p-14 ${tone.panel}`}
+                  className={`grid origin-top will-change-transform gap-8 rounded-[1.75rem] px-6 py-8 sm:p-10 lg:min-h-[26rem] lg:grid-cols-2 lg:gap-16 lg:p-12 ${tone.panel}`}
                 >
                   <div className="flex flex-col lg:justify-between">
                     <h3 className={`text-[clamp(1.9rem,4vw,3.25rem)] ${tone.title}`}>{group.title}</h3>

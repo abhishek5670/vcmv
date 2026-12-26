@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Anek_Latin, Hanken_Grotesk, Newsreader } from "next/font/google";
+import { Anek_Latin, Hanken_Grotesk } from "next/font/google";
 import JsonLd from "@/components/JsonLd";
 import ScrollProgress from "@/components/ScrollProgress";
 import MobileActionBar from "@/components/MobileActionBar";
@@ -22,14 +22,6 @@ const hanken = Hanken_Grotesk({
   subsets: ["latin"],
   display: "swap",
   variable: "--font-body-next",
-});
-
-// Reading serif for lead paragraphs
-const newsreader = Newsreader({
-  subsets: ["latin"],
-  axes: ["opsz"],
-  display: "swap",
-  variable: "--font-serif-next",
 });
 
 export const viewport: Viewport = {
@@ -104,7 +96,7 @@ export default function RootLayout({
   return (
     <html
       lang="en-IN"
-      className={`${anek.variable} ${hanken.variable} ${newsreader.variable} h-full antialiased`}
+      className={`${anek.variable} ${hanken.variable} h-full antialiased`}
       data-scroll-behavior="smooth"
       suppressHydrationWarning
     >

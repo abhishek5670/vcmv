@@ -160,7 +160,7 @@ function MobileMenu({
           }}
         >
           {/* Top bar — mirrors the closed navbar so the logo doesn't jump */}
-          <div className="flex items-center justify-between px-6 pt-5 pb-4">
+          <div className="flex items-center justify-between px-5 py-2.5 sm:px-8">
             <Link href="/" onClick={onClose} aria-label="V C M V & Associates LLP — home">
               <Image src={logoLight} sizes="240px" alt="" className="h-8 w-auto" />
             </Link>
@@ -176,7 +176,7 @@ function MobileMenu({
           </div>
 
           {/* Primary links */}
-          <nav aria-label="Main" className="flex-1 px-6 pt-6">
+          <nav aria-label="Main" className="flex-1 px-5 pt-6 sm:px-8">
             <ul className="flex flex-col">
               {[{ name: "Home", link: "/" }, ...navItems].map((item, i) => {
                 const active =
@@ -223,7 +223,7 @@ function MobileMenu({
           {/* Contact — how most people on a phone actually reach a CA firm */}
           <motion.div
             {...linkMotion(navItems.length + 1)}
-            className="px-6 pt-8 pb-8"
+            className="px-5 pt-8 pb-8 sm:px-8"
           >
             <NavbarButton
               href="/contact"
@@ -308,8 +308,8 @@ export default function VCMVNavbar() {
         {/* Mobile bar */}
         <MobileNav>
           <MobileNavHeader>
-            <Link href="/" className="relative z-20 flex items-center px-1">
-              <NavbarBrandLogo className="h-8 w-auto max-w-[11rem] object-contain" />
+            <Link href="/" className="relative z-20 flex items-center py-1">
+              <NavbarBrandLogo visible={false} className="h-8 w-auto max-w-[11rem] object-contain" />
             </Link>
             <div className="relative z-30">
               <MobileNavToggle

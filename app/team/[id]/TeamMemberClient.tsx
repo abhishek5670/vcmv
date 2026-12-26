@@ -69,7 +69,7 @@ export default function TeamMemberClient({ member }: { member: TeamMember }) {
   return (
     <>
       <section className="bg-vcmv-charcoal">
-        <div className="mx-auto max-w-7xl px-5 pb-10 pt-24 sm:px-8 lg:px-12 lg:pb-14 lg:pt-28">
+        <div className="mx-auto max-w-7xl px-5 pb-10 pt-20 sm:px-8 lg:px-12 lg:pb-14 lg:pt-28">
           <Breadcrumbs />
 
           {/* Phones: small portrait beside the name. Larger screens: portrait column, all on one screen. */}
@@ -96,7 +96,7 @@ export default function TeamMemberClient({ member }: { member: TeamMember }) {
             </div>
 
             <div className="max-md:col-span-2">
-              <p className="mt-6 max-w-[46ch] font-serif text-xl leading-relaxed text-vcmv-ivory md:mt-4">
+              <p className="mt-6 max-w-[46ch] text-xl leading-relaxed text-vcmv-ivory md:mt-4">
                 {member.summary}
               </p>
               <div className="mt-5 flex flex-wrap gap-2 sm:gap-3">

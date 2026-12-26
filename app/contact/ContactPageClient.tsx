@@ -120,7 +120,7 @@ export default function ContactPageClient() {
       />
 
       <section className="bg-vcmv-ivory">
-        <div className="mx-auto grid max-w-7xl gap-4 px-3 py-10 sm:px-8 md:py-20 lg:grid-cols-[1.6fr_1fr] lg:gap-6 lg:px-12">
+        <div className="mx-auto grid max-w-7xl gap-4 px-3 py-8 sm:px-8 md:py-12 lg:grid-cols-[1.6fr_1fr] lg:gap-6 lg:px-12">
           <Reveal className="rounded-[1.75rem] bg-white px-5 py-8 sm:p-10 lg:p-14">
             {submitted ? (
               <div ref={statusRef} role="status" className="flex h-full flex-col items-start justify-center">

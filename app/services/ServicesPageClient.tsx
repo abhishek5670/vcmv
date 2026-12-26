@@ -42,7 +42,7 @@ export default function ServicesPageClient() {
             <section
               key={group.id}
               aria-labelledby={`group-${group.id}`}
-              className="grid gap-8 border-b border-vcmv-charcoal/15 py-16 last:border-b-0 md:py-24 lg:grid-cols-[1fr_2fr] lg:gap-16"
+              className="grid gap-8 border-b border-vcmv-charcoal/15 py-10 last:border-b-0 md:py-14 lg:py-16 lg:grid-cols-[1fr_2fr] lg:gap-16"
             >
               <div className="px-2 sm:px-0 lg:sticky lg:top-32 lg:self-start">
                 <h2 id={`group-${group.id}`} className="text-[clamp(2.1rem,4.4vw,3.5rem)]">
@@ -67,7 +67,7 @@ export default function ServicesPageClient() {
                                 className="h-5 w-5 transition-transform duration-300 group-hover/card:-translate-y-0.5 group-hover/card:translate-x-0.5"
                               />
                             </span>
-                            <h3 className="mt-7 text-2xl leading-tight sm:mt-12">{label}</h3>
+                            <h3 className="mt-7 text-2xl leading-tight sm:mt-9">{label}</h3>
                             <p className="mt-2 max-w-[52ch] text-vcmv-taupe">{service?.description}</p>
                           </Link>
                         </SpotlightCard>

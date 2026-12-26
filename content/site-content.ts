@@ -1,6 +1,6 @@
 // VCMV site content — single source of truth for all copy
 import type { StaticImageData } from "next/image";
-import teamPhoto from "@/public/life/garden-outing.jpg";
+import teamPhoto from "@/public/life/team-dinner.jpg";
 import deskPapers from "@/public/stock/desk-papers.jpg";
 import towers from "@/public/stock/towers.jpg";
 import warehouse from "@/public/stock/warehouse.jpg";
@@ -35,17 +35,17 @@ export const heroSlides: {
     tab: "The firm",
     note: "Three partners, one team",
     heading: "Partner-led tax, audit and advisory in Chennai.",
-    body: "V C M V & Associates LLP is a firm of Chartered Accountants. We help businesses with tax, GST, audits and transactions, and with disputes when they come up.",
+    body: "A firm of Chartered Accountants helping businesses with tax, GST, audits, deals and disputes.",
     image: teamPhoto,
-    alt: "The V C M V team standing together on a garden lawn",
-    focus: "50% 45%",
+    alt: "The three partners and the V C M V team standing together at a team dinner",
+    focus: "50% 100%",
   },
   {
     id: "tax",
     tab: "Tax",
     note: "Direct, international and GST",
     heading: "Tax planned early and defended when it matters.",
-    body: "Planning, filing and compliance through the year, and representation before the tax authorities if a notice arrives.",
+    body: "Planning and filing through the year, and representation if a notice arrives.",
     image: deskPapers,
     alt: "Two people working through figures on paper beside open laptops",
     focus: "60% 50%",
@@ -55,7 +55,7 @@ export const heroSlides: {
     tab: "Audit",
     note: "Statutory, forensic and stock",
     heading: "Audits that check the stock as well as the books.",
-    body: "Statutory, internal and forensic audits, with physical stock counts at your warehouses, stores and factories.",
+    body: "Statutory, internal and forensic audits, with physical stock counts on site.",
     image: warehouse,
     alt: "Aisle between high shelves of stock in a warehouse",
     focus: "50% 60%",

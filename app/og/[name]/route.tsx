@@ -23,9 +23,8 @@ export async function GET(_: Request, { params }: { params: Promise<{ name: stri
   const page = byName.get((await params).name);
   if (!page) return new Response("Not found", { status: 404 });
 
-  const [heading, reading, body, logo, photo] = await Promise.all([
+  const [heading, body, logo, photo] = await Promise.all([
     asset("assets/fonts/AnekLatin-Wide.ttf"),
-    asset("assets/fonts/Newsreader-Regular.ttf"),
     asset("assets/fonts/HankenGrotesk-Medium.ttf"),
     asset("public/VCMV-logo.png"),
     asset(`assets/og/${page.share.photo}.jpg`),
@@ -58,7 +57,7 @@ export async function GET(_: Request, { params }: { params: Promise<{ name: stri
             >
               {title}
             </div>
-            <div style={{ marginTop: 24, fontFamily: "Reading", fontSize: 34, lineHeight: 1.3, color: "#D7E7DD", textWrap: "balance" }}>
+            <div style={{ marginTop: 24, fontFamily: "Body", fontSize: 32, lineHeight: 1.3, color: "#D7E7DD", textWrap: "balance" }}>
               {line}
             </div>
           </div>
@@ -81,7 +80,6 @@ export async function GET(_: Request, { params }: { params: Promise<{ name: stri
       height: 630,
       fonts: [
         { name: "Heading", data: heading, weight: 500 },
-        { name: "Reading", data: reading, weight: 400 },
         { name: "Body", data: body, weight: 500 },
       ],
     }

@@ -99,6 +99,7 @@ export function siteJsonLd() {
       "@id": ORG_ID,
       name: SITE_NAME,
       legalName: SITE_NAME,
+      foundingDate: "2017",
       alternateName: ["VCMV & Associates LLP", "VCMV", "V C M V"],
       url: SITE_URL,
       logo: { "@type": "ImageObject", url: `${SITE_URL}/icon-512.png`, width: 512, height: 512 },

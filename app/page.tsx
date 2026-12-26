@@ -10,6 +10,7 @@ import TeamSection from "@/components/TeamSection";
 import LifeSection from "@/components/LifeSection";
 import ClosingCTA from "@/components/ClosingCTA";
 import Footer from "@/components/Footer";
+import CoverScroll from "@/components/motion/CoverScroll";
 import PageMain from "@/components/PageMain";
 
 const seo = {
@@ -26,8 +27,9 @@ export default function HomePage() {
     <PageMain>
       <JsonLd data={pageJsonLd(seo)} />
       <VCMVNavbar />
-      <Hero />
-      <AboutSection />
+      <CoverScroll opening={<Hero />}>
+        <AboutSection />
+      </CoverScroll>
       <ServicesPreview />
       <WhyVCMV />
       <TeamSection />

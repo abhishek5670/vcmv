@@ -16,7 +16,7 @@ export default function PageHero({ heading, description, image }: PageHeroProps)
 
   return (
     <section className="bg-vcmv-charcoal">
-      <div className="mx-auto max-w-7xl px-5 pb-14 pt-28 sm:px-8 md:pb-20 md:pt-40 lg:px-12">
+      <div className="mx-auto max-w-7xl px-5 pb-9 pt-20 sm:px-8 md:pb-12 md:pt-28 lg:pt-32 lg:px-12">
         <div className="mb-3 md:mb-5">
           <Breadcrumbs />
         </div>
@@ -26,7 +26,7 @@ export default function PageHero({ heading, description, image }: PageHeroProps)
           </h1>
           {description && (
             <p
-              className="animate-fade-up max-w-[46ch] font-serif text-xl text-vcmv-cream"
+              className="animate-fade-up max-w-[46ch] text-xl text-vcmv-cream"
               style={{ animationDelay: "300ms" }}
             >
               {description}

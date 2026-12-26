@@ -26,7 +26,7 @@ export default function GalleryPage() {
       <VCMVNavbar />
       <PageHero {...galleryContent.hero} />
       <section aria-label="Photos" className="bg-vcmv-ivory">
-        <div className="mx-auto max-w-[96rem] px-2 py-2 sm:px-6 sm:py-6 md:pb-20">
+        <div className="mx-auto max-w-[96rem] px-2 py-2 sm:px-6 sm:py-6 md:pb-12">
           <GalleryGrid />
         </div>
       </section>

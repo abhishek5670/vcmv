@@ -18,19 +18,19 @@ export default function WhyVCMV() {
 
   return (
     <section id="expertise" className="bg-white">
-      <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 md:py-28 lg:px-12 lg:py-36">
+      <div className="mx-auto max-w-7xl px-5 py-10 sm:px-8 md:py-14 lg:px-12 lg:py-16">
         <h2 className="max-w-[20ch] text-[clamp(2.1rem,5vw,4rem)]">{whyVCMV.heading}</h2>
 
-        <ul className="mt-10 divide-y divide-vcmv-charcoal/15 border-y border-vcmv-charcoal/15 lg:hidden">
+        <ul className="mt-7 divide-y divide-vcmv-charcoal/15 border-y border-vcmv-charcoal/15 lg:hidden">
           {whyVCMV.pillars.map((pillar) => (
-            <li key={pillar.id} className="grid gap-2 py-6 sm:grid-cols-[14rem_1fr] sm:gap-8">
+            <li key={pillar.id} className="grid gap-2 py-5 sm:grid-cols-[14rem_1fr] sm:gap-8">
               <h3 className="text-2xl">{pillar.label}</h3>
               <p className="max-w-[52ch] text-vcmv-taupe">{pillar.copy}</p>
             </li>
           ))}
         </ul>
 
-        <ul className="mt-16 hidden h-[26rem] gap-3 lg:flex">
+        <ul className="mt-10 hidden h-[22rem] gap-3 lg:flex">
           {whyVCMV.pillars.map((pillar, i) => {
             const open = i === active;
             const Icon = icons[pillar.id];

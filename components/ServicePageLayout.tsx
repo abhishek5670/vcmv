@@ -35,8 +35,8 @@ export default function ServicePageLayout({
       {children}
 
       <section className="bg-vcmv-ivory">
-        <div className="mx-auto max-w-5xl px-3 pb-8 pt-16 sm:px-8 md:pt-24">
-          <h2 className="mb-8 px-2 text-[clamp(1.9rem,4vw,3rem)] sm:px-0 md:mb-12">What we cover</h2>
+        <div className="mx-auto max-w-5xl px-3 py-10 sm:px-8 md:py-14 lg:py-16">
+          <h2 className="mb-6 px-2 text-[clamp(1.9rem,4vw,3rem)] sm:px-0 md:mb-9">What we cover</h2>
           <ServiceAccordion sections={sections} />
         </div>
       </section>

@@ -23,7 +23,7 @@ export default function AboutPageClient() {
       />
 
       <section className="bg-vcmv-ivory">
-        <div className="mx-auto grid max-w-7xl gap-12 px-5 py-20 sm:px-8 md:py-28 lg:grid-cols-[1.2fr_1fr] lg:gap-24 lg:px-12">
+        <div className="mx-auto grid max-w-7xl gap-9 px-5 py-10 sm:px-8 md:py-14 lg:py-16 lg:grid-cols-[1.2fr_1fr] lg:gap-24 lg:px-12">
           <Reveal>
             <h2 className="max-w-[18ch] text-[clamp(2.1rem,4.6vw,3.6rem)]">{story.heading}</h2>
             <div className="mt-7 max-w-[62ch] space-y-5 text-lg text-vcmv-taupe">
@@ -49,15 +49,15 @@ export default function AboutPageClient() {
       </section>
 
       <section className="bg-white">
-        <div className="mx-auto max-w-7xl px-3 py-20 sm:px-8 md:py-28 lg:px-12">
+        <div className="mx-auto max-w-7xl px-3 py-10 sm:px-8 md:py-14 lg:px-12 lg:py-16">
           <h2 className="max-w-[18ch] px-2 text-[clamp(2.1rem,4.6vw,3.6rem)] sm:px-0">
             The principles that guide our work.
           </h2>
-          <ul className="mt-10 grid gap-3 md:mt-14 md:grid-cols-3">
+          <ul className="mt-7 grid gap-3 md:mt-10 md:grid-cols-3">
             {philosophy.map((item, i) => (
               <li key={item.id}>
                 <Reveal delay={i * 0.08} className="h-full">
-                  <SpotlightCard className="h-full rounded-[1.5rem] bg-vcmv-ivory p-6 sm:p-8 lg:min-h-72">
+                  <SpotlightCard className="h-full rounded-[1.5rem] bg-vcmv-ivory p-6 sm:p-8">
                     <h3 className="relative text-2xl">{item.title}</h3>
                     <p className="relative mt-3 text-vcmv-taupe">{item.description}</p>
                   </SpotlightCard>

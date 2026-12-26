@@ -8,7 +8,7 @@ export default function Faq({ path }: { path: string }) {
 
   return (
     <section aria-labelledby="faq-heading" className="bg-vcmv-sand">
-      <div className="mx-auto grid max-w-7xl gap-8 px-5 py-16 sm:px-8 md:py-24 lg:grid-cols-[1fr_1.7fr] lg:gap-20 lg:px-12">
+      <div className="mx-auto grid max-w-7xl gap-8 px-5 py-10 sm:px-8 md:py-14 lg:py-16 lg:grid-cols-[1fr_1.7fr] lg:gap-20 lg:px-12">
         <h2 id="faq-heading" className="text-[clamp(2rem,4.2vw,3.25rem)]">
           Common questions
         </h2>

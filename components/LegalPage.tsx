@@ -18,9 +18,9 @@ export default function LegalPage({ heading, description, updated, sections }: L
       <PageHero heading={heading} description={description} />
 
       <div className="bg-vcmv-ivory">
-        <div className="mx-auto max-w-4xl px-5 py-14 sm:px-8 md:py-20">
+        <div className="mx-auto max-w-4xl px-5 py-10 sm:px-8 md:py-14">
           <p className="text-vcmv-taupe">Last updated: {updated}</p>
-          <div className="mt-10 space-y-10 md:mt-14 md:space-y-14">
+          <div className="mt-8 space-y-8 md:mt-10 md:space-y-10">
             {sections.map((section) => (
               <section key={section.title}>
                 <h2 className="text-[1.6rem] leading-tight md:text-3xl">{section.title}</h2>

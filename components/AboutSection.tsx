@@ -6,16 +6,16 @@ import { aboutContent } from "@/content/site-content";
 export default function AboutSection() {
   return (
     <section id="about" aria-labelledby="about-heading" className="bg-vcmv-ivory">
-      <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 md:py-28 lg:px-12 lg:py-36">
+      <div className="mx-auto max-w-7xl px-5 py-10 sm:px-8 md:py-14 lg:px-12 lg:py-16">
         <h2 id="about-heading" className="sr-only">
           About the firm
         </h2>
         <ScrollWords
           text={aboutContent.statement}
-          className="max-w-[28ch] font-serif text-[clamp(1.9rem,4.4vw,3.7rem)] leading-[1.18] tracking-[-0.015em] text-vcmv-charcoal text-balance md:max-w-none"
+          className="max-w-[28ch] font-wide text-[clamp(1.8rem,4vw,3.4rem)] font-medium leading-[1.16] tracking-[-0.02em] text-vcmv-charcoal text-balance md:max-w-none"
         />
 
-        <div className="mt-14 grid gap-12 md:mt-20 lg:grid-cols-[1fr_1.6fr] lg:gap-20">
+        <div className="mt-8 grid gap-10 md:mt-12 lg:grid-cols-[1fr_1.6fr] lg:gap-20">
           <div>
             <p className="max-w-[42ch] text-lg text-vcmv-taupe">{aboutContent.body}</p>
             <CTAButton href="/about" variant="dark" className="mt-8">

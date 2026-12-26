@@ -69,7 +69,7 @@ export default function InventoryAuditClient() {
       <CardGrid heading="What our inventory audit covers." items={scopeItems} />
 
       <Section tone="white">
-        <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
+        <div className="grid gap-9 lg:grid-cols-2 lg:gap-16">
           <div className="px-2 sm:px-0">
             <h2 className="text-[clamp(1.8rem,3.4vw,2.75rem)]">Sectors we serve</h2>
             <div className="mt-8">

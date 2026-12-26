@@ -17,7 +17,7 @@ export function Section({
 }) {
   return (
     <section className={tone === "white" ? "bg-white" : "bg-vcmv-ivory"}>
-      <div className="mx-auto max-w-7xl px-3 py-16 sm:px-8 md:py-24 lg:px-12">{children}</div>
+      <div className="mx-auto max-w-7xl px-3 py-10 sm:px-8 md:py-14 lg:px-12 lg:py-16">{children}</div>
     </section>
   );
 }
@@ -38,7 +38,7 @@ export function CardGrid({
       <h2 className={headingClass}>{heading}</h2>
       <ul
         className={cn(
-          "mt-9 grid gap-3 md:mt-14 md:grid-cols-6",
+          "mt-7 grid gap-3 md:mt-10 md:grid-cols-6",
           // Rows are always filled: short last rows stretch across the width
           columns === 3
             ? "md:*:col-span-3 lg:*:col-span-2 md:max-lg:*:last:odd:col-span-6 lg:[&>:last-child:nth-child(3n+1)]:col-span-6 lg:[&>:last-child:nth-child(3n+2)]:col-span-3 lg:[&>:nth-last-child(2):nth-child(3n+1)]:col-span-3"
@@ -50,7 +50,7 @@ export function CardGrid({
             <Reveal delay={(i % columns) * 0.08} className="h-full">
               <SpotlightCard
                 className={cn(
-                  "h-full rounded-[1.5rem] p-6 sm:p-8 lg:min-h-60",
+                  "h-full rounded-[1.5rem] p-6 sm:p-8",
                   tone === "white" ? "bg-vcmv-ivory" : "bg-white"
                 )}
               >

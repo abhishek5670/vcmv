@@ -33,7 +33,7 @@ export default function Steps({
 
   return (
     <section className="bg-vcmv-charcoal">
-      <div className="mx-auto grid max-w-7xl gap-12 px-5 py-20 sm:px-8 md:py-28 lg:grid-cols-[1fr_1.3fr] lg:gap-24 lg:px-12">
+      <div className="mx-auto grid max-w-7xl gap-9 px-5 py-12 sm:px-8 md:py-14 lg:py-16 lg:grid-cols-[1fr_1.3fr] lg:gap-24 lg:px-12">
         <h2 className="max-w-[13ch] text-[clamp(2.1rem,4.6vw,3.6rem)] text-vcmv-ivory lg:sticky lg:top-36 lg:self-start">
           {heading}
         </h2>
@@ -41,7 +41,7 @@ export default function Steps({
           <span aria-hidden="true" className="absolute bottom-2 left-[5px] top-3 w-0.5 bg-white/15">
             <span data-line className="block h-full origin-top bg-vcmv-gold" />
           </span>
-          <ol className="space-y-12 md:space-y-20">
+          <ol className="space-y-8 md:space-y-12">
             {steps.map((step) => (
               <li key={step.title} className="relative">
                 <span

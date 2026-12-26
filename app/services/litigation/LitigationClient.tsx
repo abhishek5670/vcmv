@@ -33,7 +33,7 @@ export default function LitigationClient() {
           We represent clients at every stage.
         </h2>
         {/* The forums in the order a dispute moves through them */}
-        <ol className="mt-9 grid gap-2 md:mt-14 lg:grid-cols-5 lg:gap-3">
+        <ol className="mt-7 grid gap-2 md:mt-10 lg:grid-cols-5 lg:gap-3">
           {forumSteps.map((step, i) => (
             <li key={step.abbr}>
               <Reveal delay={i * 0.08} className="h-full">
@@ -53,7 +53,7 @@ export default function LitigationClient() {
       </Section>
 
       <Section tone="white">
-        <div className="grid gap-14 px-2 sm:px-0 lg:grid-cols-2 lg:gap-20">
+        <div className="grid gap-10 px-2 sm:px-0 lg:grid-cols-2 lg:gap-20">
           <div>
             <h2 className="text-[clamp(1.8rem,3.4vw,2.75rem)]">Taxes we litigate</h2>
             <div className="mt-8">

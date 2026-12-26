@@ -3,7 +3,6 @@ import { cn } from "@/lib/utils";
 import { IconMenu2, IconX } from "@tabler/icons-react";
 import {
   motion,
-  AnimatePresence,
   useScroll,
   useMotionValueEvent,
 } from "motion/react";
@@ -49,13 +48,6 @@ interface MobileNavHeaderProps {
   className?: string;
 }
 
-interface MobileNavMenuProps {
-  children: React.ReactNode;
-  className?: string;
-  isOpen: boolean;
-  onClose: () => void;
-}
-
 import { GlassFilter } from "./liquid-glass";
 
 interface NavbarContextType {
@@ -75,7 +67,7 @@ export const Navbar = ({ children, className }: NavbarProps) => {
   const [visible, setVisible] = useState<boolean>(false);
 
   useMotionValueEvent(scrollY, "change", (latest) => {
-    if (latest > 100) {
+    if (latest > 24) {
       setVisible(true);
     } else {
       setVisible(false);
@@ -200,70 +192,23 @@ export const NavItems = ({ items, className, onItemClick, visible: propVisible }
   );
 };
 
+/** Phone and tablet bar: lines up with the page content and turns solid once the page scrolls. */
 export const MobileNav = ({ children, className, visible: propVisible }: MobileNavProps) => {
-  const pathname = usePathname();
-  const isHome = pathname === "/";
   const { visible: contextVisible } = useNavbar();
   const visible = propVisible ?? contextVisible;
 
-  // Separate header/content from MobileNavMenu so MobileNavMenu is not trapped inside GlassEffect's overflow-hidden
-  const headerChildren: React.ReactNode[] = [];
-  const menuChildren: React.ReactNode[] = [];
-
-  React.Children.forEach(children, (child) => {
-    if (
-      React.isValidElement(child) &&
-      (child.type === MobileNavMenu || (child.props as { isOpen?: boolean })?.isOpen !== undefined)
-    ) {
-      menuChildren.push(child);
-    } else {
-      headerChildren.push(child);
-    }
-  });
-
   return (
-    <motion.div
-      animate={{
-        width: "92%",
-        paddingRight: "16px",
-        paddingLeft: "16px",
-        y: 12,
-      }}
-      transition={{
-        type: "spring",
-        stiffness: 200,
-        damping: 50,
-      }}
+    <div
       className={cn(
-        "relative z-50 mx-auto flex w-full flex-col items-center justify-between px-0 lg:hidden py-3",
-        className,
+        "relative z-50 px-5 py-2.5 transition-[background-color,box-shadow] duration-300 sm:px-8 lg:hidden",
+        visible && "bg-vcmv-charcoal/95 shadow-[0_1px_0_rgb(255_255_255/0.1)] backdrop-blur-md",
+        className
       )}
     >
-      <GlassEffect
-        disabled={isHome && !visible}
-        tint={visible}
-        className="w-full transition-all duration-500 rounded-2xl"
-        style={{
-          backgroundColor: visible
-            ? "color-mix(in srgb, var(--vcmv-ivory) 80%, transparent)"
-            : isHome
-              ? "transparent"
-              : "color-mix(in srgb, var(--vcmv-charcoal) 90%, transparent)",
-          transitionProperty: "background-color",
-          transitionDuration: "300ms",
-          transitionTimingFunction: "ease",
-        }}
-      >
-        <div className="w-full flex-col items-center justify-between px-4 py-3 relative">
-          {headerChildren}
-        </div>
-      </GlassEffect>
-
-      {menuChildren}
-    </motion.div>
+      {children}
+    </div>
   );
 };
-
 
 export const MobileNavHeader = ({
   children,
@@ -281,47 +226,6 @@ export const MobileNavHeader = ({
   );
 };
 
-export const MobileNavMenu = ({
-  children,
-  className,
-  isOpen,
-  onClose,
-}: MobileNavMenuProps) => {
-  return (
-    <AnimatePresence>
-      {isOpen && (
-        <>
-          {/* Backdrop overlay */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={onClose}
-            className="fixed inset-0 z-40 backdrop-blur-xs lg:hidden"
-            aria-hidden="true"
-          />
-          <motion.div
-            initial={{ opacity: 0, y: -8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            className={cn(
-              "absolute inset-x-0 top-16 z-50 flex w-full flex-col items-start justify-start gap-4 rounded-xl px-6 py-8",
-              className,
-            )}
-            style={{
-              backgroundColor: "var(--vcmv-ivory)",
-              boxShadow: "0 16px 48px color-mix(in srgb, var(--vcmv-charcoal) 12%, transparent)",
-              border: "1px solid color-mix(in srgb, var(--vcmv-gold) 20%, transparent)",
-            }}
-          >
-            {children}
-          </motion.div>
-        </>
-      )}
-    </AnimatePresence>
-  );
-};
-
 export const MobileNavToggle = ({
   isOpen,
   onClick,
@@ -329,8 +233,6 @@ export const MobileNavToggle = ({
   isOpen: boolean;
   onClick: () => void;
 }) => {
-  const { visible } = useNavbar();
-
   return (
     <button
       type="button"
@@ -341,17 +243,11 @@ export const MobileNavToggle = ({
     >
       {isOpen ? (
         <IconX
-          className={cn(
-            "w-6 h-6 transition-colors duration-300",
-            visible ? "text-[var(--vcmv-charcoal)]" : "text-white group-[.is-scrolled]:text-[var(--vcmv-charcoal)]"
-          )}
+          className="h-6 w-6 text-white"
         />
       ) : (
         <IconMenu2
-          className={cn(
-            "w-6 h-6 transition-colors duration-300",
-            visible ? "text-[var(--vcmv-charcoal)]" : "text-white group-[.is-scrolled]:text-[var(--vcmv-charcoal)]"
-          )}
+          className="h-6 w-6 text-white"
         />
       )}
     </button>

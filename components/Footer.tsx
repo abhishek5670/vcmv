@@ -27,17 +27,18 @@ const MAP_HREF =
 export default function Footer() {
   return (
     <footer className="overflow-hidden bg-vcmv-ink text-vcmv-cream">
-      <div className="mx-auto max-w-7xl px-5 pt-14 sm:px-8 md:pt-20 lg:px-12">
+      <div className="mx-auto max-w-7xl px-5 pt-10 sm:px-8 md:pt-14 lg:px-12">
         {/* Direct lines and the office */}
-        <div className="grid gap-10 lg:grid-cols-[1.35fr_1fr] lg:gap-20">
+        <div className="grid gap-7 md:gap-10 lg:grid-cols-[1.35fr_1fr] lg:gap-20">
           <div>
-            <h2 className="text-[clamp(1.75rem,3vw,2.5rem)] text-vcmv-ivory">Call a partner directly.</h2>
-            <ul className="mt-6 md:mt-8">
+            <h2 className="text-[clamp(1.5rem,3vw,2.5rem)] text-vcmv-ivory">Call a partner directly.</h2>
+            <ul className="mt-5 max-sm:grid max-sm:grid-cols-3 max-sm:gap-2 md:mt-8">
               {teamPageContent.members.map((m) => (
-                <li key={m.id} className="border-t border-white/15 last:border-b">
+                <li key={m.id} className="sm:border-t sm:border-white/15 sm:last:border-b">
                   <a
                     href={`tel:${m.phone.replace(/\s+/g, "")}`}
-                    className="group/line flex items-center gap-4 py-3.5 no-underline"
+                    className="group/line flex items-center gap-4 no-underline max-sm:h-full max-sm:flex-col max-sm:gap-2 max-sm:rounded-2xl max-sm:bg-vcmv-charcoal max-sm:px-2 max-sm:py-3 max-sm:text-center sm:py-3.5"
+                    aria-label={`Call ${m.name}, ${m.focus}`}
                   >
                     <Image
                       src={m.portrait}
@@ -45,16 +46,16 @@ export default function Footer() {
                       sizes="56px"
                       className="h-13 w-13 shrink-0 rounded-full object-cover object-top"
                     />
-                    <span className="min-w-0 flex-1">
-                      <span className="block font-wide text-lg font-medium leading-tight text-vcmv-ivory transition-colors duration-300 group-hover/line:text-vcmv-brass">
+                    <span className="min-w-0 sm:flex-1">
+                      <span className="block font-wide text-[0.95rem] font-medium leading-tight sm:text-lg text-vcmv-ivory transition-colors duration-300 group-hover/line:text-vcmv-brass">
                         {m.name}
                       </span>
-                      <span className="block text-[0.95rem] mt-0.5 leading-snug">{m.focus}</span>
+                      <span className="mt-0.5 block text-[0.95rem] leading-snug max-sm:hidden">{m.focus}</span>
                     </span>
                     <span className="hidden tabular-nums text-vcmv-ivory sm:block">{m.phone}</span>
                     <span
                       aria-hidden="true"
-                      className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-white/25 text-vcmv-ivory transition-colors duration-300 group-hover/line:border-vcmv-brass group-hover/line:bg-vcmv-brass group-hover/line:text-vcmv-ink"
+                      className="grid h-9 w-9 shrink-0 max-sm:mt-auto sm:h-10 sm:w-10 place-items-center rounded-full border border-white/25 text-vcmv-ivory transition-colors duration-300 group-hover/line:border-vcmv-brass group-hover/line:bg-vcmv-brass group-hover/line:text-vcmv-ink"
                     >
                       <Phone className="h-4 w-4" />
                     </span>
@@ -64,13 +65,13 @@ export default function Footer() {
             </ul>
           </div>
 
-          <div className="flex flex-col items-start rounded-[1.5rem] bg-vcmv-charcoal p-6 sm:p-8">
-            <h2 className="text-2xl text-vcmv-ivory">Visit the office</h2>
-            <address className="mt-4 max-w-[34ch] font-serif text-lg not-italic leading-relaxed">
+          <div className="flex flex-col items-start sm:rounded-[1.5rem] sm:bg-vcmv-charcoal sm:p-8">
+            <h2 className="text-xl text-vcmv-ivory sm:text-2xl">Visit the office</h2>
+            <address className="mt-2 not-italic leading-normal sm:mt-4 sm:max-w-[34ch] sm:text-lg sm:leading-relaxed">
               Willingdon Crescent, 4th Floor, No. 6/2, Dr. S.S. Badrinath Road, Thousand Lights West,
               Nungambakkam, Chennai 600 006
             </address>
-            <div className="mb-6 mt-5 space-y-1">
+            <div className="mb-4 mt-3 sm:mb-6 sm:mt-5 sm:space-y-1">
               <OfficeStatus />
               <p>Monday to Friday, 9:30 am to 6:30 pm</p>
             </div>
@@ -94,21 +95,21 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-10 grid gap-x-8 max-md:border-t max-md:border-white/15 md:mt-16 md:grid-cols-4">
+        <div className="mt-10 hidden gap-x-8 md:grid md:grid-cols-4">
           {serviceGroups.map((group) => (
             <FooterGroup key={group.id} title={group.title} links={group.services} />
           ))}
           <FooterGroup title="The firm" links={firm} />
         </div>
 
-        <div className="mt-10 flex flex-col gap-6 md:mt-16 md:flex-row md:items-end md:justify-between">
+        <div className="mt-10 hidden gap-6 md:flex md:flex-row md:items-end md:justify-between">
           <Link href="/" aria-label="V C M V & Associates LLP, home">
             <Image src={logo} alt="" sizes="260px" className="h-12 w-auto" />
           </Link>
-          <p className="font-serif text-lg text-vcmv-cream">Chartered Accountants, Chennai</p>
+          <p className="text-lg text-vcmv-cream">Chartered Accountants, Chennai</p>
         </div>
 
-        <div className="mt-6 flex flex-col gap-x-8 gap-y-1 border-t border-white/15 py-5 text-[0.95rem] md:flex-row md:items-center md:justify-between">
+        <div className="mt-6 flex flex-col gap-x-8 border-t border-white/15 py-3 text-[0.8125rem] min-[400px]:text-[0.875rem] md:py-5 md:text-[0.95rem] md:flex-row md:items-center md:justify-between">
           <ul className="flex flex-wrap gap-x-6 md:order-last">
             {legal.map((link) => (
               <li key={link.href}>

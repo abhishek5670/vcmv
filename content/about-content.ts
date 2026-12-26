@@ -9,13 +9,12 @@ export const aboutPageContent = {
   story: {
     heading: "A modern professional firm with deep expertise.",
     paragraphs: [
-      "V C M V & Associates LLP is a Limited Liability Partnership. The firm brings together specialists in Direct Tax, International Tax, Transfer Pricing, GST and Regulatory matters, Litigation, Advisory and Assurance.",
-      "V C M V & Associates was converted from a partnership firm into an LLP with effect from 17 January 2019, pursuant to approval from the Ministry of Corporate Affairs and the Institute of Chartered Accountants of India.",
+      "The firm was incorporated in 2017. It brings together specialists in Direct Tax, International Tax, Transfer Pricing, GST and Regulatory matters, Litigation, Advisory and Assurance.",
     ],
     stats: [
       { value: "3", label: "Partners" },
       { value: "25+", label: "Years Combined Experience" },
-      { value: "2019", label: "LLP Registration" },
+      { value: "2017", label: "Year of Incorporation" },
       { value: "13", label: "Practice Areas" },
     ],
   },

@@ -9,8 +9,8 @@ import { galleryPhotos } from "@/content/gallery-content";
 
 const pick = (ids: string[]) => ids.map((id) => galleryPhotos.find((p) => p.id === id)!);
 const rows = [
-  pick(["team-festival", "team-dinner", "sports-day", "onam"]),
-  pick(["office-puja", "festival-selfie", "office-floor", "garden-outing"]),
+  pick(["festive-office", "team-festival", "sports-day", "onam"]),
+  pick(["office-puja", "festival-selfie", "office-lights", "garden-outing"]),
 ];
 
 /** Two rows of team photos that drift in opposite directions as the page scrolls. */
@@ -44,7 +44,7 @@ export default function LifeSection() {
   }, []);
 
   return (
-    <section aria-labelledby="life-heading" className="overflow-hidden bg-vcmv-charcoal py-20 md:py-28 lg:py-36">
+    <section aria-labelledby="life-heading" className="overflow-hidden bg-vcmv-charcoal py-12 md:py-14 lg:py-16">
       <div className="mx-auto flex max-w-7xl flex-col gap-6 px-5 sm:px-8 md:flex-row md:items-end md:justify-between lg:px-12">
         <div>
           <h2 id="life-heading" className="max-w-[16ch] text-[clamp(2.1rem,5vw,4rem)] text-vcmv-ivory">
@@ -59,7 +59,7 @@ export default function LifeSection() {
         </CTAButton>
       </div>
 
-      <div ref={ref} className="mt-12 space-y-3 md:mt-16 md:space-y-5">
+      <div ref={ref} className="mt-8 space-y-3 md:mt-10 md:space-y-5">
         {rows.map((photos, r) => (
           <div key={r} className="motion-reduce:overflow-x-auto">
             <ul data-row className="flex w-max gap-3 px-3 will-change-transform md:gap-5 md:px-5">

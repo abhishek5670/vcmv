@@ -14,9 +14,9 @@ export default function ClosingCTA({
   cta?: string;
 }) {
   return (
-    <section id="contact" className="bg-vcmv-ivory px-3 py-12 sm:px-6 md:py-20">
+    <section id="contact" className="bg-vcmv-ivory px-3 py-8 sm:px-6 md:py-12">
       <Reveal className="mx-auto max-w-[88rem]">
-        <div className="grid gap-8 rounded-[2rem] bg-vcmv-gold px-6 py-12 sm:p-12 lg:grid-cols-[1.5fr_1fr] lg:items-end lg:p-20">
+        <div className="grid gap-8 rounded-[2rem] bg-vcmv-gold px-6 py-9 sm:p-10 lg:grid-cols-[1.5fr_1fr] lg:items-end lg:p-14">
           <h2 className="max-w-[18ch] text-[clamp(2.1rem,5.2vw,4.4rem)]">{heading}</h2>
           <div>
             <p className="max-w-[40ch] text-lg text-vcmv-charcoal">{body}</p>

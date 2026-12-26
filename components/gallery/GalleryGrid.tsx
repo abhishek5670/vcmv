@@ -50,16 +50,13 @@ export default function GalleryGrid() {
                   alt={item.alt}
                   preload={i === 0}
                   sizes={
-                    /col-span-(7|8)/.test(item.layout)
+                    /col-span-(6|7|8)/.test(item.layout)
                       ? "(max-width: 767px) 100vw, 66vw"
                       : "(max-width: 767px) 60vw, 40vw"
                   }
                   className="object-cover transition-transform duration-1000 ease-(--ease-out-quint) group-hover/photo:scale-[1.04]"
                   style={{ objectPosition: item.focus }}
                 />
-                <span className="absolute bottom-2 left-2 max-w-[calc(100%-1rem)] rounded-full bg-vcmv-charcoal px-3 py-1.5 text-left text-sm leading-tight text-vcmv-ivory md:bottom-4 md:left-4 md:px-4 md:py-2 md:text-base">
-                  {item.caption}
-                </span>
               </button>
             </Reveal>
           </li>
