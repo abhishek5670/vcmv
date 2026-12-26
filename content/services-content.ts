@@ -131,7 +131,7 @@ export const serviceGroups: {
     services: [
       { label: "Direct Tax", short: "Direct", href: "/services/direct-tax" },
       { label: "International Tax", short: "International", href: "/services/international-tax" },
-      { label: "Transfer Pricing", short: "Transfer pricing", href: "/services/transfer-pricing" },
+      { label: "Transfer Pricing", short: "Transfer Pricing", href: "/services/transfer-pricing" },
       { label: "GST & Indirect Tax", short: "GST", href: "/services/gst-indirect-tax" },
       { label: "Tax Litigation", short: "Litigation", href: "/services/litigation" },
       { label: "Taxation of Expatriates", short: "Expatriates", href: "/services/expatriates" },
@@ -139,20 +139,20 @@ export const serviceGroups: {
   },
   {
     id: "audit",
-    title: "Audit & assurance",
+    title: "Audit & Assurance",
     intro: "Independent checks on your accounts, stock and controls.",
     services: [
       { label: "Assurance & Audit", short: "Assurance", href: "/services/assurance" },
-      { label: "Forensic Audit & Investigations", short: "Forensic audit", href: "/services/forensic-audit" },
-      { label: "Stock Audit & Inventory Verification", short: "Stock audit", href: "/services/inventory-audit" },
+      { label: "Forensic Audit & Investigations", short: "Forensic Audit", href: "/services/forensic-audit" },
+      { label: "Stock Audit & Inventory Verification", short: "Stock Audit", href: "/services/inventory-audit" },
     ],
   },
   {
     id: "transactions",
-    title: "Deals & growth",
+    title: "Deals & Growth",
     intro: "Support for setting up, raising capital, buying and selling.",
     services: [
-      { label: "India Entry & Incorporation", short: "India entry", href: "/services/india-entry" },
+      { label: "India Entry & Incorporation", short: "India Entry", href: "/services/india-entry" },
       { label: "IPO Advisory & Capital Markets", short: "IPO", href: "/services/ipo-advisory" },
       { label: "Business Valuation", short: "Valuation", href: "/services/valuation" },
       { label: "Mergers & Acquisitions", short: "M&A", href: "/services/mergers-acquisitions" },

@@ -32,7 +32,7 @@ export const heroSlides: {
 }[] = [
   {
     id: "firm",
-    tab: "The firm",
+    tab: "The Firm",
     note: "Three partners, one team",
     heading: "Partner-led tax, audit and advisory in Chennai.",
     body: "A firm of Chartered Accountants helping businesses with tax, GST, audits, deals and disputes.",

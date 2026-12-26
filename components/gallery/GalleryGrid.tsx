@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
-import CTAButton from "@/components/ui/cta-button";
 import Photo from "@/components/ui/photo";
 import Reveal from "@/components/motion/Reveal";
 import { galleryPhotos } from "@/content/gallery-content";
@@ -61,14 +60,6 @@ export default function GalleryGrid() {
             </Reveal>
           </li>
         ))}
-        <li className="col-span-2 md:col-span-5">
-          <div className="flex h-full flex-col justify-between gap-8 rounded-2xl bg-vcmv-gold p-6 md:rounded-[1.5rem] md:p-8">
-            <h2 className="max-w-[14ch] text-[clamp(1.7rem,2.8vw,2.5rem)]">Come and meet us in person.</h2>
-            <CTAButton href="/contact" variant="dark" className="self-start">
-              Find our office
-            </CTAButton>
-          </div>
-        </li>
       </ul>
 
       <dialog

@@ -108,7 +108,7 @@ export const galleryPhotos: GalleryPhoto[] = [
     src: sportsDay,
     alt: "Ten team members posing with stumps and a cricket bat on a lawn",
     caption: "Cricket on a team day",
-    layout: "aspect-square md:col-span-6 md:aspect-auto",
+    layout: "aspect-square md:col-span-4 md:aspect-auto",
     focus: "45% 50%",
   },
   {
@@ -116,7 +116,7 @@ export const galleryPhotos: GalleryPhoto[] = [
     src: celebration,
     alt: "Five colleagues in a row, smiling as they lean in with their hands together",
     caption: "Celebrating together",
-    layout: "aspect-square md:col-span-6 md:aspect-auto",
+    layout: "aspect-square md:col-span-4 md:aspect-auto",
     focus: "50% 40%",
   },
   {
@@ -124,7 +124,7 @@ export const galleryPhotos: GalleryPhoto[] = [
     src: officeEvening,
     alt: "Rows of workstations in the V C M V office with small lamps along the partitions",
     caption: "Lamps along every desk",
-    layout: "col-span-2 aspect-[16/10] md:col-span-7 md:aspect-auto",
+    layout: "col-span-2 aspect-[16/10] md:col-span-4 md:aspect-auto",
     focus: "50% 55%",
   },
 ];

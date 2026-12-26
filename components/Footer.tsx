@@ -99,7 +99,7 @@ export default function Footer() {
           {serviceGroups.map((group) => (
             <FooterGroup key={group.id} title={group.title} links={group.services} />
           ))}
-          <FooterGroup title="The firm" links={firm} />
+          <FooterGroup title="The Firm" links={firm} />
         </div>
 
         <div className="mt-10 hidden gap-6 md:flex md:flex-row md:items-end md:justify-between">
