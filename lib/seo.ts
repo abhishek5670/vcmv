@@ -5,6 +5,15 @@ import { serviceGroups } from "@/content/services-content";
 import { credential, introduction, teamPageContent, type TeamMember } from "@/content/team-content";
 
 export const SITE_URL = "https://vcmv.in";
+
+/**
+ * Where link previews load from. WhatsApp and others must be able to open the image, so this is
+ * the address the site is really live on: Vercel gives vcmv.vercel.app until vcmv.in is connected
+ * to the project, then vcmv.in after the next deploy.
+ */
+const liveHost = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+export const SHARE_URL = liveHost ? `https://${liveHost}` : SITE_URL;
+
 export const SITE_NAME = "V C M V & Associates LLP";
 export const ORG_ID = `${SITE_URL}/#organization`;
 const WEBSITE_ID = `${SITE_URL}/#website`;
@@ -24,7 +33,7 @@ type PageSeo = {
 export function shareImage(path: string) {
   const share = pages[path].share ?? commonShare;
   return {
-    url: `/og/${shareImageName(path)}`,
+    url: `${SHARE_URL}/og/${shareImageName(path)}`,
     width: 1200,
     height: 630,
     type: "image/jpeg",
@@ -46,7 +55,7 @@ export function buildMetadata({ title, description, path, keywords }: PageSeo): 
     alternates: { canonical: path },
     openGraph: {
       type: pages[path].type === "ProfilePage" ? "profile" : "website",
-      url: path,
+      url: `${SHARE_URL}${path}`,
       title,
       description,
       siteName: SITE_NAME,
@@ -208,7 +217,7 @@ export function pageJsonLd({ path, title, description }: PageSeo) {
     description,
     isPartOf: { "@id": WEBSITE_ID },
     [member || group ? "mainEntity" : "about"]: { "@id": about },
-    primaryImageOfPage: { "@type": "ImageObject", url: `${SITE_URL}${image.url}`, width: 1200, height: 630 },
+    primaryImageOfPage: { "@type": "ImageObject", url: image.url, width: 1200, height: 630 },
     ...(trail.length > 1 && { breadcrumb: { "@id": `${url}#breadcrumb` } }),
     dateModified: LAST_UPDATED,
     inLanguage: "en-IN",
@@ -236,7 +245,7 @@ export function pageJsonLd({ path, title, description }: PageSeo) {
       category: group.title,
       description,
       url,
-      image: `${SITE_URL}${image.url}`,
+      image: image.url,
       provider: { "@id": ORG_ID },
       areaServed: [
         { "@type": "City", name: "Chennai" },
