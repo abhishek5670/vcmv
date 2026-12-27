@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import sizes from "./image-sizes.json";
 
 const nextConfig: NextConfig = {
   images: {
@@ -31,4 +32,16 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+/** Plain files for Firebase Hosting (npm run deploy:firebase). Its redirects are in firebase.json: keep both lists the same. */
+const firebaseConfig: NextConfig = {
+  output: "export",
+  images: {
+    loader: "custom",
+    loaderFile: "./lib/image-loader.ts",
+    deviceSizes: sizes.device,
+    imageSizes: sizes.image,
+    qualities: [75, 90],
+  },
+};
+
+export default process.env.FIREBASE_BUILD ? firebaseConfig : nextConfig;

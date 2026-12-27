@@ -21,6 +21,8 @@ const modelTraining = [
   "cohere-ai",
 ];
 
+export const dynamic = "force-static";
+
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: ["*", answerEngines, modelTraining].map((userAgent) => ({ userAgent, allow: "/" })),

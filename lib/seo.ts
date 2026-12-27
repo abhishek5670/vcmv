@@ -9,9 +9,9 @@ export const SITE_URL = "https://vcmv.in";
 /**
  * Where link previews load from. WhatsApp and others must be able to open the image, so this is
  * the address the site is really live on: Vercel gives vcmv.vercel.app until vcmv.in is connected
- * to the project, then vcmv.in after the next deploy.
+ * to the project, then vcmv.in after the next deploy. Firebase: see scripts/build-firebase.mjs.
  */
-const liveHost = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+const liveHost = process.env.SITE_HOST || process.env.VERCEL_PROJECT_PRODUCTION_URL;
 export const SHARE_URL = liveHost ? `https://${liveHost}` : SITE_URL;
 
 export const SITE_NAME = "V C M V & Associates LLP";
