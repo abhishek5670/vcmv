@@ -14,19 +14,19 @@ const icons: Record<string, LucideIcon> = {
   "client-value": TrendingUp,
 };
 
-/** Four principles, always readable: a list that lights up on scroll on phones, a photo beside four cards on desktop. */
+/** Four principles, always readable: a photo over a list that lights up on scroll on phones, beside four cards on desktop. */
 export default function WhyVCMV() {
   return (
     <section id="expertise" className="bg-white">
       <div className="mx-auto max-w-7xl px-5 py-10 sm:px-8 md:py-14 lg:grid lg:grid-cols-[1fr_1.35fr] lg:gap-10 lg:px-12 lg:py-16">
         <div className="lg:flex lg:flex-col lg:gap-8">
           <h2 className="max-w-[20ch] text-[clamp(2.1rem,5vw,4rem)] lg:text-[clamp(2.6rem,3.6vw,3.4rem)]"><HeadingWords text={whyVCMV.heading} /></h2>
-          <div className="relative hidden min-h-56 flex-1 overflow-hidden rounded-[1.75rem] bg-vcmv-cream lg:block">
+          <div className="relative mt-6 aspect-[3/2] overflow-hidden rounded-[1.5rem] bg-vcmv-cream sm:aspect-[2/1] lg:mt-0 lg:aspect-auto lg:min-h-56 lg:flex-1 lg:rounded-[1.75rem]">
             <Drift>
               <Photo
                 src={teamPhoto}
                 alt="Five colleagues at V C M V smiling as they lean in with their hands together"
-                sizes="(max-width: 1023px) 1px, 42rem"
+                sizes="(max-width: 1023px) 100vw, 42rem"
                 className="object-cover object-[50%_35%]"
               />
             </Drift>

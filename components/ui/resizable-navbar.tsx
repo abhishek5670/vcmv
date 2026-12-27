@@ -94,21 +94,11 @@ export const NavBody = ({ children, className, visible: propVisible }: NavBodyPr
   const isHome = pathname === "/";
 
   return (
-    <motion.div
-      animate={{
-        width: "60%",
-        y: 12,
-      }}
-      transition={{
-        type: "spring",
-        stiffness: 200,
-        damping: 50,
-      }}
-      style={{
-        minWidth: "1000px",
-      }}
+    <div
       className={cn(
-        "relative z-[60] mx-auto hidden flex-row items-center justify-between self-start lg:flex",
+        // Lines up with the headline at the top of the home page, pulls in once the page moves
+        "relative z-[60] mx-auto hidden min-w-[1000px] translate-y-3 flex-row items-center justify-between self-start transition-[width] duration-700 ease-(--ease-out-quint) lg:flex",
+        isHome && !visible ? "w-[calc(min(100%,112rem)-3rem)]" : "w-[60%]",
         className,
       )}
     >
@@ -131,7 +121,7 @@ export const NavBody = ({ children, className, visible: propVisible }: NavBodyPr
           {children}
         </div>
       </GlassEffect>
-    </motion.div>
+    </div>
   );
 };
 

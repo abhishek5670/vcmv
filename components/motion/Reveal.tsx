@@ -20,10 +20,12 @@ export default function Reveal({
       ref={ref}
       onViewportEnter={() => ref.current?.setAttribute("data-shown", "")}
       className={className}
-      initial={reduce ? false : { opacity: 0, y: 24 }}
+      initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] }}
+      // Starts just below the screen, so a quick flick on a phone does not land on empty space
+      viewport={{ once: true, margin: "0px 0px 120px 0px" }}
+      // The start must match the server's HTML, so reduced motion only takes the time away
+      transition={reduce ? { duration: 0 } : { duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] }}
     >
       {children}
     </motion.div>

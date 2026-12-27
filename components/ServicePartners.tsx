@@ -1,4 +1,5 @@
 import HeadingWords from "@/components/motion/HeadingWords";
+import Reveal from "@/components/motion/Reveal";
 import PartnerRow from "@/components/PartnerRow";
 import { teamPageContent } from "@/content/team-content";
 
@@ -14,9 +15,11 @@ export default function ServicePartners({ path }: { path: string }) {
           <HeadingWords text={partners.length > 1 ? "Partners for this work" : "Partner for this work"} />
         </h2>
         <ul className="grid gap-2 md:gap-3">
-          {partners.map((m) => (
+          {partners.map((m, i) => (
             <li key={m.id}>
-              <PartnerRow member={m} />
+              <Reveal delay={i * 0.1}>
+                <PartnerRow member={m} />
+              </Reveal>
             </li>
           ))}
         </ul>

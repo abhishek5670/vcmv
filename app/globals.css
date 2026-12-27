@@ -344,13 +344,40 @@ body {
 @keyframes mark-draw {
   from { transform: scaleX(0); }
 }
-/* Hero: time left on the current part */
-@keyframes hero-progress {
-  from { transform: scaleX(0); }
-  to   { transform: scaleX(1); }
+/* Hero: one photo over the whole screen, shaded where the text stands. A chosen file rises
+   from its tab (--i, one of four) as a sheet of its colour, and its photo follows. */
+.hero-shade {
+  background-image:
+    linear-gradient(to bottom, color-mix(in srgb, var(--vcmv-ink) 82%, transparent), color-mix(in srgb, var(--vcmv-ink) 58%, transparent) 30%, transparent 50%),
+    linear-gradient(to top, color-mix(in srgb, var(--vcmv-ink) 88%, transparent) 8%, color-mix(in srgb, var(--vcmv-ink) 62%, transparent) 26%, transparent 46%);
 }
-@utility animate-hero-progress {
-  animation: hero-progress 7s linear both;
+@media (max-width: 767px) {
+  .hero-shade {
+    background-image:
+      linear-gradient(to bottom, color-mix(in srgb, var(--vcmv-ink) 72%, transparent), color-mix(in srgb, var(--vcmv-ink) 46%, transparent) 30%, transparent 46%),
+      linear-gradient(to top, color-mix(in srgb, var(--vcmv-ink) 82%, transparent) 10%, color-mix(in srgb, var(--vcmv-ink) 66%, transparent) 30%, transparent 44%);
+  }
+}
+@keyframes file-pull {
+  from { clip-path: inset(100% calc((3 - var(--i)) * 25%) 0 calc(var(--i) * 25%) round 4rem); }
+  to   { clip-path: inset(0 0 0 0 round 0rem); }
+}
+@keyframes photo-drift {
+  from { transform: scale(1.09); }
+  to   { transform: scale(1); }
+}
+@keyframes tab-in {
+  from { transform: translateY(110%); }
+}
+@keyframes progress-fill {
+  from { transform: scaleX(0); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-file[data-pulled] { animation: file-pull 0.85s var(--ease-in-out-soft) backwards; }
+  .hero-file[data-pulled] .hero-sheet { animation: file-pull 0.85s var(--ease-in-out-soft) 0.2s backwards; }
+  .hero-file[data-on] .hero-photo { animation: photo-drift 9s cubic-bezier(0.2, 0.6, 0.3, 1) backwards; }
+  .hero-tab { animation: tab-in 0.9s var(--ease-out-quint) backwards; }
+  .hero-progress { animation: progress-fill 8s linear backwards; }
 }
 
 /* Loading placeholder: a soft light passing over the shape */

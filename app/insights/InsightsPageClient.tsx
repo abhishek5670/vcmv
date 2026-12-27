@@ -5,6 +5,7 @@ import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ArrowRight, Search } from "lucide-react";
 import PageHero from "@/components/PageHero";
+import Reveal from "@/components/motion/Reveal";
 import ClosingCTA from "@/components/ClosingCTA";
 import { insightsPageContent } from "@/content/insights-content";
 import { cn } from "@/lib/utils";
@@ -85,23 +86,25 @@ export default function InsightsPageClient() {
           </div>
 
           {!isFiltering && (
-            <article className="mt-8 grid gap-5 rounded-[1.75rem] bg-vcmv-charcoal px-6 py-9 sm:p-12 lg:grid-cols-[1.6fr_1fr] lg:items-end lg:gap-16 lg:p-12">
-              <div>
-                <p className="text-vcmv-gold">
-                  {featured.category}, <time>{featured.date}</time>
-                </p>
-                <h2 className="mt-4 text-[clamp(1.8rem,3.8vw,3.1rem)] text-vcmv-ivory">{featured.title}</h2>
-              </div>
-              <div className="flex flex-col text-vcmv-ivory">
-                <p className="text-lg text-vcmv-cream">{featured.excerpt}</p>
-                <ReadLink href={featured.href} title={featured.title} />
-              </div>
-            </article>
+            <Reveal className="mt-8">
+              <article className="grid gap-5 rounded-[1.75rem] bg-vcmv-charcoal px-6 py-9 sm:p-12 lg:grid-cols-[1.6fr_1fr] lg:items-end lg:gap-16 lg:p-12">
+                <div>
+                  <p className="text-vcmv-gold">
+                    {featured.category}, <time>{featured.date}</time>
+                  </p>
+                  <h2 className="mt-4 text-[clamp(1.8rem,3.8vw,3.1rem)] text-vcmv-ivory">{featured.title}</h2>
+                </div>
+                <div className="flex flex-col text-vcmv-ivory">
+                  <p className="text-lg text-vcmv-cream">{featured.excerpt}</p>
+                  <ReadLink href={featured.href} title={featured.title} />
+                </div>
+              </article>
+            </Reveal>
           )}
 
           <ul className="relative mt-3 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
             <AnimatePresence initial={false} mode="popLayout">
-              {shown.map((a) => (
+              {shown.map((a, i) => (
                 <motion.li
                   key={a.id}
                   layout={reduce ? false : "position"}
@@ -109,13 +112,15 @@ export default function InsightsPageClient() {
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0, transition: { duration: 0.15 } }}
                   transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-                  className="flex flex-col rounded-[1.5rem] bg-white p-6 sm:p-8">
-                  <p className="text-[0.95rem] text-vcmv-taupe">
-                    {a.category}, <time>{a.date}</time>
-                  </p>
-                  <h3 className="mt-4 text-[1.4rem] leading-tight">{a.title}</h3>
-                  <p className="mt-3 text-vcmv-taupe">{a.excerpt}</p>
-                  <ReadLink href={a.href} title={a.title} />
+                >
+                  <Reveal delay={(i % 3) * 0.08} className="flex h-full flex-col rounded-[1.5rem] bg-white p-6 sm:p-8">
+                    <p className="text-[0.95rem] text-vcmv-taupe">
+                      {a.category}, <time>{a.date}</time>
+                    </p>
+                    <h3 className="mt-4 text-[1.4rem] leading-tight">{a.title}</h3>
+                    <p className="mt-3 text-vcmv-taupe">{a.excerpt}</p>
+                    <ReadLink href={a.href} title={a.title} />
+                  </Reveal>
                 </motion.li>
               ))}
             </AnimatePresence>

@@ -1,6 +1,6 @@
 // VCMV site content — single source of truth for all copy
 import type { StaticImageData } from "next/image";
-import teamPhoto from "@/public/gallery/team-dinner.jpg";
+import teamPhoto from "@/public/gallery/IMG-20251108-WA0227~2.jpg";
 import deskPapers from "@/public/stock/desk-papers.jpg";
 import towers from "@/public/stock/towers.jpg";
 import warehouse from "@/public/stock/warehouse.jpg";
@@ -16,51 +16,50 @@ export const navItems = [
 
 export const heroContent = {
   cta: "Talk to a partner",
-  secondaryCta: "Explore services",
 };
 
-/** The four parts of the home page opening. Ids after the first match serviceGroups. */
+/** The four files of the home page opening, each with a photo that fills the screen. */
 export const heroSlides: {
   id: string;
   tab: string;
   note: string;
   heading: string;
-  /** One word of the heading to underline */
-  mark: string;
   body: string;
+  link: { label: string; href: string };
   image: StaticImageData;
   alt: string;
-  focus?: string;
+  /** Part of the photo to keep in view when it is cropped */
+  focus: string;
 }[] = [
   {
     id: "firm",
-    tab: "The Firm",
+    tab: "Firm",
     note: "Three partners, one team",
     heading: "Partner-led tax, audit and advisory in Chennai.",
-    mark: "Partner-led",
     body: "A firm of Chartered Accountants helping businesses with tax, GST, audits, deals and disputes.",
+    link: { label: "Meet the partners", href: "/team" },
     image: teamPhoto,
-    alt: "The three partners and the V C M V team standing together at a team dinner",
-    focus: "50% 100%",
+    alt: "The V C M V team in matching maroon shirts, standing on a lawn in front of palm trees",
+    focus: "48% 30%",
   },
   {
     id: "tax",
     tab: "Tax",
     note: "Direct, international and GST",
     heading: "Tax planned early and defended when it matters.",
-    mark: "defended",
     body: "Planning and filing through the year, and representation if a notice arrives.",
+    link: { label: "Tax services", href: "/services#group-tax" },
     image: deskPapers,
     alt: "Two people working through figures on paper beside open laptops",
-    focus: "60% 50%",
+    focus: "62% 50%",
   },
   {
     id: "audit",
     tab: "Audit",
     note: "Statutory, forensic and stock",
     heading: "Audits that check the stock as well as the books.",
-    mark: "stock",
     body: "Statutory, internal and forensic audits, with physical stock counts on site.",
+    link: { label: "Audit services", href: "/services#group-audit" },
     image: warehouse,
     alt: "Aisle between high shelves of stock in a warehouse",
     focus: "50% 60%",
@@ -70,8 +69,8 @@ export const heroSlides: {
     tab: "Deals",
     note: "India entry, IPO and M&A",
     heading: "One team for market entry, IPOs and acquisitions.",
-    mark: "team",
     body: "Setting up in India, preparing to list, valuing a business, or buying and selling one.",
+    link: { label: "Deal services", href: "/services#group-transactions" },
     image: towers,
     alt: "Office towers seen from street level",
     focus: "45% 50%",

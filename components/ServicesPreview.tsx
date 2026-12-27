@@ -9,8 +9,9 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import CTAButton from "@/components/ui/cta-button";
 import { serviceGroups } from "@/content/services-content";
 
+// Same colours as the files in the opening (components/Hero.tsx)
 const tones = [
-  { panel: "bg-vcmv-charcoal", title: "text-vcmv-ivory", text: "text-vcmv-cream", line: "border-white/15", hover: "hover:text-vcmv-gold" },
+  { panel: "bg-vcmv-taupe", title: "text-vcmv-ivory", text: "text-vcmv-ivory", line: "border-white/25", hover: "hover:text-vcmv-gold" },
   { panel: "bg-vcmv-gold", title: "text-vcmv-charcoal", text: "text-vcmv-charcoal", line: "border-vcmv-charcoal/20", hover: "hover:text-white" },
   { panel: "bg-vcmv-panel", title: "text-vcmv-charcoal", text: "text-vcmv-charcoal", line: "border-vcmv-charcoal/15", hover: "hover:text-vcmv-taupe" },
 ];
