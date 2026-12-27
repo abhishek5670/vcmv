@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Anek_Latin, Hanken_Grotesk } from "next/font/google";
+import Analytics from "@/components/Analytics";
 import JsonLd from "@/components/JsonLd";
 import ScrollProgress from "@/components/ScrollProgress";
 import TouchFocus from "@/components/motion/TouchFocus";
@@ -120,6 +121,7 @@ export default function RootLayout({
         {children}
         <MobileActionBar />
         {/* Colour themes (switched off): <ThemeSwitcher /> */}
+        <Analytics />
       </body>
     </html>
   );

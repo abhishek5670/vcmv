@@ -100,6 +100,11 @@ function Choice({
   );
 }
 
+const openMessage = (by: "WhatsApp" | "email", href: string) => {
+  if (by === "WhatsApp") window.open(href, "_blank", "noopener,noreferrer");
+  else window.location.href = href;
+};
+
 /** Three short steps in plain words. The answers are sent as one WhatsApp message or email. */
 export default function EnquiryForm({
   topic,
@@ -172,8 +177,7 @@ export default function EnquiryForm({
       by === "WhatsApp"
         ? `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(`Enquiry from the V C M V website\n\n${text}`)}`
         : `mailto:${partner.email}?subject=${encodeURIComponent(`Website enquiry: ${chosen?.label ?? "General"}`)}&body=${encodeURIComponent(text)}`;
-    if (by === "WhatsApp") window.open(href, "_blank", "noopener,noreferrer");
-    else window.location.href = href;
+    openMessage(by, href);
     moved.current = true;
     setSent({ by, href });
   };
@@ -205,9 +209,14 @@ export default function EnquiryForm({
             : "Your email app has opened with your answers already written. We receive them once you press send there."}
         </p>
         <div className="mt-6 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">
-          <a href={sent.href} target="_blank" rel="noopener noreferrer" className={cn(primaryClass, "flex-none whitespace-nowrap text-vcmv-ivory no-underline sm:flex-1")}>
+          {/* A button, not a link: Analytics records link addresses, and this one holds the visitor's details */}
+          <button
+            type="button"
+            onClick={() => openMessage(sent.by, sent.href)}
+            className={cn(primaryClass, "flex-none whitespace-nowrap sm:flex-1")}
+          >
             It did not open. Try again
-          </a>
+          </button>
           <button
             type="button"
             onClick={() => {

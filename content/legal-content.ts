@@ -8,11 +8,11 @@ export const privacyContent = {
   sections: [
     {
       title: "Information We Collect",
-      content: `When you use our contact form, we collect the details you enter: your name, company name, email address, phone number, the service you need and your message. If you call, email or message us directly, we receive the details you share. Our hosting provider may also record technical data, such as your IP address and browser type, in server logs for security.`,
+      content: `When you use our contact form, we collect the details you enter: your name, mobile number, the topic you need help with and how you would like us to reply. We also collect your email address if you ask for a reply by email, and anything you choose to add, such as who the enquiry is for, how soon you need help and your message. If you call, email or message us directly, we receive the details you share. We also collect information about how the website is used, as explained under Website Analytics below. Our hosting provider may also record technical data, such as your IP address and browser type, in server logs for security.`,
     },
     {
-      title: "Enquiries Through WhatsApp",
-      content: `When you submit the contact form, the website turns your details into a WhatsApp message and opens WhatsApp so you can send it to us. WhatsApp handles that message under its own terms and privacy policy. If you prefer not to use WhatsApp, please email or call us instead.`,
+      title: "Enquiries Through WhatsApp or Email",
+      content: `When you submit the contact form, the website turns your details into a message and opens WhatsApp, or your email app if you choose email, so you can send it to us. We receive nothing until you press send there. WhatsApp and your email provider handle that message under their own terms and privacy policies. If you prefer, you can call us instead.`,
     },
     {
       title: "How We Use Your Information",
@@ -23,16 +23,20 @@ export const privacyContent = {
       content: `This website does not keep a copy of the details you enter in the contact form. Once you send your enquiry, we hold it in WhatsApp, and in our email or office records if we follow it up there. We take reasonable steps to protect personal data from unauthorised access, disclosure, alteration or loss. However, no method of sending information over the internet is completely secure.`,
     },
     {
+      title: "Website Analytics",
+      content: `We use Google Analytics to understand how people use this website: for example, which pages they open, how they found us, their approximate location, and the type of device and browser they use. Google processes this data on our behalf. We have turned off its advertising features, and we do not send it the details you enter in the contact form. To opt out, you can install Google's Analytics opt-out browser add-on or block cookies in your browser.`,
+    },
+    {
       title: "Cookies",
-      content: `This website does not set its own cookies and does not use analytics tools. The Google Maps embed on our Contact page may set cookies under Google's own policies. You can block or delete cookies in your browser settings.`,
+      content: `Google Analytics sets cookies on this website, with names starting with "_ga", to tell one visitor from another. They last for up to two years. The Google Maps embed on our Contact page may set cookies under Google's own policies. You can block or delete cookies in your browser settings.`,
     },
     {
       title: "Third-Party Services",
-      content: `This website loads some images from Unsplash and shows an office map from Google Maps. These providers may receive technical data, such as your IP address, when that content loads. We also link to WhatsApp. We are not responsible for the privacy practices of these services, so please read their privacy policies.`,
+      content: `This website uses Google Analytics and shows an office map from Google Maps. Google may receive technical data, such as your IP address, when these load. We also link to WhatsApp. We are not responsible for the privacy practices of these services, so please read their privacy policies.`,
     },
     {
       title: "Retention",
-      content: `We retain your personal data only for as long as is necessary to fulfil the purposes set out in this policy, or as required by applicable law or professional obligations. Enquiry data is typically retained for a period of three years unless a professional engagement commences.`,
+      content: `We retain your personal data only for as long as is necessary to fulfil the purposes set out in this policy, or as required by applicable law or professional obligations. Enquiry data is typically retained for a period of three years unless a professional engagement commences. Google Analytics keeps detailed data about individual visits for up to 14 months; summary reports, which do not identify you, may be kept for longer.`,
     },
     {
       title: "Your Rights",
