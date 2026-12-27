@@ -1,17 +1,45 @@
 {
   "hosting": {
     "public": "out",
-    "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ],
     "cleanUrls": true,
     "trailingSlash": false,
     "redirects": [
-      { "source": "/opengraph-image", "destination": "/og/home.jpg", "type": 301 },
-      { "source": "/services/stock-audit", "destination": "/services/inventory-audit", "type": 301 },
-      { "source": "/services/foreign-company-incorporation", "destination": "/services/india-entry", "type": 301 },
-      { "source": "/services/capital-markets", "destination": "/services/ipo-advisory", "type": 301 }
+      {
+        "source": "/opengraph-image",
+        "destination": "/og/home.jpg",
+        "type": 301
+      },
+      {
+        "source": "/services/stock-audit",
+        "destination": "/services/inventory-audit",
+        "type": 301
+      },
+      {
+        "source": "/services/foreign-company-incorporation",
+        "destination": "/services/india-entry",
+        "type": 301
+      },
+      {
+        "source": "/services/capital-markets",
+        "destination": "/services/ipo-advisory",
+        "type": 301
+      }
     ],
     "headers": [
-      { "source": "/_next/static/**", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] }
+      {
+        "source": "/_next/static/**",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=31536000, immutable"
+          }
+        ]
+      }
     ]
   }
 }
