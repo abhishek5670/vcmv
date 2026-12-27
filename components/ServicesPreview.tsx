@@ -12,7 +12,7 @@ import { serviceGroups } from "@/content/services-content";
 const tones = [
   { panel: "bg-vcmv-charcoal", title: "text-vcmv-ivory", text: "text-vcmv-cream", line: "border-white/15", hover: "hover:text-vcmv-gold" },
   { panel: "bg-vcmv-gold", title: "text-vcmv-charcoal", text: "text-vcmv-charcoal", line: "border-vcmv-charcoal/20", hover: "hover:text-white" },
-  { panel: "bg-[#EADFC9]", title: "text-vcmv-charcoal", text: "text-vcmv-charcoal", line: "border-vcmv-charcoal/15", hover: "hover:text-vcmv-taupe" },
+  { panel: "bg-vcmv-panel", title: "text-vcmv-charcoal", text: "text-vcmv-charcoal", line: "border-vcmv-charcoal/15", hover: "hover:text-vcmv-taupe" },
 ];
 
 /** Three practice panels that stack over one another on scroll. Idea from React Bits "ScrollStack". */

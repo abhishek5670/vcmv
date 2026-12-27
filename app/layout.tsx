@@ -5,7 +5,9 @@ import ScrollProgress from "@/components/ScrollProgress";
 import TouchFocus from "@/components/motion/TouchFocus";
 import MobileActionBar from "@/components/MobileActionBar";
 import SmoothScroll from "@/components/SmoothScroll";
+import ThemeSwitcher from "@/components/ThemeSwitcher";
 import { SITE_URL, shareImage, siteJsonLd } from "@/lib/seo";
+import { themeScript } from "@/lib/themes";
 import "./globals.css";
 
 
@@ -102,6 +104,7 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         {/* GEO — AI answer engine discovery */}
         <link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs manifest" />
         <link rel="alternate" type="text/plain" href="/llms-full.txt" title="LLMs full content" />
@@ -114,17 +117,10 @@ export default function RootLayout({
         <SmoothScroll />
         <ScrollProgress />
         <TouchFocus />
-        {/* Theming option (commented out) */}
-        {/* <ThemeProvider
-          attribute="data-theme"
-          defaultTheme="default"
-          themes={["default", "green", "slate"]}
-          disableTransitionOnChange
-        > */}
-          {children}
-          <MobileActionBar />
-          {/* <ThemeSwitcher />
-        </ThemeProvider> */}
+        {children}
+        <MobileActionBar />
+        {/* Colour testing only: remove this line and the themeScript above once a theme is chosen */}
+        <ThemeSwitcher />
       </body>
     </html>
   );

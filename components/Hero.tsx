@@ -214,7 +214,7 @@ export default function Hero() {
               );
             })}
 
-            <div className="absolute inset-x-0 -bottom-px top-0 z-20 bg-[linear-gradient(to_bottom,var(--vcmv-charcoal)_2%,rgb(14_59_46/0.72)_17%,transparent_36%,transparent_60%,var(--vcmv-charcoal)_94%)] sm:hidden" />
+            <div className="absolute inset-x-0 -bottom-px top-0 z-20 bg-[linear-gradient(to_bottom,var(--vcmv-charcoal)_2%,color-mix(in_srgb,var(--vcmv-charcoal)_72%,transparent)_17%,transparent_36%,transparent_60%,var(--vcmv-charcoal)_94%)] sm:hidden" />
 
             {/* What sits on the photo: the partners, or that practice's services */}
             <div className="absolute inset-x-0 bottom-0 z-30 hidden items-end sm:grid">
