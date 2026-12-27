@@ -1,20 +1,21 @@
 import { aboutPageContent } from "@/content/about-content";
 import { faqs } from "@/content/faq-content";
-import { pages } from "@/content/pages";
+import { LAST_UPDATED, pages } from "@/content/pages";
 import { serviceGroups, servicesOverviewContent } from "@/content/services-content";
-import { teamPageContent } from "@/content/team-content";
+import { introduction, teamPageContent } from "@/content/team-content";
 import { SITE_NAME, SITE_URL } from "@/lib/seo";
 
 // Plain-text summaries of the site for AI assistants, built from the same content
 // as the pages, so they stay true when the site changes.
 
 const summary =
-  "V C M V & Associates LLP (VCMV) is a partner-led firm of Chartered Accountants in Chennai, India. It advises businesses on tax, GST, audit, forensic audit, valuation, transactions and entry into India.";
+  "V C M V & Associates LLP (VCMV) is a partner-led firm of Chartered Accountants in Chennai, India. It advises businesses on tax, GST, audit, forensic audit, valuation, transactions and entry into India. Its partners are CA Monish Gupta D, CA Vinay Kumar Jain and CA Rakesh Kumar.";
 
 const contact = `- Office: Willingdon Crescent, 4th Floor, No. 6/2, Dr. S.S. Badrinath Road, Thousand Lights West, Nungambakkam, Chennai, Tamil Nadu 600 006, India
 - Phone and WhatsApp: +91 99628 69428
 - Email: monish@vcmv.in
-- Hours: Monday to Friday, 9:30 am to 6:30 pm IST. Saturday by appointment.`;
+- Hours: Monday to Friday, 9:30 am to 6:30 pm IST. Saturday by appointment.
+- Page content last updated: ${LAST_UPDATED}`;
 
 const describe = new Map(servicesOverviewContent.services.map((s) => [s.href, s.description]));
 const url = (path: string) => `${SITE_URL}${path}`;
@@ -32,7 +33,7 @@ export function llmsIndex() {
     )
     .join("\n\n");
   const partners = teamPageContent.members
-    .map((m) => `- [${m.name}](${url(`/team/${m.id}`)}): ${m.designation}, ${m.focus}. ${m.icaiStatus}, ICAI.`)
+    .map((m) => `- [CA ${m.name}](${url(`/team/${m.id}`)}): ${introduction(m)} Focus: ${m.focus}.`)
     .join("\n");
 
   return `# ${SITE_NAME}
@@ -67,11 +68,11 @@ export function llmsFull() {
     .join("\n\n");
   const partners = teamPageContent.members
     .map(
-      (m) => `### ${m.name}, ${m.designation}
+      (m) => `### CA ${m.name}, ${m.designation}
 
 ${url(`/team/${m.id}`)}
 
-${m.summary}
+${introduction(m)} ${m.summary}
 
 - Focus: ${m.focus}
 - Membership: ${m.icaiStatus}, Institute of Chartered Accountants of India
@@ -81,6 +82,7 @@ ${m.summary}
 - Expertise: ${m.areasOfExpertise.join(", ")}${
         m.industryExperience.length ? `\n- Industries: ${m.industryExperience.join(", ")}` : ""
       }
+- Services: ${m.services.map((path) => pages[path].label).join(", ")}
 - Contact: ${m.phone}, ${m.email}`
     )
     .join("\n\n");

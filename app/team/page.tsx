@@ -8,9 +8,9 @@ import TeamPageClient from "./TeamPageClient";
 
 const seo = {
   path: "/team",
-  title: "Our Partners | Chartered Accountants in Chennai | V C M V",
+  title: "Our Partners: Chartered Accountants in Chennai | V C M V",
   description:
-    "Meet the partners of V C M V & Associates LLP, Chartered Accountants in Chennai leading tax, transfer pricing, GST, audit and forensic advisory work.",
+    "CA Monish Gupta D, CA Vinay Kumar Jain and CA Rakesh Kumar are the partners of V C M V & Associates LLP, Chartered Accountants in Chennai.",
   keywords: [
     "CA Firm Chennai Partners",
     "Chartered Accountants Chennai",

@@ -1,15 +1,33 @@
 // Every indexable page, once. Breadcrumbs, structured data, share images,
-// the sitemap and llms.txt all read from here, so they cannot disagree.
+// the sitemaps and llms.txt all read from here, so they cannot disagree.
+
+// The date the content last changed, not the build date: search engines stop
+// trusting "last modified" when it moves on every deploy. Update it with the copy.
+export const LAST_UPDATED = "2026-12-27";
+
+export interface ShareInfo {
+  title: string;
+  line: string;
+  /** Photo in /assets/og */
+  photo: string;
+}
 
 export interface PageInfo {
   /** Short name, used in breadcrumbs */
   label: string;
   parent?: string;
-  /** Share image: headline, supporting line, and photo in /assets/og */
-  share: { title: string; line: string; photo: string };
+  /** The page's own share image. Pages without one use `commonShare`. */
+  share?: ShareInfo;
   /** schema.org page type */
   type?: "AboutPage" | "ContactPage" | "CollectionPage" | "ProfilePage";
 }
+
+/** Link preview for every page that has no image of its own. */
+export const commonShare: ShareInfo = {
+  title: "Chartered Accountants in Chennai",
+  line: "Partner-led tax, audit and advisory",
+  photo: "team",
+};
 
 const service = (label: string, line: string, photo: string, title = label): PageInfo => ({
   label,
@@ -17,27 +35,15 @@ const service = (label: string, line: string, photo: string, title = label): Pag
   share: { title, line, photo },
 });
 
-const legal = (label: string): PageInfo => ({
-  label,
-  share: { title: label, line: "V C M V & Associates LLP", photo: "interior" },
-});
-
-const partner = (label: string, line: string, photo: string): PageInfo => ({
+const partner = (label: string, focus: string, photo: string): PageInfo => ({
   label,
   parent: "/team",
   type: "ProfilePage",
-  share: { title: label, line, photo },
+  share: { title: label, line: `Chartered Accountant, Chennai\n${focus}`, photo },
 });
 
 export const pages: Record<string, PageInfo> = {
-  "/": {
-    label: "Home",
-    share: {
-      title: "Chartered Accountants in Chennai",
-      line: "Partner-led tax, audit and advisory",
-      photo: "team",
-    },
-  },
+  "/": { label: "Home" },
   "/about": {
     label: "About",
     type: "AboutPage",
@@ -46,7 +52,6 @@ export const pages: Record<string, PageInfo> = {
   "/services": {
     label: "Services",
     type: "CollectionPage",
-    share: { title: "Thirteen services, three practices", line: "Tax, audit and assurance, deals and growth", photo: "desk" },
   },
   "/services/direct-tax": service("Direct Tax", "Planning, TDS, returns and transaction tax", "desk"),
   "/services/international-tax": service("International Tax", "For business into and out of India", "towers"),
@@ -64,29 +69,25 @@ export const pages: Record<string, PageInfo> = {
   "/team": {
     label: "Team",
     type: "CollectionPage",
-    share: { title: "The partners you will work with", line: "Tax, GST, audit and forensic advisory", photo: "team" },
   },
-  "/team/monish-gupta-d": partner("Monish Gupta D", "Partner, GST & Assurance", "monish"),
-  "/team/vinay-kumar-jain": partner("Vinay Kumar Jain", "Partner, Income Tax, Forensics & Investment Advisory", "vinay"),
-  "/team/rakesh-kumar": partner("Rakesh Kumar", "Partner, Audits & Risk Advisory", "rakesh"),
+  "/team/monish-gupta-d": partner("Monish Gupta D", "GST & Assurance", "monish"),
+  "/team/vinay-kumar-jain": partner("Vinay Kumar Jain", "Income Tax, Forensics & Investment Advisory", "vinay"),
+  "/team/rakesh-kumar": partner("Rakesh Kumar", "Audits & Risk Advisory", "rakesh"),
   "/insights": {
     label: "Insights",
     type: "CollectionPage",
-    share: { title: "Tax and regulatory insights", line: "Notes from the V C M V team", photo: "pen" },
   },
   "/gallery": {
     label: "Gallery",
     type: "CollectionPage",
-    share: { title: "Life at V C M V", line: "Our team and office in Nungambakkam", photo: "onam" },
   },
   "/contact": {
     label: "Contact",
     type: "ContactPage",
-    share: { title: "Talk to a partner", line: "+91 99628 69428, Nungambakkam, Chennai", photo: "office" },
   },
-  "/privacy-policy": legal("Privacy Policy"),
-  "/terms-of-use": legal("Terms of Use"),
-  "/disclaimer": legal("Disclaimer"),
+  "/privacy-policy": { label: "Privacy Policy" },
+  "/terms-of-use": { label: "Terms of Use" },
+  "/disclaimer": { label: "Disclaimer" },
 };
 
 /** Home first, the page itself last. */
@@ -99,6 +100,6 @@ export function breadcrumbs(path: string) {
   return [{ name: pages["/"].label, path: "/" }, ...trail];
 }
 
-/** "/services/direct-tax" → "/og/services-direct-tax.jpg" */
+/** "/services/direct-tax" → "services-direct-tax.jpg"; pages without their own image → "home.jpg" */
 export const shareImageName = (path: string) =>
-  `${path === "/" ? "home" : path.slice(1).replaceAll("/", "-")}.jpg`;
+  pages[path].share ? `${path.slice(1).replaceAll("/", "-")}.jpg` : "home.jpg";

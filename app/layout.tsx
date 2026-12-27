@@ -5,9 +5,9 @@ import ScrollProgress from "@/components/ScrollProgress";
 import TouchFocus from "@/components/motion/TouchFocus";
 import MobileActionBar from "@/components/MobileActionBar";
 import SmoothScroll from "@/components/SmoothScroll";
-import ThemeSwitcher from "@/components/ThemeSwitcher";
+// import ThemeSwitcher from "@/components/ThemeSwitcher";
 import { SITE_URL, shareImage, siteJsonLd } from "@/lib/seo";
-import { themeScript } from "@/lib/themes";
+// import { themeScript } from "@/lib/themes";
 import "./globals.css";
 
 
@@ -28,7 +28,7 @@ const hanken = Hanken_Grotesk({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#0E3B2E",
+  themeColor: "#1A1E25",
   colorScheme: "light",
 };
 
@@ -104,7 +104,7 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        {/* Colour themes (switched off): <script dangerouslySetInnerHTML={{ __html: themeScript }} /> */}
         {/* GEO — AI answer engine discovery */}
         <link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs manifest" />
         <link rel="alternate" type="text/plain" href="/llms-full.txt" title="LLMs full content" />
@@ -119,8 +119,7 @@ export default function RootLayout({
         <TouchFocus />
         {children}
         <MobileActionBar />
-        {/* Colour testing only: remove this line and the themeScript above once a theme is chosen */}
-        <ThemeSwitcher />
+        {/* Colour themes (switched off): <ThemeSwitcher /> */}
       </body>
     </html>
   );

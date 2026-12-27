@@ -10,7 +10,7 @@ const seo = {
   path: "/about",
   title: "About V C M V & Associates LLP | CA Firm in Chennai",
   description:
-    "V C M V & Associates LLP is a Chennai firm of Chartered Accountants advising on tax, assurance, litigation and business strategy.",
+    "V C M V & Associates LLP is a firm of Chartered Accountants in Nungambakkam, Chennai, founded in 2017. Three partners lead its tax, audit and advisory work.",
   keywords: [
     "About V C M V",
     "Chartered Accountants Chennai",

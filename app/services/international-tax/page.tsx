@@ -8,7 +8,7 @@ import IntlTaxClient from "./IntlTaxClient";
 
 const seo = {
   path: "/services/international-tax",
-  title: "International Tax Advisory in India | V C M V Chennai",
+  title: "International Tax & DTAA Advisory in Chennai | V C M V",
   description:
     "Cross-border tax structuring, DTAA treaty advice and international tax planning for companies investing in India or expanding abroad. V C M V, Chennai.",
   keywords: [

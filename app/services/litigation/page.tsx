@@ -8,9 +8,9 @@ import LitigationClient from "./LitigationClient";
 
 const seo = {
   path: "/services/litigation",
-  title: "Tax Litigation & Appeals in Chennai | V C M V",
+  title: "Income Tax & GST Notices and Appeals, Chennai | V C M V",
   description:
-    "Representation in income tax, GST, customs and excise disputes, from assessment through the appellate forums. V C M V & Associates LLP, Chennai.",
+    "Help with income tax, GST, customs and excise notices: replies, assessments and appeals up to the tribunal. V C M V & Associates LLP, Chennai.",
   keywords: [
     "Tax Litigation India",
     "Income Tax Appeals",

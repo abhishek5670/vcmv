@@ -1,10 +1,12 @@
 import { ViewTransition } from "react";
 import Link from "next/link";
-import { ArrowUpRight, Mail, Phone } from "lucide-react";
+import { Mail, Phone } from "lucide-react";
 import Breadcrumbs from "@/components/Breadcrumbs";
+import PartnerRow from "@/components/PartnerRow";
 import Photo from "@/components/ui/photo";
 import ProfileTabs from "@/components/profile/ProfileTabs";
-import { teamPageContent, type TeamMember } from "@/content/team-content";
+import { pages } from "@/content/pages";
+import { introduction, teamPageContent, type TeamMember } from "@/content/team-content";
 
 function Pills({ items }: { items: string[] }) {
   return (
@@ -49,6 +51,17 @@ export default function TeamMemberClient({ member }: { member: TeamMember }) {
               {member.industryExperience.join(", ")}
             </p>
           )}
+          <p className="text-vcmv-cream">
+            <span className="font-medium text-vcmv-ivory">Services: </span>
+            {member.services.map((path, i) => (
+              <span key={path}>
+                {i > 0 && ", "}
+                <Link href={path} className="text-vcmv-ivory underline decoration-vcmv-brass underline-offset-4">
+                  {pages[path].label}
+                </Link>
+              </span>
+            ))}
+          </p>
         </div>
       ),
     },
@@ -97,7 +110,7 @@ export default function TeamMemberClient({ member }: { member: TeamMember }) {
 
             <div className="max-md:col-span-2">
               <p className="mt-6 max-w-[46ch] text-xl leading-relaxed text-vcmv-ivory md:mt-4">
-                {member.summary}
+                {introduction(member)} {member.summary}
               </p>
               <div className="mt-5 flex flex-wrap gap-2 sm:gap-3">
                 {contacts.map(({ href, label, short, Icon }) => (
@@ -125,24 +138,7 @@ export default function TeamMemberClient({ member }: { member: TeamMember }) {
         <ul className="mx-auto grid max-w-7xl gap-2 px-3 py-4 sm:px-8 md:grid-cols-2 md:gap-4 md:py-8 lg:px-12">
           {others.map((m) => (
             <li key={m.id}>
-              <Link
-                href={`/team/${m.id}`}
-                className="group/next flex items-center gap-4 rounded-[1.25rem] bg-white p-3 no-underline transition-colors duration-300 hover:bg-vcmv-cream md:gap-5"
-              >
-                <ViewTransition name={`partner-${m.id}`} share="morph" default="none">
-                  <div className="relative h-20 w-16 shrink-0 overflow-hidden rounded-xl bg-vcmv-cream">
-                    <Photo src={m.portrait} alt="" sizes="64px" className="object-cover object-top" />
-                  </div>
-                </ViewTransition>
-                <span className="min-w-0 flex-1">
-                  <span className="block font-wide text-xl font-medium leading-tight">{m.name}</span>
-                  <span className="mt-1 block text-[0.95rem] leading-snug text-vcmv-taupe">{m.focus}</span>
-                </span>
-                <ArrowUpRight
-                  aria-hidden="true"
-                  className="mr-3 h-5 w-5 shrink-0 transition-[translate] duration-500 ease-(--ease-out-quint) group-hover/next:-translate-y-1 group-hover/next:translate-x-1"
-                />
-              </Link>
+              <PartnerRow member={m} />
             </li>
           ))}
         </ul>

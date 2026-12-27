@@ -1,27 +1,29 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/seo";
 
-// AI crawlers named so the permission is explicit. Search and answer crawlers can cite
-// the site; GPTBot, ClaudeBot, Google-Extended and similar also cover model training.
-const aiCrawlers = [
+// Everything is open to every crawler. The AI ones are named so the permission is explicit.
+const answerEngines = [
+  // These find and quote pages when someone asks ChatGPT, Claude or Perplexity a question
   "OAI-SearchBot",
   "ChatGPT-User",
-  "GPTBot",
-  "PerplexityBot",
-  "Perplexity-User",
-  "ClaudeBot",
   "Claude-SearchBot",
   "Claude-User",
+  "PerplexityBot",
+  "Perplexity-User",
+];
+const modelTraining = [
+  // These collect text for training AI models. Blocking them would not affect search results.
+  "GPTBot",
+  "ClaudeBot",
   "Google-Extended",
   "Applebot-Extended",
   "meta-externalagent",
   "cohere-ai",
-  "YouBot",
 ];
 
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: ["*", aiCrawlers].map((userAgent) => ({ userAgent, allow: "/", disallow: "/api/" })),
+    rules: ["*", answerEngines, modelTraining].map((userAgent) => ({ userAgent, allow: "/" })),
     sitemap: `${SITE_URL}/sitemap.xml`,
   };
 }

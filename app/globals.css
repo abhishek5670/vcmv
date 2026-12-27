@@ -2,39 +2,13 @@
 
 /* ─── VCMV Design Tokens ──────────────────────────────────────────── */
 :root {
-  --theme-darkest: #0E3B2E;
-  --theme-dark:    #1F6F54;
-  --theme-accent:  #5FB88A;
-  --theme-light:   #D7E7DD;
-  --theme-lightest:#F6FBF7;
+  /* Graphite + aqua */
+  --theme-darkest: #1A1E25;
+  --theme-dark:    #4B5968;
+  --theme-accent:  #88CBC8;
+  --theme-light:   #DFEAEA;
+  --theme-lightest:#F7F9F9;
 }
-
-/* Other color and theming options (commented out) */
-/*
-:root, [data-theme="default"] {
-  --theme-darkest: #2b2a28;
-  --theme-dark:    #6b6258;
-  --theme-accent:  #c9a86a;
-  --theme-light:   #efe2c8;
-  --theme-lightest:#fff9ef;
-}
-
-[data-theme="green"] {
-  --theme-darkest: #0E3B2E;
-  --theme-dark:    #1F6F54;
-  --theme-accent:  #5FB88A;
-  --theme-light:   #D7E7DD;
-  --theme-lightest:#F6FBF7;
-}
-
-[data-theme="slate"] {
-  --theme-darkest: #0F172A;
-  --theme-dark:    #4B5563;
-  --theme-accent:  #9CA3AF;
-  --theme-light:   #E5E7EB;
-  --theme-lightest:#FFFFFF;
-}
-*/
 
 :root {
   /* Map active theme to existing VCMV variables */
@@ -44,28 +18,12 @@
   --vcmv-cream:    var(--theme-light);
   --vcmv-ivory:    var(--theme-lightest);
 
-  /* Supporting colours: the gold of the "&" in the logo, a warm paper tone, a deeper green */
-  --vcmv-brass:    #D6B27A;
-  --vcmv-accent: #F3E9D6; /* pearl: contact buttons and marked words on dark green */
-  --vcmv-sand:     #F4EEE2;
-  --vcmv-ink:      #08261D;
-  --vcmv-panel:    #EADFC9; /* third practice panel on the home page */
-
-  /* shadcn / Tailwind semantic tokens mapped to dynamic theme */
-  --background:         var(--theme-lightest);
-  --foreground:         var(--theme-darkest);
-  --muted:              var(--theme-light);
-  --muted-foreground:   var(--theme-dark);
-  --primary:            var(--theme-accent);
-  --primary-foreground: var(--theme-darkest);
-  --secondary:          color-mix(in srgb, var(--theme-light) 60%, var(--theme-lightest));
-  --secondary-foreground: var(--theme-darkest);
-  --accent:             color-mix(in srgb, var(--theme-light) 80%, var(--theme-lightest));
-  --accent-foreground:  var(--theme-darkest);
-  --border:             color-mix(in srgb, var(--theme-accent) 25%, transparent);
-  --input:              color-mix(in srgb, var(--theme-accent) 20%, transparent);
-  --ring:               var(--theme-accent);
-  --radius:             0.375rem;
+  /* Supporting colours: a soft peach (the "&" in the logo), a warm paper tone, a deeper graphite */
+  --vcmv-brass:    #EFAF99;
+  --vcmv-accent:   #F8E1D8; /* light peach: contact buttons and marked words on dark backgrounds */
+  --vcmv-sand:     #F8EFEA;
+  --vcmv-ink:      #0E1116;
+  --vcmv-panel:    #F3D2C5; /* third practice panel on the home page */
 
   /* Font families */
   /* --font-*-next are injected by next/font in app/layout.tsx */
@@ -73,7 +31,21 @@
   --font-body: var(--font-body-next), "Hanken Grotesk", system-ui, sans-serif;
 }
 
-/* ─── Colour themes on trial (picked with components/ThemeSwitcher.tsx, listed in lib/themes.ts) ─── */
+/* ─── Other colour themes (switched off) ───────────────────────────
+   To try them again: uncomment this block and the theme lines in app/layout.tsx.
+
+:root[data-theme="green"] {
+  --theme-darkest: #0E3B2E;
+  --theme-dark: #1F6F54;
+  --theme-accent: #5FB88A;
+  --theme-light: #D7E7DD;
+  --theme-lightest: #F6FBF7;
+  --vcmv-brass: #D6B27A;
+  --vcmv-accent: #F3E9D6;
+  --vcmv-sand: #F4EEE2;
+  --vcmv-ink: #08261D;
+  --vcmv-panel: #EADFC9;
+}
 :root[data-theme="navy"] {
   --theme-darkest: #14213D;
   --theme-dark: #4A5878;
@@ -109,18 +81,6 @@
   --vcmv-sand: #EDF3F7;
   --vcmv-ink: #30091A;
   --vcmv-panel: #D3E3EE;
-}
-:root[data-theme="aqua"] {
-  --theme-darkest: #1A1E25;
-  --theme-dark: #4B5968;
-  --theme-accent: #88CBC8;
-  --theme-light: #DFEAEA;
-  --theme-lightest: #F7F9F9;
-  --vcmv-brass: #EFAF99;
-  --vcmv-accent: #F8E1D8;
-  --vcmv-sand: #F8EFEA;
-  --vcmv-ink: #0E1116;
-  --vcmv-panel: #F3D2C5;
 }
 :root[data-theme="indigo"] {
   --theme-darkest: #211D42;
@@ -158,6 +118,7 @@
   --vcmv-ink: #07232A;
   --vcmv-panel: #F0D5CC;
 }
+*/
 
 @theme inline {
   --color-vcmv-charcoal:       var(--vcmv-charcoal);
@@ -171,19 +132,6 @@
   --color-vcmv-ink:            var(--vcmv-ink);
   --color-vcmv-panel:          var(--vcmv-panel);
 
-  --color-background:          var(--background);
-  --color-foreground:          var(--foreground);
-  --color-muted:               var(--muted);
-  --color-muted-foreground:    var(--muted-foreground);
-  --color-primary:             var(--primary);
-  --color-primary-foreground:  var(--primary-foreground);
-  --color-secondary:           var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-accent:              var(--accent);
-  --color-accent-foreground:   var(--accent-foreground);
-  --color-border:              var(--border);
-  --color-input:               var(--input);
-  --color-ring:                var(--ring);
   --font-sans: var(--font-body);
   --font-display: var(--font-heading);
   --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
@@ -432,11 +380,6 @@ body {
   transition: height 0.45s var(--ease-out-quint), content-visibility 0.45s allow-discrete;
 }
 .faq[open]::details-content { height: auto; }
-
-@utility no-scrollbar {
-  scrollbar-width: none;
-  &::-webkit-scrollbar { display: none; }
-}
 
 /* ─── Page transitions ────────────────────────────────────────────── */
 @keyframes vt-fade {

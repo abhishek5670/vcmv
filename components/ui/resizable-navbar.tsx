@@ -48,7 +48,6 @@ interface MobileNavHeaderProps {
   className?: string;
 }
 
-import { GlassFilter } from "./liquid-glass";
 
 interface NavbarContextType {
   visible: boolean;
@@ -76,7 +75,6 @@ export const Navbar = ({ children, className }: NavbarProps) => {
 
   return (
     <NavbarContext.Provider value={{ visible }}>
-      <GlassFilter />
       <motion.div
         ref={ref}
         className={cn("fixed inset-x-0 top-0 z-40 w-full group", visible ? "is-scrolled" : "is-top", className)}

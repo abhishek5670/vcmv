@@ -1,6 +1,7 @@
 import PageHero from "@/components/PageHero";
 import ClosingCTA from "@/components/ClosingCTA";
 import Faq from "@/components/Faq";
+import ServicePartners from "@/components/ServicePartners";
 import { CardGrid } from "@/components/service-blocks";
 
 const entryModes = [
@@ -45,6 +46,8 @@ export default function IndiaEntryClient() {
       />
 
       <CardGrid heading="Six ways to enter India." items={entryModes} />
+
+      <ServicePartners path="/services/india-entry" />
 
       <Faq path="/services/india-entry" />
 

@@ -8,7 +8,7 @@ import IPOAdvisoryClient from "./IPOAdvisoryClient";
 
 const seo = {
   path: "/services/ipo-advisory",
-  title: "IPO Advisory for SME & Mainboard Listings | V C M V",
+  title: "IPO Advisory in Chennai: SME & Mainboard | V C M V",
   description:
     "IPO readiness, SME and Mainboard listing advice, SEBI ICDR restatement, DRHP support and capital structuring from V C M V & Associates LLP, Chennai.",
   keywords: [

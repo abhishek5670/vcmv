@@ -1,6 +1,7 @@
 import PageHero from "@/components/PageHero";
 import ClosingCTA from "@/components/ClosingCTA";
 import Faq from "@/components/Faq";
+import ServicePartners from "@/components/ServicePartners";
 import Steps from "@/components/motion/Steps";
 
 const steps = [
@@ -40,6 +41,8 @@ export default function MAClient() {
       />
 
       <Steps heading="A structured approach to every transaction." steps={steps} />
+
+      <ServicePartners path="/services/mergers-acquisitions" />
 
       <Faq path="/services/mergers-acquisitions" />
 

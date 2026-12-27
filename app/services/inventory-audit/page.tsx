@@ -8,7 +8,7 @@ import InventoryAuditClient from "./InventoryAuditClient";
 
 const seo = {
   path: "/services/inventory-audit",
-  title: "Stock Audit & Inventory Verification in Chennai | V C M V",
+  title: "Stock Audit for Banks & Businesses in Chennai | V C M V",
   description:
     "Independent stock audits for banks and consortiums: physical verification, warehouse checks, reconciliation and shrinkage analysis. V C M V, Chennai.",
   keywords: [

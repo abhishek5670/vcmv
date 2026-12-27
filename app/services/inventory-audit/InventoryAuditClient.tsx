@@ -2,6 +2,7 @@ import HeadingWords from "@/components/motion/HeadingWords";
 import PageHero from "@/components/PageHero";
 import ClosingCTA from "@/components/ClosingCTA";
 import Faq from "@/components/Faq";
+import ServicePartners from "@/components/ServicePartners";
 import { CardGrid, Chips, ListPanel, Section } from "@/components/service-blocks";
 
 const scopeItems = [
@@ -80,6 +81,8 @@ export default function InventoryAuditClient() {
           <ListPanel heading="What you receive" items={deliverables} dark />
         </div>
       </Section>
+
+      <ServicePartners path="/services/inventory-audit" />
 
       <Faq path="/services/inventory-audit" />
 

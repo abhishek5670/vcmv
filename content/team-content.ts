@@ -8,7 +8,7 @@ export interface TeamMember {
   name: string;
   designation: string;
   focus: string;
-  /** Original photo, used for search and share data */
+  /** Portrait at a fixed address, used for search data and the sitemap */
   image: string;
   /** Web-sized portrait shown on the site */
   portrait: StaticImageData;
@@ -21,6 +21,11 @@ export interface TeamMember {
   areasOfExpertise: string[];
   industryExperience: string[];
   summary: string;
+  /** Service pages this partner is shown on. Follows the focus and expertise listed above. */
+  services: string[];
+  /** The partner's own profiles elsewhere, e.g. their LinkedIn page. Helps search engines
+   *  tell them apart from other people with the same name. */
+  profiles?: string[];
   shapeClass?: string;
 }
 
@@ -45,7 +50,7 @@ export const teamPageContent: TeamPageContent = {
       name: "Monish Gupta D",
       designation: "Partner",
       focus: "GST & Assurance",
-      image: "/team/monish.jpeg",
+      image: "/team/portraits/monish.jpg",
       portrait: monish,
       phone: "+91 99628 69428",
       email: "monish@vcmv.in",
@@ -69,13 +74,14 @@ export const teamPageContent: TeamPageContent = {
       industryExperience: [],
       summary:
         "Monish advises businesses, entrepreneurs and government-linked entities on GST, indirect tax and assurance.",
+      services: ["/services/gst-indirect-tax", "/services/litigation", "/services/assurance"],
     },
     {
       id: "vinay-kumar-jain",
       name: "Vinay Kumar Jain",
       designation: "Partner",
       focus: "Income Tax, Forensics & Investment Advisory",
-      image: "/team/vinay.jpeg",
+      image: "/team/portraits/vinay.jpg",
       portrait: vinay,
       phone: "+91 98842 72661",
       email: "vinay@vcmv.in",
@@ -102,13 +108,14 @@ export const teamPageContent: TeamPageContent = {
       industryExperience: [],
       summary:
         "Vinay advises companies, entrepreneurs and government-related projects on income tax, forensics, audit and investment matters.",
+      services: ["/services/direct-tax", "/services/litigation", "/services/forensic-audit"],
     },
     {
       id: "rakesh-kumar",
       name: "Rakesh Kumar",
       designation: "Partner",
       focus: "Audits & Risk Advisory",
-      image: "/team/rakesh.jpeg",
+      image: "/team/portraits/rakesh.jpg",
       portrait: rakesh,
       phone: "+91 98414 55618",
       email: "rakesh@vcmv.in",
@@ -139,6 +146,14 @@ export const teamPageContent: TeamPageContent = {
       ],
       summary:
         "Rakesh specialises in audits and risk advisory, and has worked in forensics and internal audit at Royal Enfield and earlier at R.G.N Price & Co.",
+      services: ["/services/assurance", "/services/forensic-audit", "/services/inventory-audit", "/services/valuation"],
     },
   ],
 };
+
+/** "FCA" or "ACA", from the membership line */
+export const credential = (m: TeamMember) => m.icaiStatus.match(/\((\w+)\)/)?.[1] ?? "CA";
+
+/** One plain sentence saying who the partner is. Used on the profile and in search data. */
+export const introduction = (m: TeamMember) =>
+  `${m.name} is a Chartered Accountant (${credential(m)}) in Chennai and a partner at V C M V & Associates LLP.`;

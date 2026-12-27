@@ -8,9 +8,9 @@ import AssuranceClient from "./AssuranceClient";
 
 const seo = {
   path: "/services/assurance",
-  title: "Statutory Audit & Assurance Services in Chennai | V C M V",
+  title: "Statutory, Tax & Internal Audit in Chennai | V C M V",
   description:
-    "Statutory, tax, internal and inventory audits plus IFRS reporting from Chartered Accountants in Chennai. Assurance your lenders and board can rely on.",
+    "Statutory, tax, internal and inventory audits, IFRS and Ind AS reporting, from Chartered Accountants in Chennai. V C M V & Associates LLP.",
   keywords: [
     "Audit Services Chennai",
     "Statutory Audit",

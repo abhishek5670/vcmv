@@ -11,6 +11,7 @@ import officeLights from "@/public/gallery/office-lights.jpg";
 import officePuja from "@/public/gallery/WhatsApp Image 2026-12-24 at 10.37.17 (1).jpeg";
 import onam from "@/public/gallery/WhatsApp Image 2026-12-24 at 11.02.18.jpeg";
 import sportsDay from "@/public/gallery/sports-day.jpg";
+import partners from "@/public/gallery/file_00000000e9a89211b56ced8f7b2e9c7a.png";
 import teamDinner from "@/public/gallery/team-dinner.jpg";
 import teamFestival from "@/public/gallery/WhatsApp Image 2026-12-24 at 11.15.28.jpeg";
 
@@ -91,14 +92,6 @@ export const galleryPhotos: GalleryPhoto[] = [
     focus: "50% 70%",
   },
   {
-    id: "office-lights",
-    src: officeLights,
-    alt: "The V C M V office at night with oil lamps, garlands and coloured lights along the desks",
-    caption: "Our office, lit for the festival",
-    layout: "col-span-2 aspect-[4/3] md:col-span-5 md:aspect-auto",
-    focus: "50% 40%",
-  },
-  {
     id: "garden-outing",
     src: gardenOuting,
     alt: "Thirteen team members in maroon V C M V shirts standing arm in arm on a garden lawn",
@@ -107,19 +100,11 @@ export const galleryPhotos: GalleryPhoto[] = [
     focus: "50% 58%",
   },
   {
-    id: "sports-day",
-    src: sportsDay,
-    alt: "Ten team members posing with stumps and a cricket bat on a lawn",
-    caption: "Cricket on a team day",
-    layout: "aspect-square md:col-span-4 md:aspect-auto",
-    focus: "45% 50%",
-  },
-  {
-    id: "celebration",
-    src: celebration,
-    alt: "Five colleagues in a row, smiling as they lean in with their hands together",
-    caption: "Celebrating together",
-    layout: "aspect-square md:col-span-4 md:aspect-auto",
+    id: "office-lights",
+    src: officeLights,
+    alt: "The V C M V office at night with oil lamps, garlands and coloured lights along the desks",
+    caption: "Our office, lit for the festival",
+    layout: "col-span-2 aspect-[4/3] md:col-span-5 md:aspect-auto",
     focus: "50% 40%",
   },
   {
@@ -127,7 +112,31 @@ export const galleryPhotos: GalleryPhoto[] = [
     src: officeEvening,
     alt: "Rows of workstations in the V C M V office with small lamps along the partitions",
     caption: "Lamps along every desk",
-    layout: "col-span-2 aspect-[16/10] md:col-span-4 md:aspect-auto",
+    layout: "col-span-2 aspect-[16/10] md:col-span-5 md:aspect-auto",
     focus: "50% 55%",
+  },
+  {
+    id: "partners",
+    src: partners,
+    alt: "The three partners sitting together at a restaurant, smiling, arms around each other's shoulders",
+    caption: "The three partners",
+    layout: "col-span-2 aspect-[16/10] md:col-span-7 md:aspect-auto",
+    focus: "50% 62%",
+  },
+  {
+    id: "sports-day",
+    src: sportsDay,
+    alt: "Ten team members posing with stumps and a cricket bat on a lawn",
+    caption: "Cricket on a team day",
+    layout: "aspect-square md:col-span-6 md:aspect-auto",
+    focus: "45% 50%",
+  },
+  {
+    id: "celebration",
+    src: celebration,
+    alt: "Five colleagues in a row, smiling as they lean in with their hands together",
+    caption: "Celebrating together",
+    layout: "aspect-square md:col-span-6 md:aspect-auto",
+    focus: "50% 40%",
   },
 ];

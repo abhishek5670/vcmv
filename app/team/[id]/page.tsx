@@ -4,7 +4,7 @@ import VCMVNavbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import PageMain from "@/components/PageMain";
 import TeamMemberClient from "./TeamMemberClient";
-import { teamPageContent, type TeamMember } from "@/content/team-content";
+import { introduction, teamPageContent, type TeamMember } from "@/content/team-content";
 import JsonLd from "@/components/JsonLd";
 import { buildMetadata, pageJsonLd } from "@/lib/seo";
 
@@ -16,27 +16,14 @@ export async function generateStaticParams() {
   return teamPageContent.members.map((m) => ({ id: m.id }));
 }
 
-/** Whole sentences up to ~158 chars, so search snippets aren't cut mid-word. */
-function snippet(text: string, max = 158) {
-  if (text.length <= max) return text;
-  let out = "";
-  for (const s of text.match(/[^.!?]+[.!?]+(\s|$)/g) ?? []) {
-    if ((out + s).trim().length > max) break;
-    out += s;
-  }
-  out = out.trim();
-  return out || `${text.slice(0, max - 1).replace(/\s+\S*$/, "")}…`;
-}
-
 function memberSeo(member: TeamMember) {
-  const summary = snippet(member.summary);
-  const tail = ` ${member.designation} at V C M V & Associates LLP, Chennai.`;
   return {
     path: `/team/${member.id}`,
-    title: `${member.name} | ${member.focus} | V C M V`,
-    description: summary.length + tail.length <= 160 ? summary + tail : summary,
+    title: `CA ${member.name}, Chartered Accountant, Chennai | V C M V`,
+    description: `CA ${introduction(member)} ${member.focus}.`,
     keywords: [
       member.name,
+      `CA ${member.name}`,
       member.focus,
       "Chartered Accountant Chennai",
       "V C M V Associates LLP",

@@ -8,8 +8,8 @@ export default function manifest(): MetadataRoute.Manifest {
       "Chartered Accountants, Tax, Assurance & Business Advisory in Chennai, India.",
     start_url: "/",
     display: "standalone",
-    background_color: "#F6FBF7",
-    theme_color: "#0E3B2E",
+    background_color: "#F7F9F9",
+    theme_color: "#1A1E25",
     icons: [
       { src: "/icon-192.png", sizes: "192x192", type: "image/png" },
       { src: "/icon-512.png", sizes: "512x512", type: "image/png" },

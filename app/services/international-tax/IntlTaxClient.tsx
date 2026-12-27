@@ -1,6 +1,7 @@
 import PageHero from "@/components/PageHero";
 import ClosingCTA from "@/components/ClosingCTA";
 import Faq from "@/components/Faq";
+import ServicePartners from "@/components/ServicePartners";
 import { ListPanel, Section } from "@/components/service-blocks";
 
 const inbound = [
@@ -45,6 +46,8 @@ export default function IntlTaxClient() {
           />
         </div>
       </Section>
+
+      <ServicePartners path="/services/international-tax" />
 
       <Faq path="/services/international-tax" />
 

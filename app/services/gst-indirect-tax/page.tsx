@@ -8,9 +8,9 @@ import GSTClient from "./GSTClient";
 
 const seo = {
   path: "/services/gst-indirect-tax",
-  title: "GST Consultants & Indirect Tax Advisory in Chennai | V C M V",
+  title: "GST Consultants in Chennai: Refunds & Disputes | V C M V",
   description:
-    "GST advisory, monthly compliance, refunds, SVB registration and indirect tax litigation for businesses across India. V C M V & Associates LLP, Chennai.",
+    "GST registration, returns, refunds, notices and appeals, plus customs and SVB advice, for businesses across India. V C M V & Associates LLP, Chennai.",
   keywords: [
     "GST Advisory Chennai",
     "GST Compliance",

@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { faqs } from "@/content/faq-content";
-import { breadcrumbs, pages, shareImageName } from "@/content/pages";
+import { LAST_UPDATED, breadcrumbs, commonShare, pages, shareImageName } from "@/content/pages";
 import { serviceGroups } from "@/content/services-content";
-import { teamPageContent, type TeamMember } from "@/content/team-content";
+import { credential, introduction, teamPageContent, type TeamMember } from "@/content/team-content";
 
 export const SITE_URL = "https://vcmv.in";
 export const SITE_NAME = "V C M V & Associates LLP";
@@ -20,15 +20,15 @@ type PageSeo = {
   keywords?: string[];
 };
 
-/** The page's own 1200×630 preview, drawn by app/og/[name]/route.tsx. */
+/** The page's 1200×630 preview, its own or the common one, drawn by app/og/[name]/route.tsx. */
 export function shareImage(path: string) {
-  const { share } = pages[path];
+  const share = pages[path].share ?? commonShare;
   return {
     url: `/og/${shareImageName(path)}`,
     width: 1200,
     height: 630,
     type: "image/jpeg",
-    alt: `${share.title}. ${share.line}. ${SITE_NAME}`,
+    alt: `${share.title}. ${share.line.replace("\n", ". ")}. ${SITE_NAME}`,
   };
 }
 
@@ -66,13 +66,28 @@ export function buildMetadata({ title, description, path, keywords }: PageSeo): 
 
 const personId = (id: string) => `${SITE_URL}/team/${id}#person`;
 
+/** Partners are searched for as "CA <name>", so both forms are stated. */
+const personNames = (member: TeamMember) => ({
+  alternateName: `CA ${member.name}`,
+  honorificPrefix: "CA",
+  honorificSuffix: credential(member),
+});
+
 function personNode(member: TeamMember) {
   return {
     "@type": "Person",
     "@id": personId(member.id),
     name: member.name,
+    ...personNames(member),
     jobTitle: `${member.designation}, ${member.focus}`,
-    description: member.summary,
+    description: `${introduction(member)} ${member.summary}`,
+    hasOccupation: {
+      "@type": "Occupation",
+      name: "Chartered Accountant",
+      occupationLocation: { "@type": "City", name: "Chennai" },
+    },
+    alumniOf: { "@type": "CollegeOrUniversity", name: "University of Madras" },
+    ...(member.profiles && { sameAs: member.profiles }),
     image: `${SITE_URL}${member.image}`,
     url: `${SITE_URL}/team/${member.id}`,
     email: `mailto:${member.email}`,
@@ -103,7 +118,7 @@ export function siteJsonLd() {
       alternateName: ["VCMV & Associates LLP", "VCMV", "V C M V"],
       url: SITE_URL,
       logo: { "@type": "ImageObject", url: `${SITE_URL}/icon-512.png`, width: 512, height: 512 },
-      image: [`${SITE_URL}/og/home.jpg`, `${SITE_URL}/VCMV-white.png`],
+      image: [`${SITE_URL}/og/home.jpg`],
       description:
         "Partner-led firm of Chartered Accountants in Chennai, India, advising businesses on tax, GST, audit, forensic audit, valuation, transactions and entry into India.",
       address: {
@@ -142,6 +157,7 @@ export function siteJsonLd() {
         "@type": "Person",
         "@id": personId(m.id),
         name: m.name,
+        ...personNames(m),
         jobTitle: `${m.designation}, ${m.focus}`,
         url: `${SITE_URL}/team/${m.id}`,
       })),
@@ -194,6 +210,7 @@ export function pageJsonLd({ path, title, description }: PageSeo) {
     [member || group ? "mainEntity" : "about"]: { "@id": about },
     primaryImageOfPage: { "@type": "ImageObject", url: `${SITE_URL}${image.url}`, width: 1200, height: 630 },
     ...(trail.length > 1 && { breadcrumb: { "@id": `${url}#breadcrumb` } }),
+    dateModified: LAST_UPDATED,
     inLanguage: "en-IN",
   });
 
