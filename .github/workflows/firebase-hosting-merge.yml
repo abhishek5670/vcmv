@@ -1,0 +1,35 @@
+# Every push to main builds the site and publishes it to Firebase Hosting (vcmv.in).
+# The key is stored in the GitHub repository secrets, added by "firebase init hosting:github".
+name: Publish to vcmv.in
+
+on:
+  push:
+    branches: [main]
+  # Also allows a manual run from the Actions tab on GitHub
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One publish at a time, so an older push can never replace a newer one
+concurrency:
+  group: firebase-live
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build:firebase
+      - uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_VCMV_6FF38 }}
+          channelId: live
+          projectId: vcmv-6ff38
