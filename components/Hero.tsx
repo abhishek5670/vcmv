@@ -93,24 +93,27 @@ export default function Hero() {
             style={{ "--i": i } as React.CSSProperties}
           >
             <div className="hero-sheet absolute inset-0 overflow-hidden">
-              {/* On phones the team stands larger and lower, clear of the headline */}
-              <div className={cn("hero-photo absolute inset-x-0 top-0 h-full", i === 0 && "max-md:h-[118%]")}>
+              {/* On phones the photo is enlarged around the partners, clear of the headline */}
+              <div className={cn("hero-photo absolute inset-0", i === 0 && "max-md:-top-[20%] max-md:-bottom-[10%]")}>
                 {(i === 0 || loadRest) && (
                   <Photo
                     src={slide.image}
                     alt={slide.alt}
                     preload={i === 0}
                     sheen={false}
-                    sizes={`(max-aspect-ratio: 1/1) ${Math.round(ratio * 80)}vh, 100vw`}
-                    className="object-cover"
+                    sizes={`(max-aspect-ratio: 1/1) ${Math.round(ratio * 90)}vh, 100vw`}
+                    className={cn("object-cover", i === 0 && "brightness-125")}
                     style={{ objectPosition: slide.focus }}
                   />
                 )}
               </div>
-              {/* The stock photos are brighter behind the headline than the team photo */}
-              {i > 0 && (
-                <div className="absolute inset-0 bg-linear-to-b from-vcmv-ink/50 from-35% to-transparent to-60% md:bg-vcmv-ink/40 md:bg-none" />
-              )}
+              {/* Darker behind the headline only on phones; from tablet up, the stock photos as a whole */}
+              <div
+                className={cn(
+                  "absolute inset-0 bg-linear-to-b from-vcmv-ink/50 to-transparent md:bg-none",
+                  i > 0 ? "from-35% to-60% md:bg-vcmv-ink/40" : "from-38% to-52%"
+                )}
+              />
               <div className="hero-shade absolute inset-0" />
             </div>
           </div>

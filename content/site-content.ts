@@ -1,6 +1,6 @@
 // VCMV site content — single source of truth for all copy
 import type { StaticImageData } from "next/image";
-import teamPhoto from "@/public/gallery/IMG-20251108-WA0227~2.jpg";
+import teamPhoto from "@/public/gallery/team-dinner.jpg";
 import deskPapers from "@/public/stock/desk-papers.jpg";
 import towers from "@/public/stock/towers.jpg";
 import warehouse from "@/public/stock/warehouse.jpg";
@@ -39,8 +39,8 @@ export const heroSlides: {
     body: "A firm of Chartered Accountants helping businesses with tax, GST, audits, deals and disputes.",
     link: { label: "Meet the partners", href: "/team" },
     image: teamPhoto,
-    alt: "The V C M V team in matching maroon shirts, standing on a lawn in front of palm trees",
-    focus: "48% 30%",
+    alt: "The three partners and the V C M V team standing together at a team dinner",
+    focus: "54% 55%",
   },
   {
     id: "tax",
