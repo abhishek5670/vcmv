@@ -5,7 +5,7 @@ import FooterGroup from "@/components/footer/FooterGroup";
 import OfficeStatus from "@/components/footer/OfficeStatus";
 import { serviceGroups } from "@/content/services-content";
 import { teamPageContent } from "@/content/team-content";
-import logo from "@/public/VCMV-logo.png";
+import BrandLogo from "@/components/BrandLogo";
 
 const firm = [
   { label: "About", href: "/about" },
@@ -104,7 +104,7 @@ export default function Footer() {
 
         <div className="mt-10 hidden gap-6 md:flex md:flex-row md:items-end md:justify-between">
           <Link href="/" aria-label="V C M V & Associates LLP, home">
-            <Image src={logo} alt="" sizes="260px" className="h-12 w-auto" />
+            <BrandLogo className="-ml-1.5 h-16" />
           </Link>
           <p className="text-lg text-vcmv-cream">Chartered Accountants, Chennai</p>
         </div>

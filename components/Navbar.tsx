@@ -23,53 +23,16 @@ import {
   isActivePath,
   useNavbar,
 } from "@/components/ui/resizable-navbar";
-import Image from "next/image";
-import logoLight from "@/public/VCMV-logo.png";
-import logoDark from "@/public/VCMV-white.png";
+import BrandLogo from "@/components/BrandLogo";
 import RingingPhone from "@/components/motion/RingingPhone";
 import { PHONE_DISPLAY, PHONE_HREF, WHATSAPP_HREF } from "@/lib/contact";
 import { navItems } from "@/content/site-content";
 
 const EMAIL = "monish@vcmv.in";
 
-function NavbarBrandLogo({
-  visible: propVisible,
-  className = "h-8 md:h-10",
-}: {
-  visible?: boolean;
-  className?: string;
-}) {
-  const { visible: contextVisible } = useNavbar();
-  const isScrolled = propVisible ?? contextVisible;
-
-  return (
-    <div className="relative flex items-center">
-      {/* VCMV-logo.png = white text (dark backgrounds); VCMV-white.png = dark text */}
-      <Image
-        src={logoLight}
-        sizes="260px"
-        loading="eager"
-        alt="V C M V & Associates LLP"
-        className={cn(
-          "w-auto object-contain transition-opacity duration-300",
-          className,
-          isScrolled ? "opacity-0 absolute inset-0 pointer-events-none" : "opacity-100 relative"
-        )}
-      />
-      <Image
-        src={logoDark}
-        sizes="260px"
-        loading="eager"
-        alt=""
-        aria-hidden="true"
-        className={cn(
-          "w-auto object-contain transition-opacity duration-300",
-          className,
-          isScrolled ? "opacity-100 relative" : "opacity-0 absolute inset-0 pointer-events-none"
-        )}
-      />
-    </div>
-  );
+/** Desktop bar: ivory letters over the hero, green ones once the bar turns pale on scroll. */
+function NavbarBrandLogo({ className }: { className?: string }) {
+  return <BrandLogo onLight={useNavbar().visible} className={className} />;
 }
 
 /**
@@ -161,7 +124,7 @@ function MobileMenu({
           {/* Top bar — mirrors the closed navbar so the logo doesn't jump */}
           <div className="flex items-center justify-between px-5 py-2.5 sm:px-8">
             <Link href="/" onClick={onClose} aria-label="V C M V & Associates LLP — home">
-              <Image src={logoLight} sizes="260px" alt="" className="h-10 w-auto min-[375px]:h-11" />
+              <BrandLogo className="-ml-1 h-10 min-[375px]:h-11 min-[390px]:h-12" />
             </Link>
             <button
               ref={closeRef}
@@ -294,10 +257,10 @@ export default function VCMVNavbar() {
             className="relative z-20 flex items-center px-2 py-1 no-underline"
             style={{ textDecoration: "none" }}
           >
-            <NavbarBrandLogo className="h-12 w-60 object-contain" />
+            <NavbarBrandLogo className="h-12" />
           </Link>
 
-          <NavItems items={navItems} className="pl-14" />
+          <NavItems items={navItems} className="pl-28" />
 
           <div className="flex items-center gap-3 relative z-30">
             <NavbarButton variant="contact" href="/contact">
@@ -310,7 +273,7 @@ export default function VCMVNavbar() {
         <MobileNav>
           <MobileNavHeader>
             <Link href="/" className="relative z-20 flex items-center">
-              <NavbarBrandLogo visible={false} className="h-10 w-auto min-[375px]:h-11" />
+              <BrandLogo className="-ml-1 h-10 min-[375px]:h-11 min-[390px]:h-12" />
             </Link>
             <div className="relative z-30 flex items-center gap-1.5">
               <a href={PHONE_HREF} aria-label="Call V C M V" className={cn(

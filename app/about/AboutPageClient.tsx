@@ -5,7 +5,7 @@ import CountUp from "@/components/motion/CountUp";
 import Reveal from "@/components/motion/Reveal";
 import Steps from "@/components/motion/Steps";
 import SpotlightCard from "@/components/motion/SpotlightCard";
-import teamFestival from "@/public/life/team-festival.jpg";
+import festiveOffice from "@/public/life/festive-office.jpg";
 import { aboutPageContent } from "@/content/about-content";
 
 export default function AboutPageClient() {
@@ -18,9 +18,9 @@ export default function AboutPageClient() {
         mark="value."
         description={hero.description}
         image={{
-          src: teamFestival,
-          alt: "The V C M V team gathered at the office in festive clothes",
-          focus: "50% 72%",
+          src: festiveOffice,
+          alt: "The three partners and team members in festive clothes in front of a wall decorated with marigold garlands",
+          focus: "50% 68%",
         }}
       />
 

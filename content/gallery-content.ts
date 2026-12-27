@@ -98,10 +98,10 @@ export const galleryPhotos: GalleryPhoto[] = [
   {
     id: "garden-outing",
     src: gardenOuting,
-    alt: "Fifteen team members standing arm in arm on a garden lawn, most in maroon team shirts",
+    alt: "Thirteen team members in maroon V C M V shirts standing arm in arm on a garden lawn",
     caption: "Team outing",
     layout: "col-span-2 aspect-[16/10] md:col-span-7 md:aspect-auto",
-    focus: "50% 45%",
+    focus: "50% 58%",
   },
   {
     id: "sports-day",

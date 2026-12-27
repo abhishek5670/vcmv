@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import sharp from "sharp";
 import { pages, shareImageName } from "@/content/pages";
+import { LOGO } from "@/lib/logo";
 
 // One link preview per page (WhatsApp, LinkedIn, X, Slack, iMessage), drawn at build time.
 // JPEG rather than ImageResponse's PNG: photos come out several times smaller, and
@@ -23,10 +24,9 @@ export async function GET(_: Request, { params }: { params: Promise<{ name: stri
   const page = byName.get((await params).name);
   if (!page) return new Response("Not found", { status: 404 });
 
-  const [heading, body, logo, photo] = await Promise.all([
+  const [heading, body, photo] = await Promise.all([
     asset("assets/fonts/AnekLatin-Wide.ttf"),
     asset("assets/fonts/HankenGrotesk-Medium.ttf"),
-    asset("public/VCMV-logo.png"),
     asset(`assets/og/${page.share.photo}.jpg`),
   ]);
   const { title, line } = page.share;
@@ -43,7 +43,11 @@ export async function GET(_: Request, { params }: { params: Promise<{ name: stri
             padding: "32px 40px 28px 36px",
           }}
         >
-          <img src={dataUrl("png", logo)} width={370} height={70} alt="" />
+          <svg width={(LOGO.width / LOGO.height) * 88} height={88} viewBox={`0 0 ${LOGO.width} ${LOGO.height}`}>
+            <path d={LOGO.icon} fill="#F6FBF7" />
+            <path d={LOGO.ink} fill="#F6FBF7" />
+            <path d={LOGO.gold} fill="#D6B27A" />
+          </svg>
           <div style={{ display: "flex", flexDirection: "column" }}>
             <div
               style={{
