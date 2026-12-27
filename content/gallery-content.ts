@@ -9,6 +9,7 @@ import gardenOuting from "@/public/gallery/IMG-20251108-WA0227~2.jpg";
 import officeEvening from "@/public/gallery/office-evening.jpg";
 import officeLights from "@/public/gallery/office-lights.jpg";
 import officePuja from "@/public/gallery/WhatsApp Image 2026-12-24 at 10.37.17 (1).jpeg";
+import iceCreamBreak from "@/public/gallery/WhatsApp Image 2026-12-27 at 18.59.29.jpeg";
 import onam from "@/public/gallery/WhatsApp Image 2026-12-24 at 11.02.18.jpeg";
 import sportsDay from "@/public/gallery/sports-day.jpg";
 import partners from "@/public/gallery/file_00000000e9a89211b56ced8f7b2e9c7a.png";
@@ -128,7 +129,7 @@ export const galleryPhotos: GalleryPhoto[] = [
     src: sportsDay,
     alt: "Ten team members posing with stumps and a cricket bat on a lawn",
     caption: "Cricket on a team day",
-    layout: "aspect-square md:col-span-6 md:aspect-auto",
+    layout: "aspect-square md:col-span-4 md:aspect-auto",
     focus: "45% 50%",
   },
   {
@@ -136,7 +137,15 @@ export const galleryPhotos: GalleryPhoto[] = [
     src: celebration,
     alt: "Five colleagues in a row, smiling as they lean in with their hands together",
     caption: "Celebrating together",
-    layout: "aspect-square md:col-span-6 md:aspect-auto",
+    layout: "aspect-square md:col-span-4 md:aspect-auto",
     focus: "50% 40%",
+  },
+  {
+    id: "ice-cream-break",
+    src: iceCreamBreak,
+    alt: "Team members in festive clothes laughing with their hands over their mouths while two colleagues in front hold ice cream cones",
+    caption: "Ice cream break",
+    layout: "col-span-2 aspect-[4/3] md:col-span-4 md:aspect-auto",
+    focus: "0% 60%",
   },
 ];

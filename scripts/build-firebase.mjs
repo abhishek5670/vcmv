@@ -5,8 +5,8 @@ import { mkdir, readFile, readdir, rm } from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
 
-// Set to true once vcmv.in opens the Firebase site, so link previews (WhatsApp) use it
-const DOMAIN_CONNECTED = false;
+// vcmv.in opens the Firebase site, so link previews (WhatsApp) use it
+const DOMAIN_CONNECTED = true;
 
 const readJson = async (file) => JSON.parse(await readFile(file, "utf8"));
 
