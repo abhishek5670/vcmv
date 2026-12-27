@@ -1,3 +1,4 @@
+import HeadingWords from "@/components/motion/HeadingWords";
 import { Plus } from "lucide-react";
 import { faqs } from "@/content/faq-content";
 
@@ -9,9 +10,7 @@ export default function Faq({ path }: { path: string }) {
   return (
     <section aria-labelledby="faq-heading" className="bg-vcmv-sand">
       <div className="mx-auto grid max-w-7xl gap-8 px-5 py-10 sm:px-8 md:py-14 lg:py-16 lg:grid-cols-[1fr_1.7fr] lg:gap-20 lg:px-12">
-        <h2 id="faq-heading" className="text-[clamp(2rem,4.2vw,3.25rem)]">
-          Common questions
-        </h2>
+        <h2 id="faq-heading" className="text-[clamp(2rem,4.2vw,3.25rem)]"><HeadingWords text="Common questions" /></h2>
         <div className="border-t border-vcmv-charcoal/20">
           {items.map((item, i) => (
             <details key={item.question} name="faq" open={i === 0} className="faq group/faq border-b border-vcmv-charcoal/20">

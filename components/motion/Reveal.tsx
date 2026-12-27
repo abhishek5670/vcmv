@@ -1,8 +1,9 @@
 "use client";
 
+import { useRef } from "react";
 import { motion, useReducedMotion } from "motion/react";
 
-/** Fades content up once as it enters the screen. */
+/** Fades content up once as it enters the screen. Icons inside with the `draw` class sketch themselves in. */
 export default function Reveal({
   children,
   delay = 0,
@@ -13,8 +14,11 @@ export default function Reveal({
   className?: string;
 }) {
   const reduce = useReducedMotion();
+  const ref = useRef<HTMLDivElement>(null);
   return (
     <motion.div
+      ref={ref}
+      onViewportEnter={() => ref.current?.setAttribute("data-shown", "")}
       className={className}
       initial={reduce ? false : { opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}

@@ -266,7 +266,7 @@ export const NavbarButton = ({
   as?: React.ElementType;
   children: React.ReactNode;
   className?: string;
-  variant?: "primary" | "secondary" | "dark" | "gradient";
+  variant?: "primary" | "contact" | "secondary" | "dark" | "gradient";
 } & (
     | React.ComponentPropsWithoutRef<"a">
     | React.ComponentPropsWithoutRef<"button">
@@ -275,6 +275,8 @@ export const NavbarButton = ({
     "px-5 py-2.5 text-sm font-medium tracking-wide relative cursor-pointer transition-all duration-200 inline-block text-center";
 
   const variantStyles = {
+    contact:
+      "accent-fill text-[var(--vcmv-ink)] rounded-full hover:brightness-105 group-[.is-scrolled]:bg-[var(--vcmv-charcoal)] group-[.is-scrolled]:text-[var(--vcmv-ivory)] hover:-translate-y-0.5",
     primary:
       "bg-[var(--vcmv-gold)] text-[var(--vcmv-charcoal)] rounded-full hover:bg-[color-mix(in_srgb,var(--vcmv-gold)_82%,white)] hover:-translate-y-0.5",
     secondary:

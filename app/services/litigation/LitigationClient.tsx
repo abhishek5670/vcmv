@@ -1,3 +1,4 @@
+import HeadingWords from "@/components/motion/HeadingWords";
 import PageHero from "@/components/PageHero";
 import ClosingCTA from "@/components/ClosingCTA";
 import Faq from "@/components/Faq";
@@ -29,9 +30,7 @@ export default function LitigationClient() {
       />
 
       <Section>
-        <h2 className="max-w-[16ch] px-2 text-[clamp(2rem,4.2vw,3.25rem)] sm:px-0">
-          We represent clients at every stage.
-        </h2>
+        <h2 className="max-w-[16ch] px-2 text-[clamp(2rem,4.2vw,3.25rem)] sm:px-0"><HeadingWords text="We represent clients at every stage." /></h2>
         {/* The forums in the order a dispute moves through them */}
         <ol className="mt-7 grid gap-2 md:mt-10 lg:grid-cols-5 lg:gap-3">
           {forumSteps.map((step, i) => (
@@ -55,13 +54,13 @@ export default function LitigationClient() {
       <Section tone="white">
         <div className="grid gap-10 px-2 sm:px-0 lg:grid-cols-2 lg:gap-20">
           <div>
-            <h2 className="text-[clamp(1.8rem,3.4vw,2.75rem)]">Taxes we litigate</h2>
+            <h2 className="text-[clamp(1.8rem,3.4vw,2.75rem)]"><HeadingWords text="Taxes we litigate" /></h2>
             <div className="mt-8">
               <Chips items={areas} />
             </div>
           </div>
           <div>
-            <h2 className="text-[clamp(1.8rem,3.4vw,2.75rem)]">Working with senior counsel</h2>
+            <h2 className="text-[clamp(1.8rem,3.4vw,2.75rem)]"><HeadingWords text="Working with senior counsel" /></h2>
             <p className="mt-6 max-w-[56ch] text-lg text-vcmv-taupe">
               Where matters require representation before High Courts or specialised tax forums, V C M V
               coordinates with experienced senior counsels and tax lawyers to ensure appropriate legal

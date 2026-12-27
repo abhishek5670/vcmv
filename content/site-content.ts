@@ -25,6 +25,8 @@ export const heroSlides: {
   tab: string;
   note: string;
   heading: string;
+  /** One word of the heading to underline */
+  mark: string;
   body: string;
   image: StaticImageData;
   alt: string;
@@ -35,6 +37,7 @@ export const heroSlides: {
     tab: "The Firm",
     note: "Three partners, one team",
     heading: "Partner-led tax, audit and advisory in Chennai.",
+    mark: "Partner-led",
     body: "A firm of Chartered Accountants helping businesses with tax, GST, audits, deals and disputes.",
     image: teamPhoto,
     alt: "The three partners and the V C M V team standing together at a team dinner",
@@ -45,6 +48,7 @@ export const heroSlides: {
     tab: "Tax",
     note: "Direct, international and GST",
     heading: "Tax planned early and defended when it matters.",
+    mark: "defended",
     body: "Planning and filing through the year, and representation if a notice arrives.",
     image: deskPapers,
     alt: "Two people working through figures on paper beside open laptops",
@@ -55,6 +59,7 @@ export const heroSlides: {
     tab: "Audit",
     note: "Statutory, forensic and stock",
     heading: "Audits that check the stock as well as the books.",
+    mark: "stock",
     body: "Statutory, internal and forensic audits, with physical stock counts on site.",
     image: warehouse,
     alt: "Aisle between high shelves of stock in a warehouse",
@@ -65,6 +70,7 @@ export const heroSlides: {
     tab: "Deals",
     note: "India entry, IPO and M&A",
     heading: "One team for market entry, IPOs and acquisitions.",
+    mark: "team",
     body: "Setting up in India, preparing to list, valuing a business, or buying and selling one.",
     image: towers,
     alt: "Office towers seen from street level",
@@ -114,5 +120,16 @@ export const whyVCMV = {
 export const closingCTA = {
   heading: "Have a question about tax or audit?",
   body: "Talk to our team about your tax, advisory or business requirements.",
-  cta: "Start a conversation",
+  cta: "Send an enquiry",
 };
+
+/** What visitors ask about, and the partner who handles it. Used by the contact panel and the contact page. */
+export const contactTopics = [
+  { label: "Income tax", service: "Direct Tax", partner: "vinay-kumar-jain", hint: "Filing, planning, refunds", example: "I sold a flat this year and want to know the tax." },
+  { label: "GST", service: "GST & Indirect Tax", partner: "monish-gupta-d", hint: "Filing, refunds, questions", example: "My GST refund has been pending for three months." },
+  { label: "Audit", service: "Audit & Assurance", partner: "rakesh-kumar", hint: "Company, tax or stock audit", example: "My company needs its yearly audit done." },
+  { label: "Tax notice", service: "Tax Litigation", partner: "vinay-kumar-jain", hint: "A letter from the tax office", example: "I got a letter from the tax office and must reply by Friday." },
+  { label: "Valuation", service: "Business Valuation", partner: "rakesh-kumar", hint: "What a business is worth", example: "I want to sell part of my business and need its value." },
+  { label: "India entry", service: "India Entry", partner: "monish-gupta-d", hint: "Start a company in India", example: "We are a company in Singapore and want to open an office in India." },
+  { label: "I am not sure", service: "Not sure", partner: "monish-gupta-d", hint: "Tell us what happened and we will guide you", example: "I am not sure what I need. Please call me." },
+];

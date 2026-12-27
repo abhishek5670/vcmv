@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Anek_Latin, Hanken_Grotesk } from "next/font/google";
 import JsonLd from "@/components/JsonLd";
 import ScrollProgress from "@/components/ScrollProgress";
+import TouchFocus from "@/components/motion/TouchFocus";
 import MobileActionBar from "@/components/MobileActionBar";
 import SmoothScroll from "@/components/SmoothScroll";
 import { SITE_URL, shareImage, siteJsonLd } from "@/lib/seo";
@@ -44,7 +45,7 @@ export const metadata: Metadata = {
     "International Tax",
     "Transfer Pricing India",
     "GST Consultants Chennai",
-    "Assurance and Audit",
+    "Audit and Assurance",
     "Business Advisory",
     "V C M V",
     "VCMV & Associates",
@@ -112,6 +113,7 @@ export default function RootLayout({
         </a>
         <SmoothScroll />
         <ScrollProgress />
+        <TouchFocus />
         {/* Theming option (commented out) */}
         {/* <ThemeProvider
           attribute="data-theme"

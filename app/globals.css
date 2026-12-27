@@ -46,6 +46,7 @@
 
   /* Supporting colours: the gold of the "&" in the logo, a warm paper tone, a deeper green */
   --vcmv-brass:    #D6B27A;
+  --vcmv-accent: #F3E9D6; /* pearl: contact buttons and marked words on dark green */
   --vcmv-sand:     #F4EEE2;
   --vcmv-ink:      #08261D;
 
@@ -78,6 +79,7 @@
   --color-vcmv-cream:          var(--vcmv-cream);
   --color-vcmv-ivory:          var(--vcmv-ivory);
   --color-vcmv-brass:          var(--vcmv-brass);
+  --color-vcmv-accent: var(--vcmv-accent);
   --color-vcmv-sand:           var(--vcmv-sand);
   --color-vcmv-ink:            var(--vcmv-ink);
 
@@ -210,6 +212,101 @@ body {
 }
 @utility animate-fade-up {
   animation: fade-up 0.8s var(--ease-out-quint) both;
+}
+/* Section headings hold their words back until they are on screen */
+@media (prefers-reduced-motion: no-preference) {
+  .words[data-waiting] .animate-word { animation: none; transform: translateY(110%); }
+  .words[data-waiting] .mark-line { animation: none; transform: scaleX(0); }
+}
+
+/* Wide photo on inner pages easing back to its natural size on load */
+@keyframes settle {
+  from { transform: scale(1.1); }
+  to   { transform: scale(1); }
+}
+@utility animate-settle {
+  animation: settle 1.8s var(--ease-out-quint) both;
+}
+
+/* Line icons that sketch themselves in when their card appears */
+@media (prefers-reduced-motion: no-preference) {
+  .draw > * {
+    stroke-dasharray: 90;
+    stroke-dashoffset: 90;
+  }
+  [data-shown] .draw > * {
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 1.3s var(--ease-out-quint) var(--draw-delay, 250ms);
+  }
+}
+
+/* Card light on touch screens: glides in from the side as the card reaches mid-screen */
+@property --x {
+  syntax: "<length-percentage>";
+  inherits: true;
+  initial-value: 50%;
+}
+@keyframes spot-pass {
+  from { --x: -40%; }
+  to   { --x: 75%; }
+}
+@utility animate-spot-pass {
+  animation: spot-pass 1.4s var(--ease-out-quint) both;
+}
+
+/* Phone icon: rings for about a second, then rests for the remainder of the loop */
+@keyframes ring {
+  0%, 13%, 100% { rotate: 0deg; }
+  2%, 6%, 10%   { rotate: -16deg; }
+  4%, 8%, 12%   { rotate: 16deg; }
+}
+@keyframes ring-halo {
+  0%        { transform: scale(1); opacity: 0.55; }
+  16%, 100% { transform: scale(1.75); opacity: 0; }
+}
+@utility animate-ring {
+  animation: ring 8s ease-in-out 1s infinite;
+}
+@utility animate-ring-halo {
+  animation: ring-halo 8s ease-out 1s infinite;
+}
+
+/* Contact panel: a light that follows the scroll across the green */
+.cta-glow {
+  inset: -40% 20% auto -20%;
+  aspect-ratio: 1;
+  background: radial-gradient(closest-side, rgb(255 255 255 / 0.5), transparent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .cta-glow {
+      animation: cta-glow linear both;
+      animation-timeline: view();
+    }
+  }
+}
+@keyframes cta-glow {
+  from { transform: translate(-30%, -20%); }
+  to   { transform: translate(45%, 25%); }
+}
+
+/* Accent: a filled contact button and a line under one word of a heading */
+@utility accent-fill {
+  background: var(--vcmv-accent);
+}
+.mark-line {
+  position: absolute;
+  inset: auto 0.02em -0.08em;
+  height: 0.06em;
+  border-radius: 1em;
+  background: var(--mark, var(--vcmv-gold));
+  transform-origin: left;
+  animation: mark-draw 0.8s var(--ease-out-quint) both;
+}
+/* Pearl would vanish on white, so light sections use the brand green above */
+.text-vcmv-ivory .mark-line { --mark: var(--vcmv-accent); }
+@keyframes mark-draw {
+  from { transform: scaleX(0); }
 }
 /* Hero: time left on the current part */
 @keyframes hero-progress {

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import Photo from "@/components/ui/photo";
 import Reveal from "@/components/motion/Reveal";
@@ -13,13 +14,17 @@ const control =
 /** Photo grid with a full-screen viewer. Grid idea from React Bits "Masonry". */
 export default function GalleryGrid() {
   const dialogRef = useRef<HTMLDialogElement>(null);
-  const swipeStart = useRef<number | null>(null);
+  const reduce = useReducedMotion();
+  // Which way the viewer last moved, so photos leave and arrive from the right side
+  const [direction, setDirection] = useState(1);
   const [index, setIndex] = useState<number | null>(null);
   const isOpen = index !== null;
   const photo = isOpen ? galleryPhotos[index] : null;
 
-  const step = (by: number) =>
+  const step = (by: number) => {
+    setDirection(by);
     setIndex((i) => (i === null ? i : (i + by + galleryPhotos.length) % galleryPhotos.length));
+  };
 
   // showModal traps focus, closes on Escape and returns focus to the photo that opened it
   useEffect(() => {
@@ -41,8 +46,9 @@ export default function GalleryGrid() {
             <Reveal className="h-full">
               <button
                 type="button"
+                data-touch
                 onClick={() => setIndex(i)}
-                className="group/photo relative block h-full w-full cursor-zoom-in overflow-hidden rounded-2xl bg-vcmv-cream md:rounded-[1.5rem]"
+                className="group/photo relative block h-full w-full cursor-zoom-in overflow-hidden rounded-2xl bg-vcmv-cream transition-[scale] duration-300 active:scale-[0.97] md:rounded-[1.5rem]"
               >
                 <Photo
                   src={item.src}
@@ -53,7 +59,7 @@ export default function GalleryGrid() {
                       ? "(max-width: 767px) 100vw, 66vw"
                       : "(max-width: 767px) 60vw, 40vw"
                   }
-                  className="object-cover transition-transform duration-1000 ease-(--ease-out-quint) group-hover/photo:scale-[1.04]"
+                  className="object-cover transition-transform duration-1000 ease-(--ease-out-quint) group-hover/photo:scale-[1.04] group-data-focus/photo:scale-[1.08]"
                   style={{ objectPosition: item.focus }}
                 />
               </button>
@@ -89,28 +95,45 @@ export default function GalleryGrid() {
               </button>
             </div>
 
-            <div
-              className="relative min-h-0 flex-1 touch-pan-y"
-              onClick={(e) => e.target === e.currentTarget && dialogRef.current?.close()}
-              onPointerDown={(e) => {
-                swipeStart.current = e.clientX;
-              }}
-              onPointerUp={(e) => {
-                const moved = e.clientX - (swipeStart.current ?? e.clientX);
-                swipeStart.current = null;
-                if (Math.abs(moved) > 50) step(moved < 0 ? 1 : -1);
-              }}
-            >
-              <Image
-                key={photo.id}
-                src={photo.src}
-                alt={photo.alt}
-                fill
-                placeholder="blur"
-                sizes="100vw"
-                draggable={false}
-                className="animate-fade-up select-none object-contain"
-              />
+            {/* The photo follows the finger: sideways changes photo, down closes */}
+            <div className="relative min-h-0 flex-1 overflow-hidden">
+              <AnimatePresence initial={false} custom={direction}>
+                <motion.div
+                  key={photo.id}
+                  custom={direction}
+                  variants={{
+                    enter: (d: number) => (reduce ? { opacity: 0 } : { x: `${d * 100}%`, opacity: 0.4 }),
+                    show: { x: 0, y: 0, opacity: 1 },
+                    leave: (d: number) => (reduce ? { opacity: 0 } : { x: `${d * -100}%`, opacity: 0.4 }),
+                  }}
+                  initial="enter"
+                  animate="show"
+                  exit="leave"
+                  transition={reduce ? { duration: 0.15 } : { type: "spring", stiffness: 320, damping: 36 }}
+                  drag
+                  dragDirectionLock
+                  dragConstraints={{ left: 0, right: 0, top: 0, bottom: 0 }}
+                  dragElastic={{ left: 0.9, right: 0.9, top: 0.1, bottom: 0.9 }}
+                  onDragEnd={(_, { offset, velocity }) => {
+                    if (Math.abs(offset.y) > Math.abs(offset.x)) {
+                      if (offset.y > 110 || (offset.y > 30 && velocity.y > 500)) dialogRef.current?.close();
+                    } else if (Math.abs(offset.x) > 70 || (Math.abs(offset.x) > 20 && Math.abs(velocity.x) > 400)) {
+                      step(offset.x < 0 ? 1 : -1);
+                    }
+                  }}
+                  className="absolute inset-0 cursor-grab active:cursor-grabbing"
+                >
+                  <Image
+                    src={photo.src}
+                    alt={photo.alt}
+                    fill
+                    placeholder="blur"
+                    sizes="100vw"
+                    draggable={false}
+                    className="select-none object-contain"
+                  />
+                </motion.div>
+              </AnimatePresence>
             </div>
 
             <div className="flex items-center justify-between gap-4 text-white">

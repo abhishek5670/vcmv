@@ -1,5 +1,6 @@
 "use client";
 
+import HeadingWords from "@/components/motion/HeadingWords";
 import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
@@ -23,6 +24,17 @@ export default function ServicesPreview() {
     const mm = gsap.matchMedia(ref);
     // Matches the sticky condition on the panels below
     mm.add("(prefers-reduced-motion: no-preference) and (min-height: 740px)", () => {
+      gsap.utils.toArray<HTMLElement>("[data-panel] ul").forEach((list) => {
+        gsap.from(list.children, {
+          y: 28,
+          opacity: 0,
+          duration: 0.7,
+          stagger: 0.07,
+          ease: "power3.out",
+          scrollTrigger: { trigger: list, start: "top 88%", once: true },
+        });
+      });
+
       const panels = gsap.utils.toArray<HTMLElement>("[data-panel]");
       panels.slice(0, -1).forEach((panel, i) => {
         gsap.to(panel.firstElementChild, {
@@ -39,9 +51,7 @@ export default function ServicesPreview() {
     <section id="services" className="bg-vcmv-ivory">
       <div className="mx-auto max-w-7xl px-3 pb-10 sm:px-8 md:pb-14 lg:px-12 lg:pb-16">
         <div className="flex flex-col gap-6 px-2 pb-7 sm:px-0 md:flex-row md:items-end md:justify-between md:pb-10">
-          <h2 className="max-w-[16ch] text-[clamp(2.1rem,5vw,4rem)]">
-            Thirteen services, three practices.
-          </h2>
+          <h2 className="max-w-[16ch] text-[clamp(2.1rem,5vw,4rem)]"><HeadingWords text="Thirteen services, three practices." mark="services," /></h2>
           <CTAButton href="/services" variant="outlineDark" className="self-start md:self-auto">
             All services
           </CTAButton>
@@ -69,12 +79,13 @@ export default function ServicesPreview() {
                       <li key={service.href} className={`border-t last:border-b ${tone.line}`}>
                         <Link
                           href={service.href}
-                          className={`group/row flex min-h-13 items-center justify-between gap-4 py-2.5 text-lg font-medium no-underline transition-colors duration-300 sm:text-xl ${tone.title} ${tone.hover}`}
+                          data-touch
+                          className={`group/row flex min-h-13 items-center justify-between gap-4 py-2.5 text-lg font-medium no-underline transition-[color,translate] duration-300 active:opacity-60 data-focus:translate-x-2 sm:text-xl ${tone.title} ${tone.hover}`}
                         >
                           {service.label}
                           <ArrowUpRight
                             aria-hidden="true"
-                            className="h-5 w-5 shrink-0 transition-transform duration-300 group-hover/row:-translate-y-0.5 group-hover/row:translate-x-0.5"
+                            className="h-5 w-5 shrink-0 transition-[translate,rotate] duration-300 group-hover/row:-translate-y-0.5 group-hover/row:translate-x-0.5 group-data-focus/row:-translate-x-2 group-data-focus/row:rotate-45"
                           />
                         </Link>
                       </li>

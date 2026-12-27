@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useInView } from "motion/react";
 import { ArrowUpRight, Pause, Play } from "lucide-react";
+import { MarkLine } from "@/components/motion/RevealWords";
 import CTAButton from "@/components/ui/cta-button";
 import Photo from "@/components/ui/photo";
 import { heroContent, heroSlides } from "@/content/site-content";
@@ -134,16 +135,16 @@ export default function Hero() {
                     )}
                   >
                     <Heading className="max-w-[17ch] text-[clamp(1.95rem,10vw,2.45rem)] sm:text-[clamp(2.45rem,4.7vw,4.75rem)] leading-[1.03] tracking-[-0.03em] text-vcmv-ivory">
-                      {/* Hyphenated words stay in one piece */}
-                      {slide.heading.split(/(\S+-\S+)/).map((part, n) =>
-                        n % 2 ? (
-                          <span key={n} className="whitespace-nowrap">
-                            {part}
+                      {slide.heading.split(" ").map((word, n) => (
+                        <span key={n}>
+                          {n > 0 && " "}
+                          {/* Hyphenated words stay in one piece */}
+                          <span className="relative inline-block whitespace-nowrap">
+                            {word}
+                            {on && word === slide.mark && <MarkLine delay={700} />}
                           </span>
-                        ) : (
-                          part
-                        )
-                      )}
+                        </span>
+                      ))}
                     </Heading>
                     <p className="mt-3 max-w-[44ch] text-[1.0625rem] leading-normal text-vcmv-cream sm:mt-5 sm:text-xl sm:leading-relaxed lg:mt-7">
                       {slide.body}
@@ -154,7 +155,7 @@ export default function Hero() {
               })}
             </div>
             <div className="mt-5 flex gap-2.5 sm:mt-7 sm:gap-3 lg:mt-9">
-              <CTAButton href="/contact" className="max-sm:flex-1 max-sm:whitespace-nowrap max-sm:px-2 max-sm:text-[0.95rem] max-sm:[&_svg]:hidden">
+              <CTAButton href="/contact" variant="contact" className="max-sm:flex-1 max-sm:whitespace-nowrap max-sm:px-2 max-sm:text-[0.95rem] max-sm:[&_svg]:hidden">
                 {heroContent.cta}
               </CTAButton>
               <CTAButton

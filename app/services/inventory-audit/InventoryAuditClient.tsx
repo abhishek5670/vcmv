@@ -1,3 +1,4 @@
+import HeadingWords from "@/components/motion/HeadingWords";
 import PageHero from "@/components/PageHero";
 import ClosingCTA from "@/components/ClosingCTA";
 import Faq from "@/components/Faq";
@@ -71,7 +72,7 @@ export default function InventoryAuditClient() {
       <Section tone="white">
         <div className="grid gap-9 lg:grid-cols-2 lg:gap-16">
           <div className="px-2 sm:px-0">
-            <h2 className="text-[clamp(1.8rem,3.4vw,2.75rem)]">Sectors we serve</h2>
+            <h2 className="text-[clamp(1.8rem,3.4vw,2.75rem)]"><HeadingWords text="Sectors we serve" /></h2>
             <div className="mt-8">
               <Chips items={sectors} />
             </div>

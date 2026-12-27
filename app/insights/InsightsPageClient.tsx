@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ArrowRight, Search } from "lucide-react";
 import PageHero from "@/components/PageHero";
 import ClosingCTA from "@/components/ClosingCTA";
@@ -26,6 +27,8 @@ export default function InsightsPageClient() {
   const { hero, categories, featured, articles } = insightsPageContent;
   const [category, setCategory] = useState("All");
   const [query, setQuery] = useState("");
+
+  const reduce = useReducedMotion();
 
   const all = [featured, ...articles];
   const isFiltering = category !== "All" || query.trim() !== "";
@@ -96,17 +99,26 @@ export default function InsightsPageClient() {
             </article>
           )}
 
-          <ul className="mt-3 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
-            {shown.map((a) => (
-              <li key={a.id} className="flex flex-col rounded-[1.5rem] bg-white p-6 sm:p-8">
-                <p className="text-[0.95rem] text-vcmv-taupe">
-                  {a.category}, <time>{a.date}</time>
-                </p>
-                <h3 className="mt-4 text-[1.4rem] leading-tight">{a.title}</h3>
-                <p className="mt-3 text-vcmv-taupe">{a.excerpt}</p>
-                <ReadLink href={a.href} title={a.title} />
-              </li>
-            ))}
+          <ul className="relative mt-3 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+            <AnimatePresence initial={false} mode="popLayout">
+              {shown.map((a) => (
+                <motion.li
+                  key={a.id}
+                  layout={reduce ? false : "position"}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0, transition: { duration: 0.15 } }}
+                  transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                  className="flex flex-col rounded-[1.5rem] bg-white p-6 sm:p-8">
+                  <p className="text-[0.95rem] text-vcmv-taupe">
+                    {a.category}, <time>{a.date}</time>
+                  </p>
+                  <h3 className="mt-4 text-[1.4rem] leading-tight">{a.title}</h3>
+                  <p className="mt-3 text-vcmv-taupe">{a.excerpt}</p>
+                  <ReadLink href={a.href} title={a.title} />
+                </motion.li>
+              ))}
+            </AnimatePresence>
           </ul>
 
           <div aria-live="polite">

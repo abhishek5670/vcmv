@@ -1,3 +1,4 @@
+import HeadingWords from "@/components/motion/HeadingWords";
 import PageHero from "@/components/PageHero";
 import ClosingCTA from "@/components/ClosingCTA";
 import Faq from "@/components/Faq";
@@ -80,9 +81,7 @@ export default function AssuranceClient() {
 
       <Section tone="white">
         <div className="grid gap-8 px-2 sm:px-0 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
-          <h2 className="max-w-[16ch] text-[clamp(2rem,4.2vw,3.25rem)]">
-            Risk-based internal audit across all business areas.
-          </h2>
+          <h2 className="max-w-[16ch] text-[clamp(2rem,4.2vw,3.25rem)]"><HeadingWords text="Risk-based internal audit across all business areas." /></h2>
           <Chips items={internalAuditServices} />
         </div>
       </Section>

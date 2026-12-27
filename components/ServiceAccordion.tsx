@@ -50,6 +50,7 @@ function AccordionItem({
       <div
         id={id}
         inert={!isOpen}
+        data-shown={isOpen ? "" : undefined}
         className={cn(
           "grid transition-[grid-template-rows] duration-500 ease-(--ease-out-quint)",
           isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
@@ -57,9 +58,9 @@ function AccordionItem({
       >
         <div className="overflow-hidden">
           <ul className="grid gap-x-12 gap-y-4 px-5 pb-7 pt-1 sm:px-8 sm:pb-10 md:grid-cols-2">
-            {section.items.map((item) => (
-              <li key={item} className="flex gap-3 leading-relaxed text-vcmv-taupe">
-                <Check aria-hidden="true" className="mt-1 h-4 w-4 shrink-0 text-vcmv-charcoal" />
+            {section.items.map((item, i) => (
+              <li key={item} style={{ "--draw-delay": `${120 + i * 50}ms` } as React.CSSProperties} className="flex gap-3 leading-relaxed text-vcmv-taupe">
+                <Check aria-hidden="true" className="draw mt-1 h-4 w-4 shrink-0 text-vcmv-charcoal" />
                 {item}
               </li>
             ))}

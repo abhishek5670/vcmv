@@ -26,11 +26,10 @@ import {
 import Image from "next/image";
 import logoLight from "@/public/VCMV-logo.png";
 import logoDark from "@/public/VCMV-white.png";
+import RingingPhone from "@/components/motion/RingingPhone";
+import { PHONE_DISPLAY, PHONE_HREF, WHATSAPP_HREF } from "@/lib/contact";
 import { navItems } from "@/content/site-content";
 
-const PHONE_DISPLAY = "+91 99628 69428";
-const PHONE_HREF = "tel:+919962869428";
-const WHATSAPP_HREF = "https://wa.me/919962869428";
 const EMAIL = "monish@vcmv.in";
 
 function NavbarBrandLogo({
@@ -48,7 +47,7 @@ function NavbarBrandLogo({
       {/* VCMV-logo.png = white text (dark backgrounds); VCMV-white.png = dark text */}
       <Image
         src={logoLight}
-        sizes="240px"
+        sizes="260px"
         loading="eager"
         alt="V C M V & Associates LLP"
         className={cn(
@@ -59,7 +58,7 @@ function NavbarBrandLogo({
       />
       <Image
         src={logoDark}
-        sizes="240px"
+        sizes="260px"
         loading="eager"
         alt=""
         aria-hidden="true"
@@ -162,7 +161,7 @@ function MobileMenu({
           {/* Top bar — mirrors the closed navbar so the logo doesn't jump */}
           <div className="flex items-center justify-between px-5 py-2.5 sm:px-8">
             <Link href="/" onClick={onClose} aria-label="V C M V & Associates LLP — home">
-              <Image src={logoLight} sizes="240px" alt="" className="h-8 w-auto" />
+              <Image src={logoLight} sizes="260px" alt="" className="h-10 w-auto min-[375px]:h-11" />
             </Link>
             <button
               ref={closeRef}
@@ -228,7 +227,7 @@ function MobileMenu({
             <NavbarButton
               href="/contact"
               onClick={onClose}
-              variant="primary"
+              variant="contact"
               className="block w-full py-4 text-base font-medium"
               // global `a { color: inherit }` would otherwise turn this ivory
               style={{ color: "var(--vcmv-charcoal)" }}
@@ -281,6 +280,8 @@ function MobileMenu({
 
 export default function VCMVNavbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  // Phones get the call bar at the foot of the screen after scrolling, except on the contact page
+  const hasCallBar = usePathname() !== "/contact";
   const closeMenu = useCallback(() => setIsMobileMenuOpen(false), []);
 
   return (
@@ -293,13 +294,13 @@ export default function VCMVNavbar() {
             className="relative z-20 flex items-center px-2 py-1 no-underline"
             style={{ textDecoration: "none" }}
           >
-            <NavbarBrandLogo className="h-12 w-48 object-contain" />
+            <NavbarBrandLogo className="h-12 w-60 object-contain" />
           </Link>
 
-          <NavItems items={navItems} />
+          <NavItems items={navItems} className="pl-14" />
 
           <div className="flex items-center gap-3 relative z-30">
-            <NavbarButton variant="primary" href="/contact">
+            <NavbarButton variant="contact" href="/contact">
               Let&apos;s talk
             </NavbarButton>
           </div>
@@ -308,10 +309,17 @@ export default function VCMVNavbar() {
         {/* Mobile bar */}
         <MobileNav>
           <MobileNavHeader>
-            <Link href="/" className="relative z-20 flex items-center py-1">
-              <NavbarBrandLogo visible={false} className="h-8 w-auto max-w-[11rem] object-contain" />
+            <Link href="/" className="relative z-20 flex items-center">
+              <NavbarBrandLogo visible={false} className="h-10 w-auto min-[375px]:h-11" />
             </Link>
-            <div className="relative z-30">
+            <div className="relative z-30 flex items-center gap-1.5">
+              <a href={PHONE_HREF} aria-label="Call V C M V" className={cn(
+                  "overflow-visible rounded-full transition-[opacity,scale,visibility] duration-300 max-[339px]:hidden",
+                  hasCallBar && "max-md:group-[.is-scrolled]:invisible max-md:group-[.is-scrolled]:scale-50 max-md:group-[.is-scrolled]:opacity-0"
+                )}
+              >
+                <RingingPhone className="h-11 w-11" />
+              </a>
               <MobileNavToggle
                 isOpen={isMobileMenuOpen}
                 onClick={() => setIsMobileMenuOpen((o) => !o)}

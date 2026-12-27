@@ -1,5 +1,6 @@
 "use client";
 
+import HeadingWords from "@/components/motion/HeadingWords";
 import { useEffect, useRef } from "react";
 import Photo from "@/components/ui/photo";
 import gsap from "gsap";
@@ -47,9 +48,7 @@ export default function LifeSection() {
     <section aria-labelledby="life-heading" className="overflow-hidden bg-vcmv-charcoal py-12 md:py-14 lg:py-16">
       <div className="mx-auto flex max-w-7xl flex-col gap-6 px-5 sm:px-8 md:flex-row md:items-end md:justify-between lg:px-12">
         <div>
-          <h2 id="life-heading" className="max-w-[16ch] text-[clamp(2.1rem,5vw,4rem)] text-vcmv-ivory">
-            The people behind the paperwork.
-          </h2>
+          <h2 id="life-heading" className="max-w-[16ch] text-[clamp(2.1rem,5vw,4rem)] text-vcmv-ivory"><HeadingWords text="The people behind the paperwork." mark="people" /></h2>
           <p className="mt-4 max-w-[44ch] text-lg text-vcmv-cream">
             Festivals at the office, team dinners and the odd game of cricket.
           </p>

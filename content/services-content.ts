@@ -74,7 +74,7 @@ export const servicesOverviewContent = {
     {
       id: "assurance",
       icon: "ShieldCheck",
-      title: "Assurance & Audit",
+      title: "Audit & Assurance",
       description:
         "Statutory, tax, internal and IFC audit services designed to strengthen financial reporting and build stakeholder confidence.",
       href: "/services/assurance",
@@ -142,7 +142,7 @@ export const serviceGroups: {
     title: "Audit & Assurance",
     intro: "Independent checks on your accounts, stock and controls.",
     services: [
-      { label: "Assurance & Audit", short: "Assurance", href: "/services/assurance" },
+      { label: "Audit & Assurance", short: "Assurance", href: "/services/assurance" },
       { label: "Forensic Audit & Investigations", short: "Forensic Audit", href: "/services/forensic-audit" },
       { label: "Stock Audit & Inventory Verification", short: "Stock Audit", href: "/services/inventory-audit" },
     ],

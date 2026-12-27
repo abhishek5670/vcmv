@@ -1,3 +1,4 @@
+import HeadingWords from "@/components/motion/HeadingWords";
 import type { ReactNode } from "react";
 import type { StaticImageData } from "next/image";
 import PageHero from "@/components/PageHero";
@@ -36,7 +37,7 @@ export default function ServicePageLayout({
 
       <section className="bg-vcmv-ivory">
         <div className="mx-auto max-w-5xl px-3 py-10 sm:px-8 md:py-14 lg:py-16">
-          <h2 className="mb-6 px-2 text-[clamp(1.9rem,4vw,3rem)] sm:px-0 md:mb-9">What we cover</h2>
+          <h2 className="mb-6 px-2 text-[clamp(1.9rem,4vw,3rem)] sm:px-0 md:mb-9"><HeadingWords text="What we cover" /></h2>
           <ServiceAccordion sections={sections} />
         </div>
       </section>

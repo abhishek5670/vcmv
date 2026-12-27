@@ -74,7 +74,7 @@ export const teamPageContent: TeamPageContent = {
       id: "vinay-kumar-jain",
       name: "Vinay Kumar Jain",
       designation: "Partner",
-      focus: "Income Tax & Investment Advisory",
+      focus: "Income Tax, Forensics & Investment Advisory",
       image: "/team/vinay.jpeg",
       portrait: vinay,
       phone: "+91 98842 72661",
@@ -93,6 +93,7 @@ export const teamPageContent: TeamPageContent = {
       areasOfExpertise: [
         "Income Tax Advisory",
         "Tax Litigation",
+        "Forensic Accounting",
         "Statutory Audit",
         "Investment Advisory",
         "Finance & Fundraising",
@@ -100,13 +101,13 @@ export const teamPageContent: TeamPageContent = {
       ],
       industryExperience: [],
       summary:
-        "Vinay advises companies, entrepreneurs and government-related projects on income tax, audit and investment matters.",
+        "Vinay advises companies, entrepreneurs and government-related projects on income tax, forensics, audit and investment matters.",
     },
     {
       id: "rakesh-kumar",
       name: "Rakesh Kumar",
       designation: "Partner",
-      focus: "Audit & Forensic Advisory",
+      focus: "Audits & Risk Advisory",
       image: "/team/rakesh.jpeg",
       portrait: rakesh,
       phone: "+91 98414 55618",
@@ -122,6 +123,7 @@ export const teamPageContent: TeamPageContent = {
         "Deputy Manager at Royal Enfield in Forensics & Internal Audit; previously associated with R.G.N Price & Co.",
       areasOfExpertise: [
         "Statutory Audit",
+        "Risk Advisory",
         "Forensic Audit",
         "Internal Audit",
         "IFC Documentation & Testing",
@@ -136,7 +138,7 @@ export const teamPageContent: TeamPageContent = {
         "Information Technology",
       ],
       summary:
-        "Rakesh specialises in audit and forensic advisory, and has worked in forensics and internal audit at Royal Enfield and earlier at R.G.N Price & Co.",
+        "Rakesh specialises in audits and risk advisory, and has worked in forensics and internal audit at Royal Enfield and earlier at R.G.N Price & Co.",
     },
   ],
 };

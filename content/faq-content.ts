@@ -240,7 +240,7 @@ export const faqs: Record<string, Faq[]> = {
     {
       question: "Which partner should I speak to?",
       answer:
-        "Monish Gupta D for GST and assurance, Vinay Kumar Jain for income tax and investment advisory, and Rakesh Kumar for audit and forensic work. If you are not sure, call +91 99628 69428 and we will direct you.",
+        "Monish Gupta D for GST and assurance, Vinay Kumar Jain for income tax, forensics and investment advisory, and Rakesh Kumar for audits and risk advisory. If you are not sure, call +91 99628 69428 and we will direct you.",
     },
     {
       question: "Do you work with companies outside India?",

@@ -1,3 +1,4 @@
+import HeadingWords from "@/components/motion/HeadingWords";
 import Link from "next/link";
 import { ArrowUpRight, Check } from "lucide-react";
 import Reveal from "@/components/motion/Reveal";
@@ -35,7 +36,7 @@ export function CardGrid({
 }) {
   return (
     <Section tone={tone}>
-      <h2 className={headingClass}>{heading}</h2>
+      <h2 className={headingClass}><HeadingWords text={heading} /></h2>
       <ul
         className={cn(
           "mt-7 grid gap-3 md:mt-10 md:grid-cols-6",
@@ -80,12 +81,14 @@ export function CardGrid({
 export function Chips({ items }: { items: string[] }) {
   return (
     <ul className="flex flex-wrap gap-2 md:gap-3">
-      {items.map((item) => (
-        <li
-          key={item}
-          className="rounded-full bg-vcmv-cream/70 px-4 py-2.5 text-base font-medium leading-tight md:px-6 md:py-3.5 md:text-lg"
-        >
-          {item}
+      {items.map((item, i) => (
+        <li key={item}>
+          <Reveal
+            delay={i * 0.04}
+            className="rounded-full bg-vcmv-cream/70 px-4 py-2.5 text-base font-medium leading-tight md:px-6 md:py-3.5 md:text-lg"
+          >
+            {item}
+          </Reveal>
         </li>
       ))}
     </ul>
@@ -104,25 +107,25 @@ export function ListPanel({
   dark?: boolean;
 }) {
   return (
-    <div
+    <Reveal
       className={cn(
         "h-full rounded-[1.75rem] px-6 py-8 sm:p-10 lg:p-12",
         dark ? "bg-vcmv-charcoal text-vcmv-cream" : "bg-vcmv-cream/70 text-vcmv-charcoal"
       )}
     >
-      <h2 className={cn("text-[clamp(1.8rem,3.4vw,2.75rem)]", dark && "text-vcmv-ivory")}>{heading}</h2>
+      <h2 className={cn("text-[clamp(1.8rem,3.4vw,2.75rem)]", dark && "text-vcmv-ivory")}><HeadingWords text={heading} /></h2>
       {intro && <p className="mt-3 max-w-[44ch] text-lg">{intro}</p>}
       <ul className="mt-8 space-y-4">
-        {items.map((item) => (
-          <li key={item} className="flex gap-3 text-lg leading-snug">
+        {items.map((item, i) => (
+          <li key={item} style={{ "--draw-delay": `${300 + i * 90}ms` } as React.CSSProperties} className="flex gap-3 text-lg leading-snug">
             <Check
               aria-hidden="true"
-              className={cn("mt-0.5 h-5 w-5 shrink-0", dark ? "text-vcmv-gold" : "text-vcmv-taupe")}
+              className={cn("draw mt-0.5 h-5 w-5 shrink-0", dark ? "text-vcmv-gold" : "text-vcmv-taupe")}
             />
             {item}
           </li>
         ))}
       </ul>
-    </div>
+    </Reveal>
   );
 }

@@ -1,4 +1,6 @@
 import PageHero from "@/components/PageHero";
+import CardDeck from "@/components/motion/CardDeck";
+import ClosingCTA from "@/components/ClosingCTA";
 import TeamCard from "@/components/TeamCard";
 import { teamPageContent } from "@/content/team-content";
 
@@ -9,18 +11,22 @@ export default function TeamPageClient() {
     <>
       <PageHero
         heading={hero.heading}
+        mark="partners"
         description={hero.description}
       />
 
       <section aria-label="Partners" className="bg-vcmv-ivory">
-        <ul className="mx-auto grid max-w-7xl gap-3 px-5 py-8 sm:px-8 md:grid-cols-3 md:gap-5 md:py-12 lg:gap-7 lg:px-12">
+        <CardDeck className="mx-auto grid max-w-7xl gap-4 px-5 py-8 sm:px-8 md:grid-cols-3 md:gap-5 md:py-12 lg:gap-7 lg:px-12">
           {members.map((member) => (
-            <li key={member.id}>
-              <TeamCard member={member} />
-            </li>
+            <TeamCard key={member.id} member={member} />
           ))}
-        </ul>
+        </CardDeck>
       </section>
+
+      <ClosingCTA
+        heading="Not sure who to call?"
+        body="Pick a topic or ring the main line and we will connect you with the right partner."
+      />
     </>
   );
 }
