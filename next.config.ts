@@ -4,6 +4,8 @@ const nextConfig: NextConfig = {
   images: {
     // AVIF first (smallest), WebP for browsers without it; keep resized copies for a month
     formats: ["image/avif", "image/webp"],
+    // 75 is the default for small pictures; photos ask for 90 (components/ui/photo.tsx)
+    qualities: [75, 90],
     minimumCacheTTL: 60 * 60 * 24 * 30,
   },
   async redirects() {

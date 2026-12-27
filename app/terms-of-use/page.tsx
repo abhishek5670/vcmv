@@ -9,7 +9,7 @@ import { termsContent } from "@/content/legal-content";
 
 const seo = {
   path: "/terms-of-use",
-  title: "Terms of Use | VCMV & Associates LLP",
+  title: "Terms of Use | V C M V & Associates LLP",
   description:
     "Terms of Use for the V C M V & Associates LLP website, covering permitted use, enquiries, intellectual property, liability and governing law.",
 };

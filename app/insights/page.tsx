@@ -8,7 +8,7 @@ import InsightsPageClient from "./InsightsPageClient";
 
 const seo = {
   path: "/insights",
-  title: "Tax & Regulatory Insights | VCMV Chennai",
+  title: "Tax & Regulatory Insights | V C M V Chennai",
   description:
     "Tax updates, GST insights, international tax and regulatory articles from V C M V & Associates LLP. Stay informed on developments affecting your business.",
   keywords: [

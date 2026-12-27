@@ -8,9 +8,9 @@ import AboutPageClient from "./AboutPageClient";
 
 const seo = {
   path: "/about",
-  title: "About VCMV & Associates LLP | CA Firm in Chennai",
+  title: "About V C M V & Associates LLP | CA Firm in Chennai",
   description:
-    "VCMV & Associates LLP is a Chennai firm of Chartered Accountants advising on tax, assurance, litigation and business strategy.",
+    "V C M V & Associates LLP is a Chennai firm of Chartered Accountants advising on tax, assurance, litigation and business strategy.",
   keywords: [
     "About V C M V",
     "Chartered Accountants Chennai",

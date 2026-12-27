@@ -8,9 +8,9 @@ import ExpatriatesClient from "./ExpatriatesClient";
 
 const seo = {
   path: "/services/expatriates",
-  title: "Expatriate Tax Services in India | VCMV Chennai",
+  title: "Expatriate Tax Services in India | V C M V Chennai",
   description:
-    "Tax and regulatory support for expatriates on assignment in India: PAN, FRRO and visa formalities, withholding and tax equalisation. VCMV, Chennai.",
+    "Tax and regulatory support for expatriates on assignment in India: PAN, FRRO and visa formalities, withholding and tax equalisation. V C M V, Chennai.",
   keywords: [
     "Expatriate Tax India",
     "Expat Tax Services",

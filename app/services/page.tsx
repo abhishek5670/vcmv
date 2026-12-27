@@ -8,7 +8,7 @@ import ServicesPageClient from "./ServicesPageClient";
 
 const seo = {
   path: "/services",
-  title: "CA Services in Chennai: Tax, Audit & Advisory | VCMV",
+  title: "CA Services in Chennai: Tax, Audit & Advisory | V C M V",
   description:
     "Direct and international tax, transfer pricing, GST, audit, litigation, valuation, M&A and India entry services from Chartered Accountants in Chennai.",
   keywords: [

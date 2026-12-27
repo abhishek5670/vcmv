@@ -3,7 +3,7 @@ import type { MetadataRoute } from "next";
 export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "V C M V & Associates LLP",
-    short_name: "VCMV",
+    short_name: "V C M V",
     description:
       "Chartered Accountants, Tax, Assurance & Business Advisory in Chennai, India.",
     start_url: "/",

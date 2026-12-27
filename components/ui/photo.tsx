@@ -13,6 +13,7 @@ export default function Photo({ alt, ...props }: Omit<ImageProps, "fill" | "plac
   return (
     <>
       <Image
+        quality={90}
         {...props}
         alt={alt}
         fill

@@ -10,9 +10,9 @@ import { galleryContent } from "@/content/gallery-content";
 
 const seo = {
   path: "/gallery",
-  title: "Gallery | Life at VCMV & Associates LLP, Chennai",
+  title: "Gallery | Life at V C M V & Associates LLP, Chennai",
   description:
-    "Photos of the VCMV & Associates LLP team: festivals at the office, team outings and our workspace in Nungambakkam, Chennai.",
+    "Photos of the V C M V & Associates LLP team: festivals at the office, team outings and our workspace in Nungambakkam, Chennai.",
 };
 
 export const metadata: Metadata = buildMetadata(seo);

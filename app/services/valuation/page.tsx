@@ -8,9 +8,9 @@ import ValuationClient from "./ValuationClient";
 
 const seo = {
   path: "/services/valuation",
-  title: "Business Valuation Services in Chennai | VCMV",
+  title: "Business Valuation Services in Chennai | V C M V",
   description:
-    "Independent business and share valuations under FEMA, the Companies Act and income tax rules, for deals, reporting and decisions. VCMV, Chennai.",
+    "Independent business and share valuations under FEMA, the Companies Act and income tax rules, for deals, reporting and decisions. V C M V, Chennai.",
   keywords: [
     "Business Valuation Services India",
     "Equity Valuation",

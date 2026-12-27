@@ -200,7 +200,7 @@ export default function Hero() {
                         src={slide.image}
                         alt={slide.alt}
                         preload={i === 0}
-                        sizes="(max-width: 1023px) 100vw, 52vw"
+                        sizes="(max-width: 639px) 150vw, (max-width: 1023px) 100vw, 52vw"
                         className="object-cover"
                         style={{ objectPosition: slide.focus }}
                       />

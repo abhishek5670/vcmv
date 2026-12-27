@@ -1,16 +1,18 @@
 import type { StaticImageData } from "next/image";
-import cakeCutting from "@/public/life/cake-cutting.jpg";
-import celebration from "@/public/life/celebration.jpg";
-import festivalSelfie from "@/public/life/festival-selfie.jpg";
-import festiveOffice from "@/public/life/festive-office.jpg";
-import gardenOuting from "@/public/life/garden-outing.jpg";
-import officeEvening from "@/public/life/office-evening.jpg";
-import officeLights from "@/public/life/office-lights.jpg";
-import officePuja from "@/public/life/office-puja.jpg";
-import onam from "@/public/life/onam.jpg";
-import sportsDay from "@/public/life/sports-day.jpg";
-import teamDinner from "@/public/life/team-dinner.jpg";
-import teamFestival from "@/public/life/team-festival.jpg";
+// team-dinner, celebration, office-lights, office-evening and sports-day are edited versions
+// of WhatsApp photos in the same folder (objects removed, cropped or brightened).
+import cakeCutting from "@/public/gallery/WhatsApp Image 2026-12-24 at 10.47.39.jpeg";
+import celebration from "@/public/gallery/celebration.jpg";
+import festivalSelfie from "@/public/gallery/WhatsApp Image 2026-12-24 at 11.01.10.jpeg";
+import festiveOffice from "@/public/gallery/IMG-20251021-WA0217~2.jpg";
+import gardenOuting from "@/public/gallery/IMG-20251108-WA0227~2.jpg";
+import officeEvening from "@/public/gallery/office-evening.jpg";
+import officeLights from "@/public/gallery/office-lights.jpg";
+import officePuja from "@/public/gallery/WhatsApp Image 2026-12-24 at 10.37.17 (1).jpeg";
+import onam from "@/public/gallery/WhatsApp Image 2026-12-24 at 11.02.18.jpeg";
+import sportsDay from "@/public/gallery/sports-day.jpg";
+import teamDinner from "@/public/gallery/team-dinner.jpg";
+import teamFestival from "@/public/gallery/WhatsApp Image 2026-12-24 at 11.15.28.jpeg";
 
 export interface GalleryPhoto {
   id: string;
@@ -30,7 +32,8 @@ export const galleryContent = {
   },
 };
 
-// Web-sized copies of the originals in /public/gallery
+// Photos come straight from /public/gallery. To swap one, save the new photo under the same
+// file name, or change its file name in the imports above.
 export const galleryPhotos: GalleryPhoto[] = [
   {
     id: "festive-office",

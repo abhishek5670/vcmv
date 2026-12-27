@@ -5,7 +5,7 @@ import Photo from "@/components/ui/photo";
 import Reveal from "@/components/motion/Reveal";
 import { whyVCMV } from "@/content/site-content";
 import { cn } from "@/lib/utils";
-import teamPhoto from "@/public/life/celebration.jpg";
+import teamPhoto from "@/public/gallery/celebration.jpg";
 
 const icons: Record<string, LucideIcon> = {
   expertise: BriefcaseBusiness,
@@ -26,7 +26,7 @@ export default function WhyVCMV() {
               <Photo
                 src={teamPhoto}
                 alt="Five colleagues at V C M V smiling as they lean in with their hands together"
-                sizes="(max-width: 1023px) 1px, 36rem"
+                sizes="(max-width: 1023px) 1px, 42rem"
                 className="object-cover object-[50%_35%]"
               />
             </Drift>

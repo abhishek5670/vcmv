@@ -1,6 +1,6 @@
 // VCMV site content — single source of truth for all copy
 import type { StaticImageData } from "next/image";
-import teamPhoto from "@/public/life/team-dinner.jpg";
+import teamPhoto from "@/public/gallery/team-dinner.jpg";
 import deskPapers from "@/public/stock/desk-papers.jpg";
 import towers from "@/public/stock/towers.jpg";
 import warehouse from "@/public/stock/warehouse.jpg";

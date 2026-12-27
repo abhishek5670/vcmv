@@ -9,9 +9,9 @@ import MAClient from "./MAClient";
 
 const seo = {
   path: "/services/mergers-acquisitions",
-  title: "Mergers & Acquisitions Advisory in Chennai | VCMV",
+  title: "Mergers & Acquisitions Advisory in Chennai | V C M V",
   description:
-    "Target search, deal structuring, valuation, due diligence and transaction support for mergers and acquisitions. VCMV & Associates LLP, Chennai.",
+    "Target search, deal structuring, valuation, due diligence and transaction support for mergers and acquisitions. V C M V & Associates LLP, Chennai.",
   keywords: [
     "M&A Advisory India",
     "Mergers Acquisitions Chennai",

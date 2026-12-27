@@ -9,7 +9,7 @@ import { disclaimerContent } from "@/content/legal-content";
 
 const seo = {
   path: "/disclaimer",
-  title: "Disclaimer | VCMV & Associates LLP",
+  title: "Disclaimer | V C M V & Associates LLP",
   description:
     "Disclaimer for the V C M V & Associates LLP website: general information only, no solicitation, and no client relationship.",
 };

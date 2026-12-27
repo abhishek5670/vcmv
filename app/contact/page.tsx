@@ -9,7 +9,7 @@ import ContactPageClient from "./ContactPageClient";
 
 const seo = {
   path: "/contact",
-  title: "Contact VCMV | Chartered Accountants in Chennai",
+  title: "Contact V C M V | Chartered Accountants in Chennai",
   description:
     "Get in touch with V C M V & Associates LLP for tax advisory, assurance, litigation or business advisory requirements. Office in Nungambakkam, Chennai.",
   keywords: [

@@ -55,9 +55,9 @@ export default function GalleryGrid() {
                   alt={item.alt}
                   preload={i === 0}
                   sizes={
-                    /col-span-(6|7|8)/.test(item.layout)
-                      ? "(max-width: 767px) 100vw, 66vw"
-                      : "(max-width: 767px) 60vw, 40vw"
+                    /(^|\s)col-span-2|col-span-(6|7|8)/.test(item.layout)
+                      ? "(max-width: 767px) 115vw, 66vw"
+                      : "(max-width: 767px) 80vw, 45vw"
                   }
                   className="object-cover transition-transform duration-1000 ease-(--ease-out-quint) group-hover/photo:scale-[1.04] group-data-focus/photo:scale-[1.08]"
                   style={{ objectPosition: item.focus }}

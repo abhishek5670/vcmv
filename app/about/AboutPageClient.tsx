@@ -5,7 +5,7 @@ import CountUp from "@/components/motion/CountUp";
 import Reveal from "@/components/motion/Reveal";
 import Steps from "@/components/motion/Steps";
 import SpotlightCard from "@/components/motion/SpotlightCard";
-import festiveOffice from "@/public/life/festive-office.jpg";
+import festiveOffice from "@/public/gallery/IMG-20251021-WA0217~2.jpg";
 import { aboutPageContent } from "@/content/about-content";
 
 export default function AboutPageClient() {

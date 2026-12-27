@@ -8,9 +8,9 @@ import TeamPageClient from "./TeamPageClient";
 
 const seo = {
   path: "/team",
-  title: "Our Partners | Chartered Accountants in Chennai | VCMV",
+  title: "Our Partners | Chartered Accountants in Chennai | V C M V",
   description:
-    "Meet the partners of VCMV & Associates LLP, Chartered Accountants in Chennai leading tax, transfer pricing, GST, audit and forensic advisory work.",
+    "Meet the partners of V C M V & Associates LLP, Chartered Accountants in Chennai leading tax, transfer pricing, GST, audit and forensic advisory work.",
   keywords: [
     "CA Firm Chennai Partners",
     "Chartered Accountants Chennai",

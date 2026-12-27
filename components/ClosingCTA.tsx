@@ -83,7 +83,7 @@ export default function ClosingCTA({
                     key={m.id}
                     src={m.portrait}
                     alt=""
-                    sizes="(max-width: 1023px) 80px, 180px"
+                    sizes="(max-width: 1023px) 80px, 240px"
                     className="h-16 w-16 rounded-full border-[3px] border-vcmv-ink bg-vcmv-cream object-cover object-top transition-[margin] duration-500 ease-(--ease-out-quint) max-lg:group-hover/call:mr-2 sm:h-20 sm:w-20 lg:h-full lg:max-h-72 lg:w-0 lg:flex-1 lg:rounded-2xl lg:border-0"
                   />
                 ))}

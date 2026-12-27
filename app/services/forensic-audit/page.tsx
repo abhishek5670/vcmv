@@ -8,7 +8,7 @@ import ForensicAuditClient from "./ForensicAuditClient";
 
 const seo = {
   path: "/services/forensic-audit",
-  title: "Forensic Audit & Fraud Investigation in Chennai | VCMV",
+  title: "Forensic Audit & Fraud Investigation in Chennai | V C M V",
   description:
     "Forensic audit, fraud investigation, fund-flow tracing, IBC Section 43/45/50/66 transaction audits and NPA reviews by Chartered Accountants in Chennai.",
   keywords: [

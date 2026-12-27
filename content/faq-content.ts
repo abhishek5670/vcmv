@@ -10,7 +10,7 @@ export interface Faq {
 export const faqs: Record<string, Faq[]> = {
   "/services/direct-tax": [
     {
-      question: "What does VCMV's direct tax service cover?",
+      question: "What does V C M V's direct tax service cover?",
       answer:
         "Corporate tax planning, advance tax, tax advice on transactions, TDS compliance and income-tax return filing. We also help with lower or nil deduction certificates and with certification for payments made abroad.",
     },
@@ -61,7 +61,7 @@ export const faqs: Record<string, Faq[]> = {
   ],
   "/services/gst-indirect-tax": [
     {
-      question: "What GST services does VCMV provide in Chennai?",
+      question: "What GST services does V C M V provide in Chennai?",
       answer:
         "GST advice, registration, periodic compliance, refunds, and representation in disputes and appeals. We also advise on customs and foreign trade policy.",
     },
@@ -111,7 +111,7 @@ export const faqs: Record<string, Faq[]> = {
   ],
   "/services/assurance": [
     {
-      question: "What types of audit does VCMV carry out?",
+      question: "What types of audit does V C M V carry out?",
       answer:
         "Statutory audit, tax audit, internal audit, inventory audit and forensic audit. We also support IFRS and Ind AS reporting and the testing of internal financial controls.",
     },
@@ -229,7 +229,7 @@ export const faqs: Record<string, Faq[]> = {
   ],
   "/contact": [
     {
-      question: "Where is the VCMV office?",
+      question: "Where is the V C M V office?",
       answer:
         "Willingdon Crescent, 4th Floor, No. 6/2, Dr. S.S. Badrinath Road, Thousand Lights West, Nungambakkam, Chennai, Tamil Nadu 600 006.",
     },

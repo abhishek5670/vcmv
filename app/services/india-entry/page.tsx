@@ -8,9 +8,9 @@ import IndiaEntryClient from "./IndiaEntryClient";
 
 const seo = {
   path: "/services/india-entry",
-  title: "India Entry & Foreign Company Incorporation | VCMV",
+  title: "India Entry & Foreign Company Incorporation | V C M V",
   description:
-    "Set up in India: subsidiary, branch office and joint venture incorporation, FDI, RBI and FEMA compliance, handled end to end by VCMV, Chennai.",
+    "Set up in India: subsidiary, branch office and joint venture incorporation, FDI, RBI and FEMA compliance, handled end to end by V C M V, Chennai.",
   keywords: [
     "Foreign Company Incorporation India",
     "India Entry Advisory",

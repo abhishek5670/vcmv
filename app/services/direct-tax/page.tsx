@@ -8,9 +8,9 @@ import DirectTaxClient from "./DirectTaxClient";
 
 const seo = {
   path: "/services/direct-tax",
-  title: "Direct Tax & Corporate Tax Advisory in Chennai | VCMV",
+  title: "Direct Tax & Corporate Tax Advisory in Chennai | V C M V",
   description:
-    "Corporate tax planning, transaction tax advice, TDS compliance and return filing for businesses in India, from VCMV & Associates LLP, Chennai.",
+    "Corporate tax planning, transaction tax advice, TDS compliance and return filing for businesses in India, from V C M V & Associates LLP, Chennai.",
   keywords: [
     "Direct Tax Advisory Chennai",
     "Corporate Tax",

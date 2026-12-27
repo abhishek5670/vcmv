@@ -71,7 +71,7 @@ export default function LifeSection() {
                   <Photo
                     src={photo.src}
                     alt={photo.alt}
-                    sizes="(max-width: 640px) 360px, 560px"
+                    sizes="(max-width: 640px) 430px, 660px"
                     className="object-cover"
                   />
                 </li>

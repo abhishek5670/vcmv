@@ -9,7 +9,7 @@ import { privacyContent } from "@/content/legal-content";
 
 const seo = {
   path: "/privacy-policy",
-  title: "Privacy Policy | VCMV & Associates LLP",
+  title: "Privacy Policy | V C M V & Associates LLP",
   description:
     "Privacy Policy for V C M V & Associates LLP — how we collect, use, and protect your personal information.",
 };

@@ -77,7 +77,7 @@ ${m.summary}
 - Membership: ${m.icaiStatus}, Institute of Chartered Accountants of India
 - Education: ${m.education.join("; ")}
 - Experience: ${m.experience}
-- Before VCMV: ${m.previousExperience}
+- Before V C M V: ${m.previousExperience}
 - Expertise: ${m.areasOfExpertise.join(", ")}${
         m.industryExperience.length ? `\n- Industries: ${m.industryExperience.join(", ")}` : ""
       }

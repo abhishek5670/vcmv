@@ -14,7 +14,7 @@ import CoverScroll from "@/components/motion/CoverScroll";
 import PageMain from "@/components/PageMain";
 
 const seo = {
-  title: "VCMV & Associates LLP | Chartered Accountants in Chennai",
+  title: "V C M V & Associates LLP | Chartered Accountants in Chennai",
   description:
     "Partner-led CA firm in Chennai. Direct and international tax, transfer pricing, GST, audit, forensic audit, valuation and M&A advisory.",
   path: "/",

@@ -8,9 +8,9 @@ import TransferPricingClient from "./TransferPricingClient";
 
 const seo = {
   path: "/services/transfer-pricing",
-  title: "Transfer Pricing Services in Chennai | VCMV",
+  title: "Transfer Pricing Services in Chennai | V C M V",
   description:
-    "Transfer pricing documentation, benchmarking, Form 3CEB, APA and MAP filings, and TPO representation for multinational groups. VCMV, Chennai.",
+    "Transfer pricing documentation, benchmarking, Form 3CEB, APA and MAP filings, and TPO representation for multinational groups. V C M V, Chennai.",
   keywords: [
     "Transfer Pricing Services India",
     "Form 3CEB",
