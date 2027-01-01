@@ -28,6 +28,116 @@
         "source": "/services/capital-markets",
         "destination": "/services/ipo-advisory",
         "type": 301
+      },
+      {
+        "source": "/contact-us",
+        "destination": "/contact",
+        "type": 301
+      },
+      {
+        "source": "/query",
+        "destination": "/contact",
+        "type": 301
+      },
+      {
+        "source": "/careers",
+        "destination": "/contact",
+        "type": 301
+      },
+      {
+        "source": "/about-us",
+        "destination": "/about",
+        "type": 301
+      },
+      {
+        "source": "/blog",
+        "destination": "/insights",
+        "type": 301
+      },
+      {
+        "source": "/knowledge-bank",
+        "destination": "/insights",
+        "type": 301
+      },
+      {
+        "source": "/vcmv",
+        "destination": "/",
+        "type": 301
+      },
+      {
+        "source": "/vcmv/team",
+        "destination": "/team",
+        "type": 301
+      },
+      {
+        "source": "/corporate-support",
+        "destination": "/services",
+        "type": 301
+      },
+      {
+        "source": "/direct-tax",
+        "destination": "/services/direct-tax",
+        "type": 301
+      },
+      {
+        "source": "/international-tax",
+        "destination": "/services/international-tax",
+        "type": 301
+      },
+      {
+        "source": "/transfer-pricing",
+        "destination": "/services/transfer-pricing",
+        "type": 301
+      },
+      {
+        "source": "/indirect-tax",
+        "destination": "/services/gst-indirect-tax",
+        "type": 301
+      },
+      {
+        "source": "/taxation-of-expatriates",
+        "destination": "/services/expatriates",
+        "type": 301
+      },
+      {
+        "source": "/assurance",
+        "destination": "/services/assurance",
+        "type": 301
+      },
+      {
+        "source": "/assurance-2",
+        "destination": "/services/assurance",
+        "type": 301
+      },
+      {
+        "source": "/litigation",
+        "destination": "/services/litigation",
+        "type": 301
+      },
+      {
+        "source": "/litigation-2",
+        "destination": "/services/litigation",
+        "type": 301
+      },
+      {
+        "source": "/business-valuation",
+        "destination": "/services/valuation",
+        "type": 301
+      },
+      {
+        "source": "/due-diligence",
+        "destination": "/services/mergers-acquisitions",
+        "type": 301
+      },
+      {
+        "source": "/mergers-acquisitions",
+        "destination": "/services/mergers-acquisitions",
+        "type": 301
+      },
+      {
+        "source": "/india-entry-strategies",
+        "destination": "/services/india-entry",
+        "type": 301
       }
     ],
     "headers": [

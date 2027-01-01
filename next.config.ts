@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import firebase from "./firebase.json";
 import sizes from "./image-sizes.json";
 
 const nextConfig: NextConfig = {
@@ -9,30 +10,13 @@ const nextConfig: NextConfig = {
     qualities: [75, 90],
     minimumCacheTTL: 60 * 60 * 24 * 30,
   },
+  // Old addresses, including those of the WordPress site that used vcmv.in before. Listed in firebase.json.
   async redirects() {
-    return [
-      // Links shared before each page had its own preview image
-      { source: "/opengraph-image", destination: "/og/home.jpg", permanent: true },
-      {
-        source: "/services/stock-audit",
-        destination: "/services/inventory-audit",
-        permanent: true,
-      },
-      {
-        source: "/services/foreign-company-incorporation",
-        destination: "/services/india-entry",
-        permanent: true,
-      },
-      {
-        source: "/services/capital-markets",
-        destination: "/services/ipo-advisory",
-        permanent: true,
-      },
-    ];
+    return firebase.hosting.redirects.map(({ source, destination }) => ({ source, destination, permanent: true }));
   },
 };
 
-/** Plain files for Firebase Hosting (npm run deploy:firebase). Its redirects are in firebase.json: keep both lists the same. */
+/** Plain files for Firebase Hosting (npm run deploy:firebase). */
 const firebaseConfig: NextConfig = {
   output: "export",
   images: {
