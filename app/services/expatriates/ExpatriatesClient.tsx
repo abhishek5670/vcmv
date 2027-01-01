@@ -1,6 +1,7 @@
 import PageHero from "@/components/PageHero";
 import ClosingCTA from "@/components/ClosingCTA";
 import Faq from "@/components/Faq";
+import ServiceContact from "@/components/ServiceContact";
 import ServicePartners from "@/components/ServicePartners";
 import { CardGrid } from "@/components/service-blocks";
 
@@ -51,6 +52,8 @@ export default function ExpatriatesClient() {
       />
 
       <CardGrid heading="Support from arrival to exit." items={services} />
+
+      <ServiceContact path="/services/expatriates" />
 
       <ServicePartners path="/services/expatriates" />
 

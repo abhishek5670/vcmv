@@ -7,6 +7,7 @@ import { ArrowRight, Search } from "lucide-react";
 import PageHero from "@/components/PageHero";
 import Reveal from "@/components/motion/Reveal";
 import ClosingCTA from "@/components/ClosingCTA";
+import ContactStrip from "@/components/ContactStrip";
 import { insightsPageContent } from "@/content/insights-content";
 import { cn } from "@/lib/utils";
 
@@ -100,6 +101,15 @@ export default function InsightsPageClient() {
                 </div>
               </article>
             </Reveal>
+          )}
+
+          {!isFiltering && (
+            <ContactStrip
+              question="Not sure if a change affects you?"
+              text="Ask a partner. We will tell you what it means for your case."
+              embedded
+              className="mt-3"
+            />
           )}
 
           <ul className="relative mt-3 grid gap-3 md:grid-cols-2 lg:grid-cols-3">

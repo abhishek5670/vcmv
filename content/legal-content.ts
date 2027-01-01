@@ -24,7 +24,7 @@ export const privacyContent = {
     },
     {
       title: "Website Analytics",
-      content: `We use Google Analytics to understand how people use this website: for example, which pages they open, how they found us, their approximate location, and the type of device and browser they use. Google processes this data on our behalf. We have turned off its advertising features, and we do not send it the details you enter in the contact form. To opt out, you can install Google's Analytics opt-out browser add-on or block cookies in your browser.`,
+      content: `We use Google Analytics to understand how people use this website: for example, which pages they open, how they found us, whether they tap our call, email or WhatsApp buttons or send the contact form, their approximate location, and the type of device and browser they use. Google processes this data on our behalf. We have turned off its advertising features, and we do not send it the details you enter in the contact form. To opt out, you can install Google's Analytics opt-out browser add-on or block cookies in your browser.`,
     },
     {
       title: "Cookies",

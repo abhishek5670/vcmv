@@ -8,6 +8,7 @@ import ServicesPreview from "@/components/ServicesPreview";
 import WhyVCMV from "@/components/WhyVCMV";
 import TeamSection from "@/components/TeamSection";
 import LifeSection from "@/components/LifeSection";
+import ContactStrip from "@/components/ContactStrip";
 import ClosingCTA from "@/components/ClosingCTA";
 import Footer from "@/components/Footer";
 import CoverScroll from "@/components/motion/CoverScroll";
@@ -31,6 +32,7 @@ export default function HomePage() {
         <AboutSection />
       </CoverScroll>
       <ServicesPreview />
+      <ContactStrip question="Have a tax notice, or just a question?" className="bg-vcmv-ivory pb-8 md:pb-12" />
       <WhyVCMV />
       <TeamSection />
       <LifeSection />

@@ -1,3 +1,4 @@
+import { LINKEDIN_HREF } from "@/lib/contact";
 import type { Metadata } from "next";
 import { faqs } from "@/content/faq-content";
 import { LAST_UPDATED, breadcrumbs, commonShare, pages, shareImageName } from "@/content/pages";
@@ -149,8 +150,8 @@ export function siteJsonLd() {
         contactType: "customer service",
         url: `${SITE_URL}/contact`,
       },
-      // TODO: add LinkedIn / Google Business Profile URLs here once available
-      // sameAs: ["https://www.linkedin.com/company/…"],
+      // Add the Google Business Profile URL here once available
+      sameAs: [LINKEDIN_HREF],
       openingHoursSpecification: {
         "@type": "OpeningHoursSpecification",
         dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],

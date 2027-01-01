@@ -1,6 +1,7 @@
 import PageHero from "@/components/PageHero";
 import ClosingCTA from "@/components/ClosingCTA";
 import Faq from "@/components/Faq";
+import ServiceContact from "@/components/ServiceContact";
 import ServicePartners from "@/components/ServicePartners";
 import { CardGrid } from "@/components/service-blocks";
 
@@ -46,6 +47,8 @@ export default function IndiaEntryClient() {
       />
 
       <CardGrid heading="Six ways to enter India." items={entryModes} />
+
+      <ServiceContact path="/services/india-entry" />
 
       <ServicePartners path="/services/india-entry" />
 

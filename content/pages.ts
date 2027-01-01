@@ -3,7 +3,7 @@
 
 // The date the content last changed, not the build date: search engines stop
 // trusting "last modified" when it moves on every deploy. Update it with the copy.
-export const LAST_UPDATED = "2026-12-27";
+export const LAST_UPDATED = "2027-01-01";
 
 export interface ShareInfo {
   title: string;

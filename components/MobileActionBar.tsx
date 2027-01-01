@@ -39,6 +39,7 @@ export default function MobileActionBar() {
         {show && (
           <motion.nav
             aria-label="Quick contact"
+            data-place="bottom bar"
             initial={reduce ? { opacity: 0 } : { y: "110%" }}
             animate={reduce ? { opacity: 1 } : { y: 0 }}
             exit={reduce ? { opacity: 0 } : { y: "110%" }}

@@ -1,8 +1,15 @@
+import type { Metadata } from "next";
 import VCMVNavbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import PageMain from "@/components/PageMain";
 import RevealWords from "@/components/motion/RevealWords";
 import CTAButton from "@/components/ui/cta-button";
+
+export const metadata: Metadata = {
+  title: { absolute: "Page not found | V C M V & Associates LLP" },
+  description: "This page may have been moved or removed.",
+  robots: { index: false, follow: true, googleBot: { index: false, follow: true } },
+};
 
 export default function NotFound() {
   return (

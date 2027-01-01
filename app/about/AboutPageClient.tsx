@@ -1,5 +1,6 @@
 import HeadingWords from "@/components/motion/HeadingWords";
 import PageHero from "@/components/PageHero";
+import ContactStrip from "@/components/ContactStrip";
 import ClosingCTA from "@/components/ClosingCTA";
 import CountUp from "@/components/motion/CountUp";
 import Reveal from "@/components/motion/Reveal";
@@ -50,6 +51,8 @@ export default function AboutPageClient() {
           </dl>
         </div>
       </section>
+
+      <ContactStrip question="Want to talk it through with a partner?" className="bg-vcmv-ivory pb-8 md:pb-12" />
 
       <section className="bg-white">
         <div className="mx-auto max-w-7xl px-3 py-10 sm:px-8 md:py-14 lg:px-12 lg:py-16">

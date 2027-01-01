@@ -14,6 +14,7 @@ const summary =
 const contact = `- Office: Willingdon Crescent, 4th Floor, No. 6/2, Dr. S.S. Badrinath Road, Thousand Lights West, Nungambakkam, Chennai, Tamil Nadu 600 006, India
 - Phone and WhatsApp: +91 99628 69428
 - Email: monish@vcmv.in
+- LinkedIn: https://www.linkedin.com/company/v-c-m-v-associates-llp/
 - Hours: Monday to Friday, 9:30 am to 6:30 pm IST. Saturday by appointment.
 - Page content last updated: ${LAST_UPDATED}`;
 

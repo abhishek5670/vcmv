@@ -2,6 +2,7 @@ import HeadingWords from "@/components/motion/HeadingWords";
 import PageHero from "@/components/PageHero";
 import ClosingCTA from "@/components/ClosingCTA";
 import Faq from "@/components/Faq";
+import ServiceContact from "@/components/ServiceContact";
 import ServicePartners from "@/components/ServicePartners";
 import { CardGrid, Chips, Section } from "@/components/service-blocks";
 
@@ -88,6 +89,8 @@ export default function AssuranceClient() {
       </Section>
 
       <CardGrid heading="Beyond the audit." items={additionalServices} />
+
+      <ServiceContact path="/services/assurance" />
 
       <ServicePartners path="/services/assurance" />
 

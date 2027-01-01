@@ -2,6 +2,7 @@ import HeadingWords from "@/components/motion/HeadingWords";
 import PageHero from "@/components/PageHero";
 import ClosingCTA from "@/components/ClosingCTA";
 import Faq from "@/components/Faq";
+import ServiceContact from "@/components/ServiceContact";
 import ServicePartners from "@/components/ServicePartners";
 import { CardGrid, Chips, ListPanel, Section } from "@/components/service-blocks";
 
@@ -81,6 +82,8 @@ export default function InventoryAuditClient() {
           <ListPanel heading="What you receive" items={deliverables} dark />
         </div>
       </Section>
+
+      <ServiceContact path="/services/inventory-audit" />
 
       <ServicePartners path="/services/inventory-audit" />
 

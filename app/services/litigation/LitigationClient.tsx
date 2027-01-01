@@ -2,6 +2,7 @@ import HeadingWords from "@/components/motion/HeadingWords";
 import PageHero from "@/components/PageHero";
 import ClosingCTA from "@/components/ClosingCTA";
 import Faq from "@/components/Faq";
+import ServiceContact from "@/components/ServiceContact";
 import ServicePartners from "@/components/ServicePartners";
 import Reveal from "@/components/motion/Reveal";
 import { Chips, Section } from "@/components/service-blocks";
@@ -70,6 +71,8 @@ export default function LitigationClient() {
           </div>
         </div>
       </Section>
+
+      <ServiceContact path="/services/litigation" />
 
       <ServicePartners path="/services/litigation" />
 

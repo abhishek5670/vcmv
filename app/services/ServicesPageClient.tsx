@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import HeadingWords from "@/components/motion/HeadingWords";
 import Link from "next/link";
 import {
@@ -19,6 +20,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import PageHero from "@/components/PageHero";
+import ContactStrip from "@/components/ContactStrip";
 import ClosingCTA from "@/components/ClosingCTA";
 import Reveal from "@/components/motion/Reveal";
 import SpotlightCard from "@/components/motion/SpotlightCard";
@@ -39,9 +41,9 @@ export default function ServicesPageClient() {
 
       <div className="bg-vcmv-ivory">
         <div className="mx-auto max-w-7xl px-3 sm:px-8 lg:px-12">
-          {serviceGroups.map((group) => (
+          {serviceGroups.map((group, g) => (
+            <Fragment key={group.id}>
             <section
-              key={group.id}
               aria-labelledby={`group-${group.id}`}
               className="grid gap-8 border-b border-vcmv-charcoal/15 py-10 last:border-b-0 md:py-14 lg:py-16 lg:grid-cols-[1fr_2fr] lg:gap-16"
             >
@@ -76,6 +78,11 @@ export default function ServicesPageClient() {
                 })}
               </ul>
             </section>
+            {/* Once, after the first group */}
+            {g === 0 && (
+              <ContactStrip question="Cannot tell which one you need?" embedded className="pt-8" />
+            )}
+            </Fragment>
           ))}
         </div>
       </div>

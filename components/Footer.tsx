@@ -1,11 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
 import { MapPin, Phone } from "lucide-react";
+import { IconBrandLinkedin } from "@tabler/icons-react";
 import FooterGroup from "@/components/footer/FooterGroup";
 import OfficeStatus from "@/components/footer/OfficeStatus";
 import { serviceGroups } from "@/content/services-content";
 import { teamPageContent } from "@/content/team-content";
 import BrandLogo from "@/components/BrandLogo";
+import { LINKEDIN_HREF } from "@/lib/contact";
 
 const firm = [
   { label: "About", href: "/about" },
@@ -75,7 +77,7 @@ export default function Footer() {
               <OfficeStatus />
               <p>Monday to Friday, 9:30 am to 6:30 pm</p>
             </div>
-            <div className="mt-auto flex flex-wrap items-center gap-x-6 gap-y-2">
+            <div className="mt-auto flex flex-wrap items-center gap-x-3 gap-y-2">
               <a
                 href={MAP_HREF}
                 target="_blank"
@@ -86,8 +88,17 @@ export default function Footer() {
                 Get directions
               </a>
               <a
+                href={LINKEDIN_HREF}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="V C M V & Associates LLP on LinkedIn"
+                className="grid h-12 w-12 place-items-center rounded-full border border-white/25 text-vcmv-ivory transition-colors duration-300 hover:border-vcmv-brass hover:bg-vcmv-brass hover:text-vcmv-ink"
+              >
+                <IconBrandLinkedin aria-hidden="true" className="h-6 w-6" stroke={1.75} />
+              </a>
+              <a
                 href="mailto:monish@vcmv.in"
-                className="py-2 text-vcmv-ivory no-underline transition-colors duration-300 hover:text-vcmv-brass"
+                className="py-2 text-vcmv-ivory no-underline sm:px-2 transition-colors duration-300 hover:text-vcmv-brass"
               >
                 monish@vcmv.in
               </a>

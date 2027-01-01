@@ -9,7 +9,14 @@ import type { TeamMember } from "@/content/team-content";
  * On phones the call and email buttons sit inside the plate, so each partner is one full card.
  * The portrait glides into the profile page when the card is opened.
  */
-export default function TeamCard({ member }: { member: TeamMember }) {
+export default function TeamCard({
+  member,
+  heading: Heading = "h3",
+}: {
+  member: TeamMember;
+  /** "h2" where the cards come straight after the page title. */
+  heading?: "h2" | "h3";
+}) {
   const firstName = member.name.split(" ")[0];
   return (
     <article data-touch className="group/person relative transition-[scale] duration-300 has-[a:active]:scale-[0.98]">
@@ -28,7 +35,7 @@ export default function TeamCard({ member }: { member: TeamMember }) {
         <div className="absolute inset-x-2.5 bottom-2.5 rounded-[1.4rem] bg-vcmv-charcoal p-4 max-md:pb-[4.75rem] md:inset-x-3 md:bottom-3 md:rounded-[1.25rem] md:max-lg:inset-x-2 md:max-lg:bottom-2 md:max-lg:p-3.5 lg:p-5">
           <div className="flex items-center justify-between gap-3">
             <div className="min-w-0">
-              <h3 className="text-2xl text-vcmv-ivory md:max-lg:text-[1.05rem]">{member.name}</h3>
+              <Heading className="text-2xl text-vcmv-ivory md:max-lg:text-[1.05rem]">{member.name}</Heading>
               <p className="mt-1 text-[0.95rem] leading-snug text-vcmv-cream">{member.focus}</p>
             </div>
             <span

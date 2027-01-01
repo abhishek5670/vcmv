@@ -22,7 +22,7 @@ export default function ClosingCTA({
   cta?: string;
 }) {
   return (
-    <section id="contact" className="bg-vcmv-ivory px-3 py-8 sm:px-6 md:py-12">
+    <section id="contact" data-place="end of page" className="bg-vcmv-ivory px-3 py-8 sm:px-6 md:py-12">
       <Reveal className="mx-auto max-w-[88rem]">
         <div className="relative isolate grid gap-8 overflow-hidden rounded-[2rem] bg-vcmv-gold p-3 sm:p-5 lg:grid-cols-[1.45fr_1fr] lg:gap-10">
           <span aria-hidden="true" className="cta-glow absolute -z-10" />

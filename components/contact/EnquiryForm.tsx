@@ -177,6 +177,8 @@ export default function EnquiryForm({
       by === "WhatsApp"
         ? `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(`Enquiry from the V C M V website\n\n${text}`)}`
         : `mailto:${partner.email}?subject=${encodeURIComponent(`Website enquiry: ${chosen?.label ?? "General"}`)}&body=${encodeURIComponent(text)}`;
+    // Counts that the form was sent, never what was typed
+    (window as { gtag?: (...args: unknown[]) => void }).gtag?.("event", by === "WhatsApp" ? "form_whatsapp" : "form_email");
     openMessage(by, href);
     moved.current = true;
     setSent({ by, href });

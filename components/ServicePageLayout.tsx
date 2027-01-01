@@ -4,6 +4,7 @@ import type { StaticImageData } from "next/image";
 import PageHero from "@/components/PageHero";
 import ClosingCTA from "@/components/ClosingCTA";
 import Faq from "@/components/Faq";
+import ServiceContact from "@/components/ServiceContact";
 import ServicePartners from "@/components/ServicePartners";
 import ServiceAccordion, { type ServiceSection } from "@/components/ServiceAccordion";
 
@@ -42,6 +43,8 @@ export default function ServicePageLayout({
           <ServiceAccordion sections={sections} />
         </div>
       </section>
+
+      <ServiceContact path={path} />
 
       <ServicePartners path={path} />
 
